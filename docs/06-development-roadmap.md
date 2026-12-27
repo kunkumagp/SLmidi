@@ -38,7 +38,7 @@ Implementation starts only after the planning documentation baseline is reviewed
 ## Phase 6 — Public website
 - Implemented in Issue #9: responsive homepage, public catalogue, title/description search, language and active-category filters, pagination, public music details, popular/recent sections, SEO metadata and controlled download links.
 - Public visibility requires published status, rights confirmation, private-disk metadata and an existing safe MIDI file; inactive-category records are excluded.
-- **Gate:** GitHub Actions automated tests, MySQL migrations/seeders, Vite production build and route verification pass. Manual responsive browser checks and Windows/XAMPP verification remain deferred until local browser access is available.
+- **Gate:** PASSED in GitHub Actions: 63 automated tests (374 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Manual responsive browser checks and Windows/XAMPP verification remain deferred until local browser access is available.
 
 ## Phase 7 — REST API v1
 - Add read-only endpoints and API Resources.
