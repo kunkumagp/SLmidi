@@ -41,9 +41,8 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** PASSED in GitHub Actions: 63 automated tests (375 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Manual responsive browser checks and Windows/XAMPP verification remain deferred until local browser access is available.
 
 ## Phase 7 — REST API v1
-- Add read-only endpoints and API Resources.
-- Add validation, pagination caps and consistent JSON errors.
-- **Gate:** API contract and visibility tests pass.
+- Implemented in Issue #10: read-only /api/v1 music listing/detail, active categories and search endpoints; bounded pagination, language/category/search filters, JSON resources/envelopes, 60/minute rate limit and public-file visibility checks.
+- **Gate:** PASSED in GitHub Actions: 72 automated tests (535 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and route verification. API routes are registered and read-only; local Windows/XAMPP checks remain deferred.
 
 ## Phase 8 — Hardening and quality review
 - Run full automated suite.

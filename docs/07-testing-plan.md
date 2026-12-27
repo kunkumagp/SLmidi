@@ -28,7 +28,13 @@ Use PHPUnit feature tests for observable behavior and unit tests for focused dom
 - No IP address or user-agent is stored in download events.
 
 ## 7.4 API tests (Phase 7)
-- Catalogue, detail, active categories and search return stable JSON resources.
+- Catalogue, detail, active categories and search return stable JSON resources and consistent success/error envelopes.
+- Combined filters, pagination metadata, page-size cap, invalid values and required search terms are tested.
+- Unconfirmed, draft, missing-file, unsafe-path and inactive-category content is excluded.
+- Unsupported write methods return JSON 405; API responses remain JSON without requiring an Accept header.
+- API per-IP rate limit returns a consistent JSON 429 response after 60 requests per minute.
+
+Phase 7 GitHub Actions verification: 72 tests passed (535 assertions), including API pagination, rate-limit, validation, visibility and error-envelope coverage.
 - API never serializes private paths, unpublished records or internal admin fields.
 - Query validation, page-size cap and unsupported write methods behave predictably.
 

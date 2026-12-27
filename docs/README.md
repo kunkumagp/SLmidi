@@ -16,6 +16,7 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 10. [Development environment](10-development-environment.md) — GitHub CI and local Windows/XAMPP setup guidance.
 11. [Admin catalogue guide](11-admin-catalogue-guide.md) — administrator workflows for categories and music records.
 12. [Public website guide](12-public-website-guide.md) — visitor-facing homepage, catalogue, search, filters and downloads.
+13. [REST API v1](13-rest-api-v1.md) — public read-only JSON endpoints, response contract, filters and limits.
 
 ## Baseline
 

@@ -28,6 +28,8 @@ This document separates confirmed project decisions from implementation details 
 | D020 | MIDI uploads require explicit per-file redistribution-rights confirmation, recorded with timestamp and admin ID; replacing a file requires a new confirmation. | Adopted security control |
 | D021 | MIDI files are stored on a dedicated private local disk; only a rate-limited controller route serves published, rights-confirmed downloads. | Adopted security control |
 | D022 | MIDI upload limit defaults to 10 MiB (10,240 KiB); public downloads default to 30 requests per minute per client IP. | Adopted configurable defaults |
+| D023 | Public REST API v1 is read-only and limited to 60 requests per minute per client IP. | Adopted in Phase 7 |
+| D024 | API pagination defaults to 12 records and is capped at 50 records per page. | Adopted in Phase 7 |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 
