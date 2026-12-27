@@ -20,7 +20,8 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 ## Implemented features
 
 - Sinhala, English and Hindi content-language classification.
-- Administrator authentication with protected dashboard and no public registration.
+- Administrator authentication with protected dashboard, layered login rate limits and no public registration.
+- Baseline security response headers and automated PHP/JavaScript dependency audits.
 - Category and music CRUD, draft/published workflow and unique slugs.
 - Private MIDI upload validation, SHA-256 metadata, per-upload rights confirmation and safe replacement/removal.
 - Rate-limited controlled MIDI downloads and download event/count tracking.

@@ -30,6 +30,7 @@ This document separates confirmed project decisions from implementation details 
 | D022 | MIDI upload limit defaults to 10 MiB (10,240 KiB); public downloads default to 30 requests per minute per client IP. | Adopted configurable defaults |
 | D023 | Public REST API v1 is read-only and limited to 60 requests per minute per client IP. | Adopted in Phase 7 |
 | D024 | API pagination defaults to 12 records and is capped at 50 records per page. | Adopted in Phase 7 |
+| D025 | Admin login uses both a per-email/IP limit of 5 attempts/minute and an IP-wide limit of 20 attempts/minute. | Adopted in Phase 8 |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 

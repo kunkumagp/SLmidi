@@ -157,6 +157,17 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('Download MIDI');
     }
 
+    public function test_music_metadata_is_html_escaped_on_public_detail_pages(): void
+    {
+        $music = $this->publish('<script>alert(1)</script>');
+
+        auth()->logout();
+
+        $this->get(route('music.show', $music->slug))->assertOk()
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
     public function test_unpublished_music_detail_returns_404(): void
     {
         $music = $this->publish('Private Record');

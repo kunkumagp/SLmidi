@@ -118,4 +118,4 @@ GET /api/v1/search?q=melody&language=si
 - No API keys, user accounts, OAuth or third-party integrations.
 - No public MIDI file URL; use the controlled download link.
 - No formal external OpenAPI schema or SDK in this MVP.
-- API pagination filters file availability using the private filesystem. This is appropriate for the current portfolio-scale catalogue; revisit if the dataset grows substantially.
+- Database pagination is bounded to the requested page; private-file existence is checked only for records on that page. `meta.total` and page links count database-eligible records, so an externally missing file can make a page shorter until the missing file metadata is repaired. This avoids loading/scanning the full catalogue on every request. Revisit file-integrity indexing if the dataset grows substantially.

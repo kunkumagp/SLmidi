@@ -127,7 +127,9 @@ class MusicController extends Controller
                 $this->files->remove($music, $data, $trusted);
             } else {
                 $music->fill($data);
-                $music->forceFill($trusted)->save();
+                if (! $music->forceFill($trusted)->save()) {
+                    throw new \RuntimeException('The music metadata update was cancelled.');
+                }
             }
         } catch (Throwable $exception) {
             Log::error('SLmidi could not update a music record or MIDI file.', [

@@ -17,7 +17,7 @@ Use PHPUnit feature tests for observable behavior and unit tests for focused dom
 
 ## 7.3 Admin and file feature tests
 - Guest cannot view dashboard or CRUD endpoints; admin can; non-admin is denied.
-- Login rate limiting, session regeneration/invalidation and first-admin command behavior.
+- Login rate limiting (per email/IP and IP-wide), session regeneration/invalidation and first-admin command behavior.
 - Category CRUD, localized labels, active/sort order, generated slugs and assigned-category deletion protection.
 - Music CRUD, language/status/category validation, unique slugs and protected metadata.
 - Upload validates extension, Standard MIDI header/track chunks and configured size.
@@ -45,6 +45,8 @@ Phase 7 GitHub Actions verification: 72 tests passed (535 assertions), including
 - Foreign keys, unique slugs and indexes work.
 - Authentication/authorization bypass attempts, CSRF, mass assignment, XSS-safe rendering, SQL binding, upload validation, path traversal and private storage isolation are covered.
 - Error pages do not expose stack traces, SQL, secrets or filesystem paths.
+- Public HTML metadata is escaped; baseline browser security headers are present.
+- Composer and npm dependency audit checks pass.
 
 ## 7.6 Manual verification checklist
 - [ ] Homepage and navigation at mobile and desktop widths.
