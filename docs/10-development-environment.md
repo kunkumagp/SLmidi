@@ -25,8 +25,11 @@ Enable required PHP extensions in the active XAMPP php.ini, especially fileinfo,
 6. Copy .env.example to .env; keep DB_CONNECTION=mysql, DB_HOST=127.0.0.1, DB_PORT=3306, DB_DATABASE=slmidi, and set the XAMPP MySQL username/password if they differ from the local defaults.
 7. Run php artisan key:generate.
 8. Run php artisan migrate --seed.
-9. Run npm ci and npm run build.
-10. For a simple local start, run php artisan serve and open http://127.0.0.1:8000.
+9. Run `php artisan slmidi:make-admin` and follow the hidden prompts to create the first administrator. Use a unique password of at least 12 characters; the command does not accept passwords as command-line arguments. Do not share or commit the password.
+10. Run npm ci and npm run build.
+11. For a simple local start, run php artisan serve and open http://127.0.0.1:8000.
+
+Open `/admin/login` to sign in. New accounts default to a non-privileged role; never change the role to `admin` unless the account is an authorized administrator.
 
 ### Using Apache
 
@@ -48,6 +51,7 @@ CI runs on GitHub-hosted Ubuntu 24.04 runners, independently of the owner's Wind
 - Laravel 12 application skeleton and Composer/npm lockfiles were generated in GitHub Actions.
 - The bootstrap workflow completed successfully.
 - The Windows/XAMPP setup steps have not been executed on the owner's PC.
-- The repository CI run completed successfully: Composer validation passed; MySQL 8.4 migrations and seeders passed; 7 automated tests passed with 20 assertions; the Vite production build passed; and Laravel route registration was verified.
+- Phase 2 CI completed successfully: Composer validation, MySQL 8.4 migrations/seeders, 7 tests (20 assertions), Vite production build and route verification passed.
+- Phase 3 CI completed successfully: Composer validation, MySQL 8.4 migrations/seeders, 16 tests (64 assertions), Vite production build and route verification passed.
 - The separate pull-request CI run also completed successfully.
 - Local Windows/XAMPP execution remains unverified and is intentionally deferred until the owner runs the project locally.

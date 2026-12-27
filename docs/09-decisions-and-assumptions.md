@@ -20,6 +20,10 @@ This document separates confirmed project decisions from implementation details 
 | D012 | Prepare and review planning documentation before application implementation. | Approved |
 | D013 | Do not expand scope without explicit approval. | Approved |
 | D014 | Owner's local development computer uses Windows and XAMPP; GitHub Actions Ubuntu is a separate CI environment. | Confirmed |
+| D015 | Admin authentication uses Laravel's native session guard; there is no public registration. | Approved |
+| D016 | New user records default to a non-privileged role; administrator privilege is assigned explicitly. | Approved |
+| D017 | The first administrator is created through a hidden interactive Artisan password prompt; no default credentials are committed. | Approved |
+| D018 | Admin login is limited to five attempts per minute per normalized email and client IP. | Approved |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 
