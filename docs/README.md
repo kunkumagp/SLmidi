@@ -1,0 +1,37 @@
+# SLmidi Planning Documentation
+
+This directory contains the approved planning baseline for the new SLmidi portfolio MVP. Read the documents in numerical order before implementation.
+
+## Document index
+
+1. [Requirements](01-requirements.md) — goals, users, scope and acceptance criteria.
+2. [Architecture](02-architecture.md) — application boundaries, request flows and security.
+3. [Database design](03-database-design.md) — tables, fields, constraints and indexes.
+4. [ER diagram](04-database-er-diagram.md) — Mermaid entity relationships.
+5. [Feature breakdown](05-feature-breakdown.md) — functional modules and acceptance checks.
+6. [Development roadmap](06-development-roadmap.md) — phased delivery sequence and gates.
+7. [Testing plan](07-testing-plan.md) — automated and manual verification.
+8. [Repository structure](08-repository-structure.md) — planned Laravel layout.
+9. [Decisions and assumptions](09-decisions-and-assumptions.md) — approved decisions and items to verify.
+
+## Baseline
+
+- Project: **SLmidi**, a new implementation; it is not a migration of the former website.
+- Initial purpose: a functional, demonstrable portfolio project for CV and GitHub.
+- Stack direction: PHP, Laravel, MySQL, Blade and Tailwind CSS.
+- Public languages: Sinhala, English and Hindi.
+- Documentation is completed and reviewed before application implementation.
+- Exact PHP, Laravel, Node and package versions are selected only after inspecting the actual development environment.
+
+## Change control
+
+Changes to the MVP scope or approved architecture must be recorded in the decisions document and approved before implementation. Keep implementation aligned with this pack. Do not add AI, monetization, social, mobile-app or enterprise-scale capabilities to the MVP without explicit approval.
+
+## Review status
+
+Planning pack review completed on 2026-12-27:
+- All nine planning topics and this index are present.
+- Requirements, architecture, schema, ER relationships, features, roadmap and tests describe the same MVP boundaries.
+- The planned schema and ER diagram agree on the four core tables and their relationships.
+- Environment-dependent versions and deployment details remain explicitly deferred until environment discovery.
+- No application source code or MIDI assets are part of this documentation task.
