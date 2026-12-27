@@ -11,11 +11,13 @@ SLmidi uses a modular Laravel monolith with server-rendered Blade pages and a re
 - Eloquent models represent users, categories, music and download events.
 - A dedicated MIDI file service owns private storage paths, validation metadata, replacement, cleanup and download filename handling.
 - A controlled download controller verifies publication, rights audit and private file availability before streaming.
-- API controllers/resources will be added in Phase 7; they must remain read-only and must never expose private storage paths or draft data.
+- API v1 uses dedicated controllers and JSON resources under /api/v1. It is read-only, rate-limited, paginated and shares the public catalogue eligibility checks. JSON resources expose only public metadata and a controlled download link; private storage paths, hashes, original filenames, file sizes and rights audit details are never serialized.
 
 ## Request flow
 
 Public browsing: route → public controller → Eloquent query → private-file availability check → Blade view.
+
+API read: /api/v1 route → JSON middleware and rate limiter → API controller → public catalogue eligibility check → JSON resource/envelope.
 
 Admin write: route → auth/admin middleware → Form Request → controller → model/service → database/private storage.
 
