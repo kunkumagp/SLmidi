@@ -42,7 +42,7 @@ Implementation starts only after the planning documentation baseline is reviewed
 
 ## Phase 7 — REST API v1
 - Implemented in Issue #10: read-only /api/v1 music listing/detail, active categories and search endpoints; bounded pagination, language/category/search filters, JSON resources/envelopes, 60/minute rate limit and public-file visibility checks.
-- **Gate:** PASSED in GitHub Actions: 72 automated tests (535 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and route verification. API routes are registered and read-only; local Windows/XAMPP checks remain deferred.
+- **Gate:** PASSED in GitHub Actions: 72 automated tests (535 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. API routes are registered and read-only; local Windows/XAMPP checks remain deferred.
 
 ## Phase 8 — Hardening and quality review
 - Implemented on Issue #11: consistent public eligibility checks, active-category download enforcement, bounded database pagination, layered admin login throttling, save-failure handling, baseline response security headers and automated dependency audits.
@@ -51,11 +51,12 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** PASSED in GitHub Actions: 78 automated tests (575 assertions), Composer audit (no security advisories), npm audit (zero vulnerabilities), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Windows/XAMPP and manual browser/accessibility checks remain deferred.
 
 ## Phase 9 — Portfolio packaging
-- Complete root README with actual versions, installation, setup, screenshots, API documentation, tests and limitations.
-- Add safe screenshots and synthetic sample data only.
-- Confirm no secrets or unauthorized content.
-- Describe only implemented and verified features in CV/portfolio.
-- **Gate:** a fresh setup following README succeeds in the verified environment.
+- Implemented in Issue #12: root README expanded with actual CI/runtime versions, Windows/XAMPP setup, first-admin instructions, API endpoints, test commands, CI evidence, scope exclusions and known limitations.
+- Added direct links to setup, API, security and portfolio documentation.
+- Reviewed tracked-file scope, .gitignore, .env.example, CI workflow and database seeder for obvious secret exposure and unauthorized content. Seeder contains fictional category metadata only; no MIDI assets are bundled.
+- Genuine screenshots and a live demo were not fabricated: screenshots require a real browser capture and local visual verification, which remain deferred along with Windows/XAMPP setup.
+- Portfolio/CV descriptions must be limited to implemented features and CI-verified claims; do not imply production deployment, local verification, penetration testing or commercial-scale readiness.
+- **Gate:** CI must pass on the Phase 9 branch and after merge to dev. Fresh Windows/XAMPP setup and browser capture remain explicitly pending and are not represented as passed.
 
 ## Delivery rule
 
