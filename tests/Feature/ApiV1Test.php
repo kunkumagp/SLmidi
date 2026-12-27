@@ -161,7 +161,7 @@ class ApiV1Test extends TestCase
         auth()->logout();
         $this->get('/api/v1/music/not-a-real-track')->assertNotFound()
             ->assertJsonPath('success', false);
-        $this->post('/api/v1/music')->assertMethodNotAllowed()
+        $this->post('/api/v1/music')->assertStatus(405)
             ->assertJsonPath('success', false)
             ->assertJsonPath('message', 'HTTP method not allowed.');
     }
