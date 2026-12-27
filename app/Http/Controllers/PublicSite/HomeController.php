@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Http\\Controllers\\PublicSite;
+namespace App\Http\Controllers\PublicSite;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Category;
-use App\\Models\\Music;
-use App\\Services\\MidiFileService;
-use Illuminate\\View\\View;
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Music;
+use App\Services\MidiFileService;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
