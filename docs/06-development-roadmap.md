@@ -28,7 +28,7 @@ Implementation starts only after the planning documentation baseline is reviewed
 - Protect admin routes with authentication and admin middleware.
 - Add dashboard shell and navigation.
 - Verify login throttling, session regeneration/invalidation and non-admin denial.
-- **Gate:** CI must pass MySQL migrations/seeders, authentication/security tests and frontend build. Local Windows/XAMPP verification remains separately documented.
+- **Gate:** PASSED in GitHub Actions: MySQL migrations/seeders, 16 automated tests (64 assertions), Vite production build and Laravel route verification. Local Windows/XAMPP verification remains separately documented and deferred.
 
 ## Phase 4 — Catalogue administration
 - Implement category CRUD.
