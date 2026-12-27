@@ -240,14 +240,14 @@ class MidiFileLifecycleTest extends TestCase
 
     public function test_download_route_enforces_rate_limit(): void
     {
-        config(['slmidi.download_rate_limit' => 2]);
         $music = $this->createDraftWithFile('Rate Limited Song');
         $music->forceFill(['status' => 'published', 'published_at' => now()])->save();
         auth()->logout();
 
         $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.45']);
-        $this->get(route('music.download', $music->slug))->assertOk();
-        $this->get(route('music.download', $music->slug))->assertOk();
+        for ($attempt = 0; $attempt < 30; $attempt++) {
+            $this->get(route('music.download', $music->slug))->assertOk();
+        }
         $this->get(route('music.download', $music->slug))->assertStatus(429);
     }
 

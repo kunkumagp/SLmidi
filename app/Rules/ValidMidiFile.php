@@ -20,7 +20,7 @@ class ValidMidiFile implements ValidationRule
             return;
         }
 
-        $contents = $value->get();
+        $contents = file_get_contents($value->getRealPath());
         if (! is_string($contents) || strlen($contents) < 26 || substr($contents, 0, 4) !== 'MThd') {
             $fail('The file does not contain a valid Standard MIDI File header.');
             return;
