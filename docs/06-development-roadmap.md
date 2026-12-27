@@ -63,7 +63,7 @@ Implementation starts only after the planning documentation baseline is reviewed
 - Verify project identity and licensing metadata without assigning an unapproved open-source license.
 - Review the actual Laravel CI workflow, environment smoke workflow, public/API routes, private MIDI storage boundaries, seeder content, environment example and ignore rules.
 - Record the final automated verification results and distinguish GitHub-hosted CI from owner-environment/manual/deployment checks.
-- **Gate:** PASSED only after both Laravel CI and environment smoke test pass on the Phase 10 branch and again on the merged dev commit. Local Windows/XAMPP, browser/accessibility, screenshots, live deployment, external penetration testing and load testing remain explicitly deferred.
+- **Gate:** PASSED in Issue #13 / PR #13, merged to `dev` as `8d86e5059213b26698de46183390ca0293d113b0`. Phase 10 PR checks passed (78 tests / 575 assertions, Composer/npm audits, MySQL migrations/seeders, Vite build and route verification); both Laravel CI and environment smoke test passed again on the merged `dev` commit. Evidence is recorded in docs/16-final-verification.md. Local Windows/XAMPP, browser/accessibility, screenshots, live deployment, external penetration testing and load testing remain explicitly deferred.
 
 ## Delivery rule
 

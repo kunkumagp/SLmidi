@@ -6,9 +6,10 @@ SLmidi is a new Laravel portfolio MVP: a responsive public music catalogue with 
 
 ## Project status
 
-- Phases 0–9 are implemented and merged into `dev`; Phase 10 is the final verification and delivery-readiness close-out.
-- The latest completed implementation baseline (Phase 9) passed GitHub Actions: 78 automated tests (575 assertions), Composer validation/audit, npm audit, MySQL migrations/seeders, Vite production build and Laravel route verification.
-- Phase 10 final verification results and remaining owner-environment checks are recorded in [docs/16-final-verification.md](docs/16-final-verification.md).
+- Phases 0–10 are implemented and merged into `dev`; Phase 10 final verification passed GitHub Actions.
+- Latest Phase 10 Laravel CI: 78 automated tests passed (575 assertions); Composer validation and audit, npm audit, MySQL migrations/seeders, Vite production build and Laravel route verification passed.
+- The Phase 10 environment smoke test also passed against a separate disposable Laravel 12/MySQL 8.4 environment.
+- Full verification evidence and remaining owner-environment checks are recorded in [docs/16-final-verification.md](docs/16-final-verification.md).
 - CI environment: GitHub-hosted Ubuntu 24.04, PHP 8.3, Composer 2, Node.js 22 and MySQL 8.4.
 - Local target: Windows with XAMPP and MySQL/MariaDB. Local Windows/XAMPP setup, manual browser/accessibility checks and a fresh local clone setup have not yet been verified.
 
@@ -135,11 +136,13 @@ npm run build
 php artisan route:list --except-vendor
 ```
 
-The authoritative CI workflow also runs migrations and seeders against a disposable MySQL 8.4 service. Phase 9 baseline evidence:
-- [Laravel CI on dev](https://github.com/kunkumagp/SLmidi/actions/runs/52136789457)
-- [Environment smoke test on dev](https://github.com/kunkumagp/SLmidi/actions/runs/52136789465)
+The authoritative CI workflow also runs migrations and seeders against a disposable MySQL 8.4 service. Phase 10 evidence:
+- [Laravel CI on the Phase 10 PR](https://github.com/kunkumagp/SLmidi/actions/runs/52137697827)
+- [Environment smoke test on the Phase 10 PR](https://github.com/kunkumagp/SLmidi/actions/runs/52137697799)
+- [Laravel CI after merge to dev](https://github.com/kunkumagp/SLmidi/actions/runs/52137846277)
+- [Environment smoke test after merge to dev](https://github.com/kunkumagp/SLmidi/actions/runs/52137846189)
 
-Phase 10 verification is recorded in [the final verification report](docs/16-final-verification.md). CI results are separate from local Windows/XAMPP verification.
+CI results are separate from local Windows/XAMPP verification.
 
 ## REST API v1
 

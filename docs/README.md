@@ -27,7 +27,7 @@ This directory contains the approved planning baseline, implementation guides an
 - Purpose: a functional, demonstrable portfolio project for CV and GitHub.
 - Stack: PHP/Laravel, MySQL-compatible database, Blade and Tailwind CSS.
 - Public content languages: Sinhala, English and Hindi.
-- Phase 9 passed GitHub Actions: 78 tests (575 assertions), Composer audit clean and npm audit with zero vulnerabilities.
+- Phase 10 passed GitHub Actions: 78 tests (575 assertions), Composer audit clean and npm audit with zero vulnerabilities; both Laravel CI and environment smoke test passed on the merged `dev` commit.
 - CI uses Ubuntu 24.04, PHP 8.3, Composer 2, Node.js 22 and MySQL 8.4.
 - Local Windows/XAMPP setup and manual browser/accessibility checks remain unverified.
 
