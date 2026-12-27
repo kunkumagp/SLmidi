@@ -14,9 +14,9 @@ class AdminAuthenticationTest extends TestCase {
  }
  public function test_guest_is_redirected_to_admin_login_from_dashboard(): void { $this->get(route('admin.dashboard'))->assertRedirect(route('admin.login')); }
  public function test_admin_can_sign_in_and_session_id_is_regenerated(): void {
-  $admin=User::factory()->admin()->create(['email'=>'ADMIN@example.com','password'=>'correct-password']);
+  $admin=User::factory()->admin()->create(['email'=>'admin@example.com','password'=>'correct-password']);
   $oldSessionId=session()->getId();
-  $this->post(route('admin.login.store'),['email'=>'admin@example.com','password'=>'correct-password'])->assertRedirect(route('admin.dashboard'));
+  $this->post(route('admin.login.store'),['email'=>'ADMIN@example.com','password'=>'correct-password'])->assertRedirect(route('admin.dashboard'));
   $this->assertAuthenticatedAs($admin); $this->assertNotSame($oldSessionId,session()->getId());
   $this->get(route('admin.dashboard'))->assertOk()->assertSee('Administration');
  }
