@@ -1,0 +1,122 @@
+# 3. Database Design
+
+## 3.1 Principles
+
+- MySQL with InnoDB and utf8mb4.
+- Laravel migrations are the schema source of truth.
+- Use foreign keys, explicit nullability and indexes.
+- Store only data required for the MVP.
+- All timestamps use the application's configured timezone strategy; store consistently and display in the configured site timezone.
+- Use soft deletes only if a demonstrated recovery/audit requirement justifies them; the initial design uses ordinary deletion with safe relationship rules.
+
+## 3.2 Tables
+
+### users
+
+Laravel authentication table for administrator accounts.
+
+| Column | Type / rule | Notes |
+|---|---|---|
+| id | BIGINT UNSIGNED PK | Laravel default |
+| name | VARCHAR(255) | Admin display name |
+| email | VARCHAR(255), unique | Login identifier |
+| email_verified_at | TIMESTAMP nullable | Retain if auth scaffolding expects it |
+| password | VARCHAR(255) | Secure hash only |
+| role | VARCHAR(30), default 'admin' | MVP role; authorization must still be enforced |
+| remember_token | VARCHAR(100) nullable | Laravel session remember support |
+| created_at, updated_at | TIMESTAMP nullable | Laravel timestamps |
+
+No public registration. If the selected authentication starter kit has additional standard columns, include only what is required and document it.
+
+### categories
+
+| Column | Type / rule | Notes |
+|---|---|---|
+| id | BIGINT UNSIGNED PK | |
+| name | VARCHAR(150) | Default/display name |
+| slug | VARCHAR(180), unique | URL-safe identifier |
+| name_si | VARCHAR(150) nullable | Sinhala label |
+| name_en | VARCHAR(150) nullable | English label |
+| name_hi | VARCHAR(150) nullable | Hindi label |
+| description | TEXT nullable | Optional admin description |
+| is_active | BOOLEAN default true | Inactive categories hidden from public filters |
+| sort_order | UNSIGNED SMALLINT default 0 | Stable display ordering |
+| created_at, updated_at | TIMESTAMP nullable | |
+
+A category may have many music entries. Deleting a category with assigned music should be blocked or require reassignment; do not silently cascade-delete music.
+
+### music
+
+| Column | Type / rule | Notes |
+|---|---|---|
+| id | BIGINT UNSIGNED PK | |
+| category_id | BIGINT UNSIGNED nullable FK | References categories.id; restrict delete |
+| title | VARCHAR(200) | Required display title |
+| slug | VARCHAR(220), unique | Stable public URL identifier |
+| language | CHAR(2) | Allowed values: si, en, hi |
+| description | TEXT nullable | Optional public description |
+| status | VARCHAR(20), default 'draft' | Allowed values: draft, published |
+| midi_disk | VARCHAR(50) default 'private' | Logical Laravel disk name |
+| midi_path | VARCHAR(500) nullable | Generated relative path on private disk |
+| original_filename | VARCHAR(255) nullable | Sanitized display-only source name |
+| midi_size_bytes | BIGINT UNSIGNED nullable | Validated size |
+| midi_sha256 | CHAR(64) nullable | Optional integrity fingerprint |
+| download_count | BIGINT UNSIGNED default 0 | Cached aggregate, reconciled from events |
+| published_at | TIMESTAMP nullable | Publication timestamp |
+| created_at, updated_at | TIMESTAMP nullable | |
+
+Rules:
+- `language` is restricted to `si`, `en`, `hi` at validation and preferably a database check constraint where supported.
+- `status` is restricted to `draft`, `published`.
+- A published record may exist without a MIDI file only if the product UI clearly shows that download is unavailable; alternatively publication validation can require a file. Choose one consistent policy during implementation. Default recommendation: require an authorized MIDI file before publishing.
+- `midi_path` is never a public URL.
+- Deleting a music record must safely remove its private file and associated download events according to the chosen retention rule; perform storage cleanup carefully around DB transactions.
+
+### download_events
+
+| Column | Type / rule | Notes |
+|---|---|---|
+| id | BIGINT UNSIGNED PK | |
+| music_id | BIGINT UNSIGNED FK | References music.id |
+| downloaded_at | TIMESTAMP | Event timestamp |
+| created_at | TIMESTAMP nullable | |
+| updated_at | TIMESTAMP nullable | |
+
+Do not store IP addresses, full user-agent strings or personal identifiers by default. If abuse prevention later requires such data, obtain approval, define retention and privacy rules, and minimize collection.
+
+## 3.3 Relationships
+
+- Category has many Music.
+- Music belongs to zero or one Category.
+- Music has many DownloadEvents.
+- DownloadEvent belongs to one Music.
+- Users authenticate to the admin area; no user-to-music or public member relationship is needed.
+
+## 3.4 Indexes
+
+Recommended:
+- `categories.slug` unique.
+- `categories(is_active, sort_order)`.
+- `music.slug` unique.
+- `music(language, status, published_at)` for language-filtered public listing.
+- `music(category_id, status, published_at)` for category pages.
+- `music(status, published_at)` for recent published content.
+- `music(status, download_count)` for popular content.
+- `download_events(music_id, downloaded_at)` for per-item statistics.
+- `download_events(downloaded_at)` for date-based reporting.
+
+MySQL full-text indexing is not required initially. Search can use bounded, validated `LIKE` conditions on title and description. Reassess only if catalogue size or measured performance requires it.
+
+## 3.5 Integrity and deletion
+
+- Use foreign keys with restrictive behavior for category deletion.
+- For download events, choose cascade deletion with music only if event history is not required after content deletion; otherwise prevent deletion or retain an anonymized tombstone. MVP recommendation: cascade events when a music entry is permanently deleted, and document that deletion removes its statistics.
+- Update `download_count` atomically with event creation, or calculate counts from events for reporting. Avoid a race-prone read-then-write increment.
+- Keep file operations outside assumptions of database atomicity. Handle orphan files and failed DB updates explicitly.
+
+## 3.6 Seed and test data
+
+- Seed only fictional category/music metadata and safe sample admin setup instructions.
+- Do not include copyrighted MIDI files or content whose redistribution rights are unknown.
+- Automated upload tests should generate synthetic tiny MIDI fixtures in test setup, not commit commercial or copyrighted tracks.
+- Do not include production credentials in seeders or repository files.
