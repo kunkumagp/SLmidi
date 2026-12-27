@@ -9,7 +9,7 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 - Phase 3 administrator authentication passed GitHub Actions verification.
 - Phase 4 category/music administration passed GitHub Actions verification: 33 automated tests (125 assertions).
 - Phase 5 private MIDI upload, rights confirmation and controlled downloads passed GitHub Actions verification: 50 automated tests (271 assertions).
-- Phase 6 public website passed GitHub Actions verification: 63 automated tests (374 assertions), Composer validation, MySQL migrations/seeders, Vite production build and Laravel route verification.
+- Phase 6 public website passed GitHub Actions verification: 63 automated tests (375 assertions), Composer validation, MySQL migrations/seeders, Vite production build and Laravel route verification.
 - PHP 8.3 / Composer 2 / Node.js 22 are used by GitHub Actions.
 - Local development target: Windows with XAMPP and MySQL/MariaDB.
 - GitHub Actions runs on Ubuntu; this is a separate CI environment.
