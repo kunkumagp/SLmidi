@@ -25,31 +25,20 @@ Implementation starts only after the planning documentation baseline is reviewed
 
 ## Phase 3 — Admin access
 - Implemented in Issue #6: native session-based admin authentication, no public registration, explicit admin role checks and a secure interactive first-admin command.
-- Protect admin routes with authentication and admin middleware.
-- Add dashboard shell and navigation.
-- Verify login throttling, session regeneration/invalidation and non-admin denial.
-- **Gate:** PASSED in GitHub Actions: MySQL migrations/seeders, 16 automated tests (64 assertions), Vite production build and Laravel route verification. Local Windows/XAMPP verification remains separately documented and deferred.
+- **Gate:** PASSED in GitHub Actions: 16 automated tests (64 assertions), Vite production build and route verification. Local Windows/XAMPP verification remains separately documented and deferred.
 
 ## Phase 4 — Catalogue administration
 - Implemented in Issue #7: administrator-only category and music CRUD, localized category labels, search/filter/pagination, server-generated unique slugs and language/status validation.
-- Protect administrator role and music file metadata from mass assignment.
-- Prevent deletion of categories that are still assigned to music.
-- Keep new records as drafts; publishing requires a verified private MIDI file and the rights-confirmation workflow delivered in Phase 5.
 - **Gate:** PASSED in GitHub Actions: 33 automated tests (125 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Windows/XAMPP local verification remains deferred.
 
 ## Phase 5 — Private MIDI file lifecycle
-- Implemented on Issue #8: dedicated private disk, generated storage paths, SHA-256/size metadata and safe display filename.
-- Validate .mid/.midi extension and Standard MIDI File header/track chunks; enforce configurable upload size without trusting client MIME metadata.
-- Require explicit per-upload redistribution-rights confirmation with timestamp and admin audit; replacement requires fresh confirmation.
-- Implement safe replacement, removal and record deletion; unpublish before file removal; log filesystem cleanup failures.
-- Add rate-limited public download route for published, rights-confirmed records; atomically record event and counter.
+- Implemented on Issue #8: private storage, MIDI content validation, rights confirmation audit, safe replacement/removal, and controlled downloads with atomic event/count tracking.
 - **Gate:** PASSED in GitHub Actions: 50 automated tests (271 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Local Windows/XAMPP verification remains deferred.
 
 ## Phase 6 — Public website
-- Build responsive homepage, catalogue, search, filters, category/language navigation and detail pages.
-- Add recent/popular sections and SEO metadata.
-- Verify only published content is visible.
-- **Gate:** public user journeys and responsive/manual checks pass.
+- Implemented in Issue #9: responsive homepage, public catalogue, title/description search, language and active-category filters, pagination, public music details, popular/recent sections, SEO metadata and controlled download links.
+- Public visibility requires published status, rights confirmation, private-disk metadata and an existing safe MIDI file; inactive-category records are excluded.
+- **Gate:** PASSED in GitHub Actions: 63 automated tests (375 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Manual responsive browser checks and Windows/XAMPP verification remain deferred until local browser access is available.
 
 ## Phase 7 — REST API v1
 - Add read-only endpoints and API Resources.
