@@ -22,11 +22,11 @@ Laravel authentication table for administrator accounts.
 | email | VARCHAR(255), unique | Login identifier |
 | email_verified_at | TIMESTAMP nullable | Retain if auth scaffolding expects it |
 | password | VARCHAR(255) | Secure hash only |
-| role | VARCHAR(30), default 'admin' | MVP role; authorization must still be enforced |
+| role | VARCHAR(30), default 'user' | New accounts are non-privileged; admin role is assigned only by trusted provisioning code |
 | remember_token | VARCHAR(100) nullable | Laravel session remember support |
 | created_at, updated_at | TIMESTAMP nullable | Laravel timestamps |
 
-No public registration. If the selected authentication starter kit has additional standard columns, include only what is required and document it.
+No public registration. The `role` attribute is not mass assignable; the interactive first-admin command uses an explicit trusted assignment. If the selected authentication starter kit has additional standard columns, include only what is required and document it.
 
 ### categories
 
@@ -68,7 +68,8 @@ A category may have many music entries. Deleting a category with assigned music 
 Rules:
 - `language` is restricted to `si`, `en`, `hi` at validation and preferably a database check constraint where supported.
 - `status` is restricted to `draft`, `published`.
-- A published record may exist without a MIDI file only if the product UI clearly shows that download is unavailable; alternatively publication validation can require a file. Choose one consistent policy during implementation. Default recommendation: require an authorized MIDI file before publishing.
+- Publication is blocked unless a MIDI file exists on the private disk. Phase 5 adds the upload and explicit rights-confirmation workflow; until then, newly created records remain drafts.
+- Storage paths, file metadata, download counters and publication timestamps are assigned only by trusted application code and are excluded from mass assignment.
 - `midi_path` is never a public URL.
 - Deleting a music record must safely remove its private file and associated download events according to the chosen retention rule; perform storage cleanup carefully around DB transactions.
 

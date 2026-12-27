@@ -13,11 +13,16 @@ class Music extends Model
 
     protected $table = 'music';
 
-    protected $fillable = ['category_id', 'title', 'slug', 'language', 'description', 'status', 'midi_disk', 'midi_path', 'original_filename', 'midi_size_bytes', 'midi_sha256', 'download_count', 'published_at'];
+    // File paths, storage metadata, publication timestamps and counters are assigned only by trusted application code.
+    protected $fillable = ['category_id', 'title', 'language', 'description', 'status'];
 
     protected function casts(): array
     {
-        return ['midi_size_bytes' => 'integer', 'download_count' => 'integer', 'published_at' => 'datetime'];
+        return [
+            'midi_size_bytes' => 'integer',
+            'download_count' => 'integer',
+            'published_at' => 'datetime',
+        ];
     }
 
     public function category(): BelongsTo

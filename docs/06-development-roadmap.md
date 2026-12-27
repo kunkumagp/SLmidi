@@ -31,9 +31,11 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** PASSED in GitHub Actions: MySQL migrations/seeders, 16 automated tests (64 assertions), Vite production build and Laravel route verification. Local Windows/XAMPP verification remains separately documented and deferred.
 
 ## Phase 4 — Catalogue administration
-- Implement category CRUD.
-- Implement music CRUD, slug handling, language/status validation and publication workflow.
-- **Gate:** CRUD, validation, authorization and relationship tests pass.
+- Implemented in Issue #7: administrator-only category and music CRUD, localized category labels, search/filter/pagination, server-generated unique slugs and language/status validation.
+- Protect administrator role and music file metadata from mass assignment.
+- Prevent deletion of categories that are still assigned to music.
+- Keep new records as drafts; publishing requires a verified private MIDI file and the rights-confirmation workflow delivered in Phase 5.
+- **Gate:** PASSED in GitHub Actions: 33 automated tests (125 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Windows/XAMPP local verification remains deferred.
 
 ## Phase 5 — Private MIDI file lifecycle
 - Implement private disk configuration and upload validation.

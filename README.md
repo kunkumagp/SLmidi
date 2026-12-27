@@ -6,7 +6,8 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 
 ## Current status
 
-- Laravel 12 foundation and Phase 3 administrator authentication have been implemented and verified by GitHub Actions.
+- Laravel 12 foundation and Phase 3 administrator authentication have been verified by GitHub Actions.
+- Phase 4 category/music administration passed GitHub Actions verification: 33 automated tests (125 assertions), Composer validation, MySQL migrations/seeders, Vite production build and Laravel route verification.
 - PHP 8.3 / Composer 2 / Node.js 22 are used by GitHub Actions.
 - Local development target: Windows with XAMPP and MySQL/MariaDB.
 - GitHub Actions runs on Ubuntu; this is a separate CI environment.
@@ -18,7 +19,7 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 - Search, language/category browsing and music detail pages.
 - Private MIDI storage and controlled downloads.
 - Admin authentication with role-protected dashboard and no public registration.
-- Catalogue management (planned for Phase 4).
+- Administrator category and music CRUD, language/status management, unique slugs and protected draft workflow (Phase 4 verified).
 - Basic download statistics.
 - Read-only REST API v1.
 

@@ -76,10 +76,13 @@ Use Laravel's standard migrations and Eloquent relationships. The detailed schem
 - Only accounts explicitly assigned the `admin` role can sign in; new accounts default to the non-privileged `user` role. No public registration route exists.
 - The first administrator is created through the interactive `php artisan slmidi:make-admin` command. The password is entered through a hidden prompt, must be at least 12 characters, and is never supplied as a command-line option.
 - Login attempts are limited to five per minute per normalized email and client IP. Session IDs are regenerated after login; logout invalidates the session and rotates the CSRF token.
-- Protect every admin route with authentication middleware and explicit authorization checks.
+- Protect every admin route with authentication middleware and explicit admin authorization checks.
+- Category and music create/update endpoints use Form Requests; catalogue slugs are generated server-side and made unique.
+- The `users.role` attribute is not mass assignable. Only trusted provisioning code (the interactive first-admin command) may assign the `admin` role.
 - Use policies/gates for destructive or sensitive operations.
 - Validate and throttle login attempts using framework facilities.
 - Passwords are stored using Laravel's secure hashing.
+- Music storage paths, original filenames, file hashes/sizes, publication timestamps and download counters are not mass assignable; trusted application services/controllers own those values.
 - Do not commit seeded real credentials. Development admin creation must be documented as a local setup step or use a clearly marked non-production development seeder with a forced password change.
 
 ## 2.7 Search and performance

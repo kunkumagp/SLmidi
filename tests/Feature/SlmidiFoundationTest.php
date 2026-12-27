@@ -46,12 +46,12 @@ class SlmidiFoundationTest extends TestCase
     public function test_category_music_and_download_event_relationships_work(): void
     {
         $category = Category::create(['name' => 'Test Category', 'slug' => 'test-category']);
-        $music = $category->music()->create([
+        $music = $category->music()->make([
             'title' => 'Test Melody',
-            'slug' => 'test-melody',
             'language' => 'en',
             'status' => 'draft',
         ]);
+        $music->forceFill(['slug' => 'test-melody'])->save();
         $event = $music->downloadEvents()->create(['downloaded_at' => now()]);
 
         $this->assertSame($category->id, $music->category->id);
