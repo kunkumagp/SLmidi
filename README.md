@@ -6,11 +6,11 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 
 ## Current status
 
-- Laravel 12 application foundation is in progress.
+- Laravel 12 foundation has been implemented; GitHub Actions verification passed.
 - PHP 8.3 / Composer 2 / Node.js 22 are used by GitHub Actions.
 - Local development target: Windows with XAMPP and MySQL/MariaDB.
 - GitHub Actions runs on Ubuntu; this is a separate CI environment.
-- The Windows/XAMPP environment has not yet been tested on the owner's PC.
+- The Windows/XAMPP environment has not yet been tested on the owner's PC; local verification is deferred.
 
 ## Planned MVP features
 
