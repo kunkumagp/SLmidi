@@ -31,6 +31,7 @@ This document separates confirmed project decisions from implementation details 
 | D023 | Public REST API v1 is read-only and limited to 60 requests per minute per client IP. | Adopted in Phase 7 |
 | D024 | API pagination defaults to 12 records and is capped at 50 records per page. | Adopted in Phase 7 |
 | D025 | Admin login uses both a per-email/IP limit of 5 attempts/minute and an IP-wide limit of 20 attempts/minute. | Adopted in Phase 8 |
+| D026 | Public catalogue and API database pagination is limited to the requested page; physical private-file existence is checked for displayed page records, while totals reflect database-eligible records. | Adopted in Phase 8; missing files may make a page shorter |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 
