@@ -1,0 +1,180 @@
+<?php
+
+namespace Tests\\Feature;
+
+use App\\Models\\Category;
+use App\\Models\\Music;
+use App\\Models\\User;
+use Illuminate\\Foundation\\Testing\\RefreshDatabase;
+use Illuminate\\Http\\UploadedFile;
+use Illuminate\\Support\\Facades\\Storage;
+use Tests\\TestCase;
+
+class PublicWebsiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite();
+        app('cache')->flush();
+        Storage::fake('private');
+        Storage::fake('public');
+        $this->admin = User::factory()->admin()->create();
+        $this->actingAs($this->admin);
+    }
+
+    private function midiUpload(string $name = 'sample.mid'): UploadedFile
+    {
+        $bytes = 'MThd'.pack('Nnnn', 6, 0, 1, 96).'MTrk'.pack('N', 4)."\\x00\\xFF\\x2F\\x00";
+        return UploadedFile::fake()->createWithContent($name, $bytes);
+    }
+
+    private function publish(string $title, string $language = 'en', ?Category $category = null, string $description = 'A test description', int $downloads = 0): Music
+    {
+        $this->post(route('admin.music.store'), [
+            'title' => $title,
+            'language' => $language,
+            'category_id' => $category?->id,
+            'description' => $description,
+            'status' => 'published',
+            'midi_file' => $this->midiUpload(),
+            'rights_confirmed' => '1',
+        ])->assertRedirect(route('admin.music.index'));
+
+        $music = Music::query()->where('title', $title)->firstOrFail();
+        $music->forceFill(['download_count' => $downloads])->save();
+
+        return $music->fresh();
+    }
+
+    public function test_homepage_shows_published_available_music_and_sections(): void
+    {
+        $this->publish('Published Song');
+        $this->post(route('admin.music.store'), [
+            'title' => 'Draft Song', 'language' => 'si', 'status' => 'draft',
+            'midi_file' => $this->midiUpload('draft.mid'), 'rights_confirmed' => '1',
+        ])->assertRedirect(route('admin.music.index'));
+
+        auth()->logout();
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Recently added')
+            ->assertSee('Popular music')
+            ->assertSee('Published Song')
+            ->assertDontSee('Draft Song');
+    }
+
+    public function test_catalogue_lists_only_public_records_and_supports_language_filter(): void
+    {
+        $this->publish('Sinhala Track', 'si');
+        $this->publish('English Track', 'en');
+        $this->post(route('admin.music.store'), ['title' => 'Hidden Draft', 'language' => 'si', 'status' => 'draft', 'midi_file' => $this->midiUpload(), 'rights_confirmed' => '1']);
+
+        auth()->logout();
+        $this->get(route('music.index', ['language' => 'si']))->assertOk()
+            ->assertSee('Sinhala Track')->assertDontSee('English Track')->assertDontSee('Hidden Draft');
+    }
+
+    public function test_catalogue_searches_title_and_description(): void
+    {
+        $this->publish('Ocean Melody', 'en', null, 'A calm piano arrangement');
+        $this->publish('Mountain Theme', 'en', null, 'A lively ocean-inspired soundtrack');
+
+        auth()->logout();
+        $this->get(route('music.index', ['q' => 'Ocean']))->assertOk()
+            ->assertSee('Ocean Melody')->assertSee('Mountain Theme');
+    }
+
+    public function test_catalogue_category_and_language_filters_compose(): void
+    {
+        $category = Category::create(['name' => 'Film Songs', 'slug' => 'film-songs', 'is_active' => true]);
+        $this->publish('Sinhala Film', 'si', $category);
+        $this->publish('English Film', 'en', $category);
+        $this->publish('Sinhala Other', 'si');
+
+        auth()->logout();
+        $this->get(route('music.index', ['language' => 'si', 'category' => 'film-songs']))->assertOk()
+            ->assertSee('Sinhala Film')->assertDontSee('English Film')->assertDontSee('Sinhala Other');
+    }
+
+    public function test_inactive_category_music_is_not_publicly_listed(): void
+    {
+        $category = Category::create(['name' => 'Hidden Category', 'slug' => 'hidden-category', 'is_active' => false]);
+        $music = $this->publish('Hidden Category Track', 'en', $category);
+
+        auth()->logout();
+        $this->get(route('music.index'))->assertOk()->assertDontSee('Hidden Category Track');
+        $this->get(route('music.show', $music->slug))->assertNotFound();
+    }
+
+    public function test_catalogue_pagination_preserves_search_and_filter_parameters(): void
+    {
+        for ($i = 1; $i <= 13; $i++) {
+            $this->publish('Page Track '.$i, 'en');
+        }
+
+        auth()->logout();
+        $this->get(route('music.index', ['language' => 'en', 'q' => 'Page', 'page' => 2]))->assertOk()
+            ->assertSee('language=en', false)
+            ->assertSee('q=Page', false)
+            ->assertSee('Page Track 13');
+    }
+
+    public function test_music_detail_has_title_description_and_controlled_download_link(): void
+    {
+        $music = $this->publish('Detail Song', 'hi', null, 'An expressive Hindi melody');
+
+        auth()->logout();
+        $this->get(route('music.show', $music->slug))->assertOk()
+            ->assertSee('<title>Detail Song — SLmidi</title>', false)
+            ->assertSee('name="description" content="An expressive Hindi melody"', false)
+            ->assertSee(route('music.download', $music->slug), false)
+            ->assertSee('Download MIDI');
+    }
+
+    public function test_unpublished_music_detail_returns_404(): void
+    {
+        $music = $this->publish('Private Record');
+        $music->forceFill(['status' => 'draft'])->save();
+        auth()->logout();
+
+        $this->get(route('music.show', $music->slug))->assertNotFound();
+    }
+
+    public function test_missing_private_file_is_hidden_from_home_catalogue_and_detail(): void
+    {
+        $music = $this->publish('Missing File Track');
+        Storage::disk('private')->delete($music->midi_path);
+        auth()->logout();
+
+        $this->get(route('home'))->assertOk()->assertDontSee('Missing File Track');
+        $this->get(route('music.index'))->assertOk()->assertDontSee('Missing File Track');
+        $this->get(route('music.show', $music->slug))->assertNotFound();
+    }
+
+    public function test_download_button_uses_existing_controlled_download_endpoint(): void
+    {
+        $music = $this->publish('Download Link Track');
+        auth()->logout();
+
+        $this->get(route('music.show', $music->slug))->assertOk()
+            ->assertSee(route('music.download', $music->slug), false);
+        $this->get(route('music.download', $music->slug))->assertOk();
+        $this->assertSame(1, $music->fresh()->download_count);
+    }
+
+    public function test_invalid_language_filter_is_rejected(): void
+    {
+        auth()->logout();
+        $this->get(route('music.index', ['language' => 'fr']))->assertUnprocessable();
+    }
+
+    public function test_category_filter_only_accepts_existing_category_slug(): void
+    {
+        auth()->logout();
+        $this->get(route('music.index', ['category' => 'not-a-category']))->assertUnprocessable();
+    }
+}
