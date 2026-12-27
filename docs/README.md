@@ -17,6 +17,7 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 11. [Admin catalogue guide](11-admin-catalogue-guide.md) — administrator workflows for categories and music records.
 12. [Public website guide](12-public-website-guide.md) — visitor-facing homepage, catalogue, search, filters and downloads.
 13. [REST API v1](13-rest-api-v1.md) — public read-only JSON endpoints, response contract, filters and limits.
+14. [Hardening review](14-hardening-review.md) — Phase 8 security findings, corrective actions, dependency audits and deferred production checks.
 
 ## Baseline
 
@@ -28,6 +29,8 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 - Phase 4 category and music administration passed GitHub Actions verification on 2026-12-27.
 - Phase 5 private MIDI lifecycle passed GitHub Actions verification on 2026-12-27 (50 tests, 271 assertions).
 - Phase 6 public website passed GitHub Actions verification on 2026-12-27 (63 tests, 375 assertions).
+- Phase 7 REST API v1 passed GitHub Actions verification on 2026-12-27 (72 tests, 535 assertions).
+- Phase 8 hardening passed GitHub Actions verification on 2026-12-27 (78 tests, 575 assertions; Composer and npm dependency audits clean).
 - Exact PHP, Laravel, Node and package versions are selected only after inspecting the actual development environment.
 
 ## Change control

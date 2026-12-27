@@ -84,6 +84,29 @@ class AdminAuthenticationTest extends TestCase
         $this->assertTrue(RateLimiter::tooManyAttempts($key, 5));
     }
 
+    public function test_login_attempts_are_also_limited_across_email_addresses_per_ip(): void
+    {
+        $ipKey = 'admin-login-ip:'.sha1('127.0.0.1');
+        RateLimiter::clear($ipKey);
+
+        for ($attempt = 0; $attempt < 20; $attempt++) {
+            $this->post(route('admin.login.store'), [
+                'email' => 'unknown-'.$attempt.'@example.com',
+                'password' => 'wrong-password',
+            ]);
+        }
+
+        $this->assertTrue(RateLimiter::tooManyAttempts($ipKey, 20));
+
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
+                'email' => 'another-unknown@example.com',
+                'password' => 'wrong-password',
+            ])
+            ->assertRedirect(route('admin.login'))
+            ->assertSessionHasErrors('email');
+    }
+
     public function test_logout_ends_the_admin_session(): void
     {
         $this->actingAs(User::factory()->admin()->create());

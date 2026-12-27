@@ -174,6 +174,33 @@ class AdminMusicManagementTest extends TestCase
         $this->assertDatabaseMissing('music', ['id' => $music->id]);
     }
 
+    public function test_cancelled_metadata_save_is_reported_as_an_update_failure(): void
+    {
+        $music = $this->makeMusic([
+            'title' => 'Original Metadata',
+            'slug' => 'original-metadata',
+            'language' => 'en',
+            'status' => 'draft',
+        ]);
+
+        Music::saving(function (Music $record) use ($music) {
+            if ($record->is($music)) {
+                return false;
+            }
+        });
+
+        $this->from(route('admin.music.edit', $music))
+            ->put(route('admin.music.update', $music), [
+                'title' => 'Changed Metadata',
+                'language' => 'si',
+                'status' => 'draft',
+            ])
+            ->assertRedirect(route('admin.music.edit', $music))
+            ->assertSessionHasErrors('midi_file');
+
+        $this->assertSame('Original Metadata', $music->fresh()->title);
+    }
+
     public function test_guests_and_non_admin_users_cannot_access_music_management(): void
     {
         auth()->logout();

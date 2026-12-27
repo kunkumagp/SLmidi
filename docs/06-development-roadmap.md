@@ -45,10 +45,10 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** PASSED in GitHub Actions: 72 automated tests (535 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and route verification. API routes are registered and read-only; local Windows/XAMPP checks remain deferred.
 
 ## Phase 8 — Hardening and quality review
-- Run full automated suite.
-- Review authorization, validation, storage, logs, query performance and accessibility basics.
-- Fix defects; inspect dependency and configuration hygiene.
-- **Gate:** no known critical/high-severity defects; all required tests pass.
+- Implemented on Issue #11: consistent public eligibility checks, active-category download enforcement, bounded database pagination, layered admin login throttling, save-failure handling, baseline response security headers and automated dependency audits.
+- Added regression tests for inactive-category exposure, XSS-safe output, per-IP login throttling, bounded API pagination and cancelled metadata saves.
+- Review findings and production checklist: docs/14-hardening-review.md.
+- **Gate:** PASSED in GitHub Actions: 78 automated tests (575 assertions), Composer audit (no security advisories), npm audit (zero vulnerabilities), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Windows/XAMPP and manual browser/accessibility checks remain deferred.
 
 ## Phase 9 — Portfolio packaging
 - Complete root README with actual versions, installation, setup, screenshots, API documentation, tests and limitations.

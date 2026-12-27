@@ -11,6 +11,7 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 - Phase 5 private MIDI upload, rights confirmation and controlled downloads passed GitHub Actions verification: 50 automated tests (271 assertions).
 - Phase 6 public website passed GitHub Actions verification: 63 automated tests (375 assertions), Composer validation, MySQL migrations/seeders, Vite production build and Laravel route verification.
 - Phase 7 read-only REST API v1 passed GitHub Actions verification: 72 automated tests (535 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and route verification.
+- Phase 8 security hardening and quality review passed GitHub Actions verification: 78 automated tests (575 assertions), Composer audit, npm audit, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification.
 - PHP 8.3 / Composer 2 / Node.js 22 are used by GitHub Actions.
 - Local development target: Windows with XAMPP and MySQL/MariaDB.
 - GitHub Actions runs on Ubuntu; this is a separate CI environment.
@@ -19,14 +20,15 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 ## Implemented features
 
 - Sinhala, English and Hindi content-language classification.
-- Administrator authentication with protected dashboard and no public registration.
+- Administrator authentication with protected dashboard, layered login rate limits and no public registration.
+- Baseline security response headers and automated PHP/JavaScript dependency audits.
 - Category and music CRUD, draft/published workflow and unique slugs.
 - Private MIDI upload validation, SHA-256 metadata, per-upload rights confirmation and safe replacement/removal.
 - Rate-limited controlled MIDI downloads and download event/count tracking.
 - Public homepage, searchable/paginated catalogue, language/category filters and music detail pages.
 - Popular/recent music sections and record-specific SEO metadata.
 - Read-only REST API v1 for music listing/detail, active categories, search, filters, bounded pagination and consistent JSON errors (60 requests/minute per IP).
-- Public pages expose only published, rights-confirmed music with existing private MIDI files.
+- Public pages and downloads expose only published, rights-confirmed music in active categories with existing private MIDI files.
 
 ## Technology
 
@@ -58,7 +60,7 @@ Create the slmidi MySQL database first and configure credentials in .env. Option
 
 ## Documentation
 
-Requirements, architecture, database design, roadmap, testing, environment and REST API notes are in docs/README.md.
+Requirements, architecture, database design, roadmap, testing, environment, REST API and security hardening notes are in docs/README.md.
 
 ## Scope exclusions
 

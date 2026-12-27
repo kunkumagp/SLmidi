@@ -27,19 +27,17 @@ class PublicMusicCatalogue
 
     public function paginateAvailable(Builder $query, MidiFileService $files, int $perPage, int $page, string $path, array $queryParameters = []): LengthAwarePaginator
     {
-        // File existence is a filesystem concern, so filter after the database query
-        // to ensure totals and page contents include only genuinely downloadable files.
-        $available = $query->get()
-            ->filter(fn (Music $music): bool => $files->hasValidPrivateFile($music))
-            ->values();
-
-        return new LengthAwarePaginator(
-            $available->forPage($page, $perPage)->values(),
-            $available->count(),
-            $perPage,
-            $page,
-            ['path' => $path, 'query' => $queryParameters]
+        // Keep database work and filesystem checks bounded to the requested page.
+        // The total reflects eligible database records; a missing disk file can
+        // make an individual page shorter until its metadata is repaired.
+        $paginator = $query->paginate($perPage, ['*'], 'page', $page);
+        $paginator->setCollection(
+            $paginator->getCollection()
+                ->filter(fn (Music $music): bool => $files->hasValidPrivateFile($music))
+                ->values()
         );
+
+        return $paginator->withPath($path)->appends($queryParameters);
     }
 
     public function isAvailable(Music $music, MidiFileService $files): bool

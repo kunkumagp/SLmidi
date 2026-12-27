@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ApiV1Test extends TestCase
@@ -64,6 +65,35 @@ class ApiV1Test extends TestCase
         $this->get('/api/v1/music?per_page=2&page=2')->assertOk()
             ->assertJsonPath('meta.current_page', 2)
             ->assertJsonCount(1, 'data');
+    }
+
+    public function test_api_uses_database_pagination_before_checking_file_availability(): void
+    {
+        $this->publish('Bounded API Track One');
+        $this->publish('Bounded API Track Two');
+        $this->publish('Bounded API Track Three');
+
+        auth()->logout();
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        try {
+            $response = $this->get('/api/v1/music?per_page=2');
+            $queries = DB::getQueryLog();
+        } finally {
+            DB::disableQueryLog();
+        }
+
+        $response->assertOk()->assertJsonCount(2, 'data');
+
+        $boundedMusicSelect = collect($queries)->first(function (array $query): bool {
+            $sql = strtolower($query['query']);
+
+            return str_contains($sql, 'from "music"')
+                && str_contains($sql, 'limit 2');
+        });
+
+        $this->assertNotNull($boundedMusicSelect, 'The API must fetch only the requested database page.');
     }
 
     public function test_music_endpoint_filters_by_language_and_active_category(): void
