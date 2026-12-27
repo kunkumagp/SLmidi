@@ -38,6 +38,8 @@ Phase 7 GitHub Actions verification: 72 tests passed (535 assertions), including
 - API never serializes private paths, unpublished records or internal admin fields.
 - Query validation, page-size cap and unsupported write methods behave predictably.
 
+Phase 8 GitHub Actions verification: 78 tests passed (575 assertions). Composer audit reported no security vulnerability advisories; npm audit reported zero vulnerabilities.
+
 ## 7.5 Database and security checks
 - Public/API catalogue pagination performs bounded database reads and checks file availability only for the requested page.
 - Global response headers include nosniff, frame denial, strict-origin referrer policy and a restrictive permissions policy.

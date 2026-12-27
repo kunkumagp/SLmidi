@@ -2,7 +2,7 @@
 
 ## Review status
 
-Source-level review and automated hardening checks completed on Issue #11. This is not a third-party penetration test or a substitute for deployment-specific security review.
+<escape>Issue #11</escape> source-level review and automated hardening checks completed. GitHub Actions run 52134003733 passed with 78 automated tests (575 assertions), Composer validation and audit, MySQL 8.4 migrations/seeders, npm audit, Vite production build and Laravel route verification. This is not a third-party penetration test or a substitute for deployment-specific security review.
 
 ## Confirmed defects corrected
 
@@ -26,7 +26,7 @@ Source-level review and automated hardening checks completed on Issue #11. This 
 
 ## Dependency audit
 
-Composer and npm audits are executed by GitHub Actions. The latest completed run reported no Composer security advisories and zero npm vulnerabilities. Re-run these checks before production deployment because advisories change over time.
+Composer and npm audits are executed by GitHub Actions. The completed Phase 8 run (52134003733) reported no Composer security advisories and zero npm vulnerabilities. Re-run these checks before production deployment because advisories change over time.
 
 ## Pagination behavior and limitation
 
