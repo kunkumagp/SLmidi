@@ -38,7 +38,8 @@ The web server document root must point to the Laravel public directory, never t
 ### Notes
 
 - The XAMPP package's MySQL-compatible server may report itself as MariaDB. Laravel's mysql connection is intended for compatible MySQL/MariaDB versions; confirm the actual installed version locally before deployment.
-- Keep MIDI uploads on Laravel's private local disk. Do not run storage:link for private MIDI content.
+- Keep MIDI uploads on the dedicated Laravel private disk rooted at storage/app/private/midi. Do not run storage:link for private MIDI content.
+- Optional environment settings: SLMIDI_MIDI_MAX_KILOBYTES=10240 (10 MiB default) and SLMIDI_DOWNLOAD_RATE_LIMIT=30 (per-minute per-client-IP default).
 - Never commit .env, local database dumps, passwords, or uploaded music.
 - If Composer reports a missing PHP extension, enable it in the PHP configuration used by the CLI, restart the terminal, and rerun composer check-platform-reqs.
 

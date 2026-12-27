@@ -38,11 +38,12 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** PASSED in GitHub Actions: 33 automated tests (125 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Windows/XAMPP local verification remains deferred.
 
 ## Phase 5 — Private MIDI file lifecycle
-- Implement private disk configuration and upload validation.
-- Implement safe upload, replacement and deletion.
-- Implement controlled download response and event tracking.
-- Verify path traversal protection, MIME/content validation and missing-file handling.
-- **Gate:** file lifecycle and download tests pass; no public file exposure.
+- Implemented on Issue #8: dedicated private disk, generated storage paths, SHA-256/size metadata and safe display filename.
+- Validate .mid/.midi extension and Standard MIDI File header/track chunks; enforce configurable upload size without trusting client MIME metadata.
+- Require explicit per-upload redistribution-rights confirmation with timestamp and admin audit; replacement requires fresh confirmation.
+- Implement safe replacement, removal and record deletion; unpublish before file removal; log filesystem cleanup failures.
+- Add rate-limited public download route for published, rights-confirmed records; atomically record event and counter.
+- **Gate:** pending final GitHub Actions verification. Local Windows/XAMPP verification remains deferred.
 
 ## Phase 6 — Public website
 - Build responsive homepage, catalogue, search, filters, category/language navigation and detail pages.

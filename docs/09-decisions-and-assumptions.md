@@ -25,6 +25,9 @@ This document separates confirmed project decisions from implementation details 
 | D017 | The first administrator is created through a hidden interactive Artisan password prompt; no default credentials are committed. | Approved |
 | D018 | Admin login is limited to five attempts per minute per normalized email and client IP. | Approved |
 | D019 | Privileged roles and MIDI storage metadata/counters are excluded from mass assignment and assigned only by trusted application code. | Adopted security control |
+| D020 | MIDI uploads require explicit per-file redistribution-rights confirmation, recorded with timestamp and admin ID; replacing a file requires a new confirmation. | Adopted security control |
+| D021 | MIDI files are stored on a dedicated private local disk; only a rate-limited controller route serves published, rights-confirmed downloads. | Adopted security control |
+| D022 | MIDI upload limit defaults to 10 MiB (10,240 KiB); public downloads default to 30 requests per minute per client IP. | Adopted configurable defaults |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 
@@ -49,9 +52,9 @@ This document separates confirmed project decisions from implementation details 
 | Database | XAMPP MySQL-compatible MySQL/MariaDB. | Confirm actual local server/version when local access is available. |
 | Frontend build | Vite with Tailwind CSS 4. | Generated and built in GitHub Actions. |
 | Authentication scaffold | No public registration; admin auth is Phase 3. | Implement in Phase 3. |
-| MIDI validation | Validate extension, MIME and actual MIDI structure sufficiently to reject non-MIDI files. | Implement and test with synthetic fixtures in Phase 5. |
-| Publish rule | Require a verified file on the private disk before publishing; the file workflow must include an explicit rights confirmation. | Catalogue phase blocks publishing without a private file; rights confirmation is implemented with the Phase 5 upload workflow. |
-| Download tracking | Record an accepted download response; this cannot guarantee that a remote client fully saved every byte. | Implement and document the response lifecycle hook. |
+| MIDI validation | Validate .mid/.midi extension and Standard MIDI File header/track chunk structure; do not trust client MIME metadata. | Implemented in Phase 5; verify through CI. |
+| Publish rule | Require a valid file on the private disk and explicit current rights confirmation before publishing. | Implemented in Phase 5; verify through CI. |
+| Download tracking | Atomically record a download event and count when the application accepts/prepares the response; this cannot guarantee that a remote client fully saved every byte. | Implemented in Phase 5; verify through CI. |
 | Category localization | Category names have optional Sinhala, English and Hindi fields. | UI fallback behavior in Phase 6. |
 | Deployment | Local development first; production host/domain not selected. | Revisit after local MVP verification. |
 

@@ -60,7 +60,9 @@ A category may have many music entries. Deleting a category with assigned music 
 | midi_path | VARCHAR(500) nullable | Generated relative path on private disk |
 | original_filename | VARCHAR(255) nullable | Sanitized display-only source name |
 | midi_size_bytes | BIGINT UNSIGNED nullable | Validated size |
-| midi_sha256 | CHAR(64) nullable | Optional integrity fingerprint |
+| midi_sha256 | CHAR(64) nullable | SHA-256 integrity fingerprint |
+| rights_confirmed_at | TIMESTAMP nullable | Timestamp of explicit redistribution-rights confirmation for the current file |
+| rights_confirmed_by | BIGINT UNSIGNED nullable FK | Admin user who confirmed rights; null on user deletion |
 | download_count | BIGINT UNSIGNED default 0 | Cached aggregate, reconciled from events |
 | published_at | TIMESTAMP nullable | Publication timestamp |
 | created_at, updated_at | TIMESTAMP nullable | |
@@ -68,8 +70,9 @@ A category may have many music entries. Deleting a category with assigned music 
 Rules:
 - `language` is restricted to `si`, `en`, `hi` at validation and preferably a database check constraint where supported.
 - `status` is restricted to `draft`, `published`.
-- Publication is blocked unless a MIDI file exists on the private disk. Phase 5 adds the upload and explicit rights-confirmation workflow; until then, newly created records remain drafts.
-- Storage paths, file metadata, download counters and publication timestamps are assigned only by trusted application code and are excluded from mass assignment.
+- Publication is blocked unless a valid MIDI file exists on the private disk and rights_confirmed_at plus rights_confirmed_by identify the current upload's explicit rights confirmation.
+- Every file replacement requires a new rights confirmation. Removing a file clears its rights audit and requires the record to be a draft first.
+- Storage paths, original filenames, file metadata, rights audit fields, download counters and publication timestamps are assigned only by trusted application code and are excluded from mass assignment.
 - `midi_path` is never a public URL.
 - Deleting a music record must safely remove its private file and associated download events according to the chosen retention rule; perform storage cleanup carefully around DB transactions.
 
@@ -83,7 +86,7 @@ Rules:
 | created_at | TIMESTAMP nullable | |
 | updated_at | TIMESTAMP nullable | |
 
-Do not store IP addresses, full user-agent strings or personal identifiers by default. If abuse prevention later requires such data, obtain approval, define retention and privacy rules, and minimize collection.
+Do not store IP addresses, full user-agent strings or personal identifiers. The public download route is rate-limited by client IP using the framework limiter; the IP is not written to the database. If abuse prevention later requires such data, obtain approval, define retention and privacy rules, and minimize collection.
 
 ## 3.3 Relationships
 

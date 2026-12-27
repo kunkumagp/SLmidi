@@ -66,10 +66,12 @@
 
 ### MIDI file management
 - Upload, replace and remove file.
-- Validate size, extension and actual content.
+- Validate .mid/.midi extension, Standard MIDI File header and declared track chunks, and configurable size; do not trust client MIME metadata.
+- Require an explicit per-upload redistribution-rights confirmation and audit timestamp/admin.
 - Store in private disk using generated path.
-- Store metadata and optional SHA-256 fingerprint.
-- Safe cleanup on failed replacement/deletion.
+- Store sanitized display filename, size, SHA-256 and rights-confirmation audit.
+- Safe cleanup on failed replacement/deletion; unpublish before removing a file.
+- Provide a rate-limited controlled download route for published, rights-confirmed files; update download events and counters atomically.
 
 **Acceptance:** invalid or oversized files are rejected; private files cannot be fetched directly; storage failures leave the existing record/file in a consistent state.
 

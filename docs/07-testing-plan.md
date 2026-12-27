@@ -42,15 +42,16 @@ Tests must use an isolated test database and temporary test storage. Never run d
 - Non-admin access is denied if additional roles are introduced.
 
 ### File and download tests
-- Accept valid synthetic MIDI fixture within size limit.
-- Reject invalid extension, MIME/content mismatch and oversized upload.
-- Confirm uploaded file is stored on private test disk.
+- Accept valid synthetic MIDI fixture within size limit; validate header format, track count and chunk boundaries.
+- Reject invalid extension, spoofed .mid content, malformed header/track chunks and oversized upload; never rely on client MIME metadata.
+- Confirm uploaded file is stored on dedicated private test disk with generated path, size and SHA-256 metadata.
 - Confirm generated path is not exposed in page/API responses.
-- Replace file safely; old file cleanup occurs only after successful replacement.
-- Delete file and record safely.
-- Download route rejects drafts and missing files.
+- Require explicit rights confirmation for each upload/replacement and record the admin/timestamp.
+- Replace file safely; old file cleanup occurs only after successful DB commit; verify previous file remains when validation/storage/DB update fails.
+- Remove a file only after unpublishing; clear rights audit. Delete a record and cascade events while cleaning its private file.
+- Download route rejects drafts, missing files, unsafe paths and missing rights confirmation; enforce rate limit.
 - Download response uses safe filename.
-- Download event/count update is consistent with the documented response lifecycle.
+- Download event/count update is atomic and consistent with documented response lifecycle; no IP/user-agent is stored.
 - Reject path traversal and crafted storage paths.
 
 ### API tests

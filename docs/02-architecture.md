@@ -28,7 +28,7 @@ The selected Laravel version must be a stable release compatible with the PHP ve
 ### Admin upload
 1. Authenticated administrator submits a multipart form.
 2. Middleware and policy verify access.
-3. Form Request validates metadata, extension, MIME/content and configured size.
+3. Form Request validates metadata, .mid/.midi extension, Standard MIDI File header/track chunk structure and configured size; client MIME metadata is not trusted.
 4. MIDI service writes the file to the private disk using a generated storage name.
 5. Database metadata is updated transactionally where possible.
 6. On replacement, the old file is removed only after the new file has been stored and the database update succeeds; failure paths clean up orphaned new files.
@@ -36,10 +36,10 @@ The selected Laravel version must be a stable release compatible with the PHP ve
 
 ### Controlled download
 1. Visitor requests a route using a stable music identifier/slug.
-2. Controller resolves the record and checks it is published.
+2. Controller resolves the record and checks it is published and has an explicit rights-confirmation audit.
 3. Download service verifies the stored file exists and is within the configured private disk.
 4. The application returns a download response with a safe generated filename.
-5. A download event is recorded at the appropriate response lifecycle point. The implementation must document the limits of measuring completed client receipt; do not claim byte-level confirmation if the framework cannot provide it.
+5. A download event and counter increment are committed atomically when the server accepts and prepares the download response. This does not prove that the remote client received every byte.
 6. Missing files return a safe 404/availability message and create an operational log entry.
 
 ### API
@@ -65,7 +65,9 @@ Use Laravel's standard migrations and Eloquent relationships. The detailed schem
 - Configure the root outside the public web directory.
 - Store a generated relative storage path in the database, never a client-provided absolute path.
 - Do not create symbolic links for the MIDI private disk.
-- Restrict allowed file types and sizes through environment/config values.
+- Restrict allowed file types and sizes through environment/config values (SLMIDI_MIDI_MAX_KILOBYTES).
+- Use a dedicated private disk rooted at storage/app/private/midi; no public symlink or static URL is created.
+- Require per-upload rights confirmation and record the confirmation timestamp and admin account.
 - Validate file contents as well as browser-supplied MIME metadata; reject suspicious or malformed files.
 - Keep original display filename separately only if required; sanitize it and never use it as a filesystem path.
 - Backups and retention are operational concerns; no external storage provider is required for the MVP.
@@ -82,7 +84,7 @@ Use Laravel's standard migrations and Eloquent relationships. The detailed schem
 - Use policies/gates for destructive or sensitive operations.
 - Validate and throttle login attempts using framework facilities.
 - Passwords are stored using Laravel's secure hashing.
-- Music storage paths, original filenames, file hashes/sizes, publication timestamps and download counters are not mass assignable; trusted application services/controllers own those values.
+- Music storage paths, original filenames, file hashes/sizes, rights audit fields, publication timestamps and download counters are not mass assignable; trusted application services/controllers own those values.
 - Do not commit seeded real credentials. Development admin creation must be documented as a local setup step or use a clearly marked non-production development seeder with a forced password change.
 
 ## 2.7 Search and performance
@@ -107,7 +109,7 @@ Use Laravel's standard migrations and Eloquent relationships. The detailed schem
 ## 2.9 Configuration and deployment assumptions
 
 - Environment-specific settings belong in `.env`; commit only `.env.example`.
-- Database, app URL, app key, locale, timezone, private storage and upload limits are configurable.
+- Database, app URL, app key, locale, timezone, private storage, MIDI upload size and download rate limits are configurable.
 - Local development is the first deployment target.
 - Hosting/provider, production web server, domain, TLS, backup automation and monitoring are not selected in this planning task.
 - Confirm PHP extensions, Composer, Node/npm (if required by the selected asset workflow), database availability and filesystem permissions before selecting exact dependency versions.
