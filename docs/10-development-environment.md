@@ -48,4 +48,6 @@ CI runs on GitHub-hosted Ubuntu 24.04 runners, independently of the owner's Wind
 - Laravel 12 application skeleton and Composer/npm lockfiles were generated in GitHub Actions.
 - The bootstrap workflow completed successfully.
 - The Windows/XAMPP setup steps have not been executed on the owner's PC.
-- Application-level MySQL migrations, seeders, automated tests and frontend build are being verified by the Laravel CI workflow.
+- The repository CI run completed successfully: Composer validation passed; MySQL 8.4 migrations and seeders passed; 7 automated tests passed with 20 assertions; the Vite production build passed; and Laravel route registration was verified.
+- The separate pull-request CI run also completed successfully.
+- Local Windows/XAMPP execution remains unverified and is intentionally deferred until the owner runs the project locally.
