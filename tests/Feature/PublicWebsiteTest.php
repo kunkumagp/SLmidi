@@ -169,12 +169,12 @@ class PublicWebsiteTest extends TestCase
     public function test_invalid_language_filter_is_rejected(): void
     {
         auth()->logout();
-        $this->get(route('music.index', ['language' => 'fr']))->assertUnprocessable();
+        $this->getJson(route('music.index', ['language' => 'fr']))->assertUnprocessable();
     }
 
     public function test_category_filter_only_accepts_existing_category_slug(): void
     {
         auth()->logout();
-        $this->get(route('music.index', ['category' => 'not-a-category']))->assertUnprocessable();
+        $this->getJson(route('music.index', ['category' => 'not-a-category']))->assertUnprocessable();
     }
 }
