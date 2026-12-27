@@ -8,6 +8,7 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 
 - Laravel 12 foundation and Phase 3 administrator authentication have been verified by GitHub Actions.
 - Phase 4 category/music administration passed GitHub Actions verification: 33 automated tests (125 assertions), Composer validation, MySQL migrations/seeders, Vite production build and Laravel route verification.
+- Phase 5 private MIDI upload, rights confirmation and controlled downloads passed GitHub Actions verification: 50 automated tests (271 assertions), Composer validation, MySQL migrations/seeders, Vite production build and Laravel route verification.
 - PHP 8.3 / Composer 2 / Node.js 22 are used by GitHub Actions.
 - Local development target: Windows with XAMPP and MySQL/MariaDB.
 - GitHub Actions runs on Ubuntu; this is a separate CI environment.
@@ -20,6 +21,7 @@ SLmidi is a new Laravel portfolio project. It is being developed as a functional
 - Private MIDI storage and controlled downloads.
 - Admin authentication with role-protected dashboard and no public registration.
 - Administrator category and music CRUD, language/status management, unique slugs and protected draft workflow (Phase 4 verified).
+- Private MIDI upload validation, rights audit, safe replacement/removal, controlled downloads and download tracking (Phase 5 verified).
 - Basic download statistics.
 - Read-only REST API v1.
 
@@ -51,7 +53,7 @@ npm run build
 php artisan serve
 ```
 
-Create the slmidi MySQL database first and configure the database credentials in .env.
+Create the slmidi MySQL database first and configure the database credentials in .env. Optional settings: SLMIDI_MIDI_MAX_KILOBYTES=10240 (10 MiB) and SLMIDI_DOWNLOAD_RATE_LIMIT=30 per minute per client IP.
 
 ## Documentation
 

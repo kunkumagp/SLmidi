@@ -23,7 +23,7 @@ class AdminMusicManagementTest extends TestCase
     private function makeMusic(array $attributes): Music
     {
         $music = new Music($attributes);
-        $trusted = array_intersect_key($attributes, array_flip(['slug', 'midi_disk', 'midi_path', 'midi_size_bytes', 'midi_sha256', 'download_count', 'published_at']));
+        $trusted = array_intersect_key($attributes, array_flip(['slug', 'midi_disk', 'midi_path', 'midi_size_bytes', 'midi_sha256', 'download_count', 'published_at', 'rights_confirmed_at', 'rights_confirmed_by']));
         $music->forceFill($trusted)->save();
 
         return $music;
@@ -99,16 +99,21 @@ class AdminMusicManagementTest extends TestCase
     public function test_existing_music_can_be_published_only_when_its_private_file_exists(): void
     {
         Storage::fake('private');
-        Storage::disk('private')->put('midi/sample.mid', 'synthetic test fixture');
 
         $music = $this->makeMusic([
             'title' => 'Ready Track',
             'slug' => 'ready-track',
             'language' => 'en',
             'status' => 'draft',
-            'midi_disk' => 'private',
-            'midi_path' => 'midi/sample.mid',
         ]);
+        $path = 'music/'.$music->id.'/sample.mid';
+        Storage::disk('private')->put($path, 'synthetic test fixture');
+        $music->forceFill([
+            'midi_disk' => 'private',
+            'midi_path' => $path,
+            'rights_confirmed_at' => now(),
+            'rights_confirmed_by' => auth()->id(),
+        ])->save();
 
         $this->put(route('admin.music.update', $music), [
             'title' => 'Ready Track',

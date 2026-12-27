@@ -13,7 +13,6 @@ class Music extends Model
 
     protected $table = 'music';
 
-    // File paths, storage metadata, publication timestamps and counters are assigned only by trusted application code.
     protected $fillable = ['category_id', 'title', 'language', 'description', 'status'];
 
     protected function casts(): array
@@ -22,6 +21,7 @@ class Music extends Model
             'midi_size_bytes' => 'integer',
             'download_count' => 'integer',
             'published_at' => 'datetime',
+            'rights_confirmed_at' => 'datetime',
         ];
     }
 
@@ -33,5 +33,10 @@ class Music extends Model
     public function downloadEvents(): HasMany
     {
         return $this->hasMany(DownloadEvent::class);
+    }
+
+    public function rightsConfirmedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'rights_confirmed_by');
     }
 }
