@@ -73,7 +73,9 @@ Use Laravel's standard migrations and Eloquent relationships. The detailed schem
 ## 2.6 Authentication and authorization
 
 - Use Laravel's supported authentication approach compatible with the selected framework version.
-- Only administrator accounts can sign in; no public registration route.
+- Only accounts explicitly assigned the `admin` role can sign in; new accounts default to the non-privileged `user` role. No public registration route exists.
+- The first administrator is created through the interactive `php artisan slmidi:make-admin` command. The password is entered through a hidden prompt, must be at least 12 characters, and is never supplied as a command-line option.
+- Login attempts are limited to five per minute per normalized email and client IP. Session IDs are regenerated after login; logout invalidates the session and rotates the CSRF token.
 - Protect every admin route with authentication middleware and explicit authorization checks.
 - Use policies/gates for destructive or sensitive operations.
 - Validate and throttle login attempts using framework facilities.

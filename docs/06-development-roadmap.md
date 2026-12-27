@@ -24,10 +24,11 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** repository CI migrations, seeders, automated tests and frontend build pass; local Windows/XAMPP verification remains separately documented if not available.
 
 ## Phase 3 — Admin access
-- Implement admin authentication with no public registration.
-- Protect admin routes and enforce policies/gates.
+- Implemented in Issue #6: native session-based admin authentication, no public registration, explicit admin role checks and a secure interactive first-admin command.
+- Protect admin routes with authentication and admin middleware.
 - Add dashboard shell and navigation.
-- **Gate:** guest access denied; admin access verified; auth tests pass.
+- Verify login throttling, session regeneration/invalidation and non-admin denial.
+- **Gate:** CI must pass MySQL migrations/seeders, authentication/security tests and frontend build. Local Windows/XAMPP verification remains separately documented.
 
 ## Phase 4 — Catalogue administration
 - Implement category CRUD.

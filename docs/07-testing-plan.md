@@ -28,6 +28,11 @@ Tests must use an isolated test database and temporary test storage. Never run d
 ### Feature tests — admin
 - Guest cannot view dashboard or CRUD endpoints.
 - Admin can authenticate and access authorized pages.
+- Non-admin accounts cannot authenticate to or access the admin area.
+- Login attempts are rate limited by normalized email and client IP.
+- Session ID changes after login; logout invalidates the session and rotates the CSRF token.
+- First-admin Artisan command creates an explicitly privileged account without exposing its password.
+- New accounts default to a non-privileged role.
 - No public registration route exists.
 - Category CRUD validates required fields and unique slug.
 - Assigned category cannot be deleted without reassignment.
