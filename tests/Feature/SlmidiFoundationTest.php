@@ -11,6 +11,13 @@ class SlmidiFoundationTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }
+
     public function test_homepage_displays_the_slmidi_landing_page(): void
     {
         $this->get(route('home'))
@@ -31,7 +38,9 @@ class SlmidiFoundationTest extends TestCase
 
     public function test_catalogue_tables_exist_after_migration(): void
     {
-        $this->assertTrue(Schema::hasTables(['categories', 'music', 'download_events']));
+        $this->assertTrue(Schema::hasTable('categories'));
+        $this->assertTrue(Schema::hasTable('music'));
+        $this->assertTrue(Schema::hasTable('download_events'));
     }
 
     public function test_category_music_and_download_event_relationships_work(): void

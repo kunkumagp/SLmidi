@@ -1,6 +1,6 @@
 # 6. Development Roadmap
 
-Implementation starts only after this documentation pack is reviewed and the local environment is inspected. Each phase must be completed, tested, fixed and documented before moving to the next phase.
+Implementation starts only after the planning documentation baseline is reviewed. Each phase must be completed, tested, fixed and documented before moving to the next phase.
 
 ## Phase 0 — Documentation baseline
 - Complete and cross-check this documentation pack.
@@ -9,19 +9,19 @@ Implementation starts only after this documentation pack is reviewed and the loc
 - **Gate:** documentation is internally consistent; no application implementation begins before this gate.
 
 ## Phase 1 — Environment discovery
-- Inspect OS, PHP CLI/web runtime, Composer, MySQL/MariaDB, Node/npm and required PHP extensions.
-- Check available disk space and file permissions.
-- Select stable compatible Laravel and package versions.
-- Record exact versions and setup commands in README.
-- **Gate:** a minimal Laravel application can be installed and run in the target local environment.
+- Inspect the owner's Windows/XAMPP environment and actual PHP CLI/web runtime, Composer, MySQL/MariaDB, Node/npm and required PHP extensions when local access is available.
+- Use GitHub-hosted CI as a separate verification environment in the meantime.
+- Record exact CI versions and local setup commands in README.
+- **Gate:** a minimal Laravel application can be installed and run in the target local environment; until local access is tested, record this as deferred.
 
 ## Phase 2 — Laravel foundation
-- Create the new Laravel application.
-- Configure environment example, database connection and application timezone/locale.
-- Establish routes, layouts, error handling and baseline styling.
-- Add migrations and model relationships.
-- Add safe fictional metadata seeders.
-- **Gate:** migrations, seeders and baseline automated tests pass.
+- Create the new Laravel application and commit Composer/npm lockfiles.
+- Configure Windows/XAMPP-oriented environment example, MySQL/MariaDB connection and Asia/Colombo timezone.
+- Establish routes, Blade layouts, error handling and baseline responsive styling.
+- Add category, music and download-event migrations and Eloquent relationships.
+- Add safe fictional category metadata seeders only.
+- Configure actual-repository GitHub Actions checks for MySQL migrations, seeders, tests and frontend build.
+- **Gate:** repository CI migrations, seeders, automated tests and frontend build pass; local Windows/XAMPP verification remains separately documented if not available.
 
 ## Phase 3 — Admin access
 - Implement admin authentication with no public registration.
