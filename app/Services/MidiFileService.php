@@ -43,7 +43,7 @@ class MidiFileService
         try {
             DB::transaction(function () use ($music, $file, $admin, $attributes, $trustedAttributes, $newPath, $hash, $originalName): void {
                 $music->fill($attributes);
-                $music->forceFill(array_merge($trustedAttributes, [
+                $saved = $music->forceFill(array_merge($trustedAttributes, [
                     'midi_disk' => 'private',
                     'midi_path' => $newPath,
                     'original_filename' => $originalName,
@@ -52,6 +52,10 @@ class MidiFileService
                     'rights_confirmed_at' => now(),
                     'rights_confirmed_by' => $admin->getKey(),
                 ]))->save();
+
+                if (! $saved) {
+                    throw new RuntimeException('The MIDI metadata update was cancelled.');
+                }
             });
         } catch (Throwable $exception) {
             $this->deletePrivatePath($newPath, $music);
@@ -69,7 +73,7 @@ class MidiFileService
 
         DB::transaction(function () use ($music, $attributes, $trustedAttributes): void {
             $music->fill($attributes);
-            $music->forceFill(array_merge($trustedAttributes, [
+            $saved = $music->forceFill(array_merge($trustedAttributes, [
                 'midi_disk' => 'private',
                 'midi_path' => null,
                 'original_filename' => null,
@@ -78,6 +82,10 @@ class MidiFileService
                 'rights_confirmed_at' => null,
                 'rights_confirmed_by' => null,
             ]))->save();
+
+            if (! $saved) {
+                throw new RuntimeException('The MIDI removal update was cancelled.');
+            }
         });
 
         if (is_string($oldPath)) {
@@ -88,7 +96,11 @@ class MidiFileService
     public function deleteRecord(Music $music): void
     {
         $oldPath = $music->midi_disk === 'private' ? $music->midi_path : null;
-        DB::transaction(fn () => $music->delete());
+        DB::transaction(function () use ($music): void {
+            if (! $music->delete()) {
+                throw new RuntimeException('The music deletion was cancelled.');
+            }
+        });
 
         if (is_string($oldPath)) {
             $this->deletePrivatePath($oldPath, $music);

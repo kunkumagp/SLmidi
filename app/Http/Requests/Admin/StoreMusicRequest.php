@@ -23,7 +23,7 @@ class StoreMusicRequest extends FormRequest
             'status' => ['required', Rule::in(['draft', 'published'])],
             'midi_file' => ['nullable', 'file', 'max:'.config('slmidi.midi_max_kilobytes'), new ValidMidiFile()],
             'rights_confirmed' => $this->hasFile('midi_file') ? ['required', 'accepted'] : ['sometimes', 'prohibited'],
-            'remove_midi' => ['sometimes', 'boolean', 'prohibited_with:midi_file'],
+            'remove_midi' => ['sometimes', 'boolean', Rule::prohibitedIf(fn () => $this->hasFile('midi_file'))],
         ];
     }
 }

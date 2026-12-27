@@ -159,6 +159,27 @@ class MidiFileLifecycleTest extends TestCase
         $this->assertSame($this->admin->id, $fresh->rights_confirmed_by);
     }
 
+    public function test_database_update_failure_keeps_the_previous_file_and_metadata(): void
+    {
+        $music = $this->createDraftWithFile('Keep Old File');
+        $oldPath = $music->midi_path;
+
+        Music::saving(function (Music $record) use ($music) {
+            if ($record->is($music)) {
+                return false;
+            }
+        });
+
+        $this->from(route('admin.music.edit', $music))->put(route('admin.music.update', $music), [
+            'title' => $music->title, 'language' => 'en', 'status' => 'draft',
+            'midi_file' => $this->midiUpload('new-file.mid'), 'rights_confirmed' => '1',
+        ])->assertRedirect(route('admin.music.edit', $music))->assertSessionHasErrors('midi_file');
+
+        Storage::disk('private')->assertExists($oldPath);
+        $this->assertSame($oldPath, $music->fresh()->midi_path);
+        $this->assertCount(1, Storage::disk('private')->allFiles('music/'.$music->id));
+    }
+
     public function test_file_removal_requires_draft_and_clears_rights_audit(): void
     {
         $music = $this->createDraftWithFile();
