@@ -43,7 +43,7 @@ Implementation starts only after the planning documentation baseline is reviewed
 - Require explicit per-upload redistribution-rights confirmation with timestamp and admin audit; replacement requires fresh confirmation.
 - Implement safe replacement, removal and record deletion; unpublish before file removal; log filesystem cleanup failures.
 - Add rate-limited public download route for published, rights-confirmed records; atomically record event and counter.
-- **Gate:** pending final GitHub Actions verification. Local Windows/XAMPP verification remains deferred.
+- **Gate:** PASSED in GitHub Actions: 50 automated tests (271 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and Laravel route verification. Local Windows/XAMPP verification remains deferred.
 
 ## Phase 6 — Public website
 - Build responsive homepage, catalogue, search, filters, category/language navigation and detail pages.

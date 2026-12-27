@@ -57,7 +57,7 @@ erDiagram
         timestamp updated_at
     }
 
-    USERS ||--o{ MUSIC : confirms_rights
+    USERS |o--o{ MUSIC : confirms_rights
     CATEGORIES |o--o{ MUSIC : categorizes
     MUSIC ||--o{ DOWNLOAD_EVENTS : records
 ```

@@ -52,9 +52,9 @@ This document separates confirmed project decisions from implementation details 
 | Database | XAMPP MySQL-compatible MySQL/MariaDB. | Confirm actual local server/version when local access is available. |
 | Frontend build | Vite with Tailwind CSS 4. | Generated and built in GitHub Actions. |
 | Authentication scaffold | No public registration; admin auth is Phase 3. | Implement in Phase 3. |
-| MIDI validation | Validate .mid/.midi extension and Standard MIDI File header/track chunk structure; do not trust client MIME metadata. | Implemented in Phase 5; verify through CI. |
-| Publish rule | Require a valid file on the private disk and explicit current rights confirmation before publishing. | Implemented in Phase 5; verify through CI. |
-| Download tracking | Atomically record a download event and count when the application accepts/prepares the response; this cannot guarantee that a remote client fully saved every byte. | Implemented in Phase 5; verify through CI. |
+| MIDI validation | Validate .mid/.midi extension and Standard MIDI File header/track chunk structure; do not trust client MIME metadata. | Passed in Phase 5 GitHub Actions CI. |
+| Publish rule | Require a valid file on the private disk and explicit current rights confirmation before publishing. | Passed in Phase 5 GitHub Actions CI. |
+| Download tracking | Atomically record a download event and count when the application accepts/prepares the response; this cannot guarantee that a remote client fully saved every byte. | Passed in Phase 5 GitHub Actions CI. |
 | Category localization | Category names have optional Sinhala, English and Hindi fields. | UI fallback behavior in Phase 6. |
 | Deployment | Local development first; production host/domain not selected. | Revisit after local MVP verification. |
 
