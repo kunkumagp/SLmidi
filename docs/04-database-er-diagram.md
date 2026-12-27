@@ -41,6 +41,8 @@ erDiagram
         varchar original_filename
         bigint midi_size_bytes
         char midi_sha256
+        timestamp rights_confirmed_at
+        bigint rights_confirmed_by FK
         bigint download_count
         timestamp published_at
         timestamp created_at
@@ -55,6 +57,7 @@ erDiagram
         timestamp updated_at
     }
 
+    USERS ||--o{ MUSIC : confirms_rights
     CATEGORIES |o--o{ MUSIC : categorizes
     MUSIC ||--o{ DOWNLOAD_EVENTS : records
 ```
@@ -65,4 +68,5 @@ erDiagram
 - A music entry may have no category or belong to one category.
 - A music entry can have zero or many download events.
 - Each download event belongs to exactly one music entry.
-- Admin users are independent authentication records; role-based authorization controls access to admin operations.
+- An administrator may confirm rights for many music uploads; each current music file has zero or one confirming administrator.
+- Admin roles are used for authorization; the rights-confirmation foreign key is nullable if that admin account is later removed.

@@ -185,7 +185,7 @@ class MidiFileLifecycleTest extends TestCase
         $music = $this->createDraftWithFile();
         $oldPath = $music->midi_path;
 
-        $this->put(route('admin.music.update', $music), [
+        $this->from(route('admin.music.edit', $music))->put(route('admin.music.update', $music), [
             'title' => $music->title, 'language' => 'en', 'status' => 'published', 'remove_midi' => '1',
         ])->assertRedirect(route('admin.music.edit', $music))->assertSessionHasErrors('remove_midi');
 

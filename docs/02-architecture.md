@@ -67,8 +67,9 @@ Use Laravel's standard migrations and Eloquent relationships. The detailed schem
 - Do not create symbolic links for the MIDI private disk.
 - Restrict allowed file types and sizes through environment/config values (SLMIDI_MIDI_MAX_KILOBYTES).
 - Use a dedicated private disk rooted at storage/app/private/midi; no public symlink or static URL is created.
+- Public downloads are limited to 30 requests per minute per client IP by default; IP addresses are not stored in the download-event table.
 - Require per-upload rights confirmation and record the confirmation timestamp and admin account.
-- Validate file contents as well as browser-supplied MIME metadata; reject suspicious or malformed files.
+- Validate the Standard MIDI File header and declared track chunks; do not trust browser-supplied MIME metadata.
 - Keep original display filename separately only if required; sanitize it and never use it as a filesystem path.
 - Backups and retention are operational concerns; no external storage provider is required for the MVP.
 

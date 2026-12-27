@@ -73,7 +73,7 @@ Rules:
 - Publication is blocked unless a valid MIDI file exists on the private disk and rights_confirmed_at plus rights_confirmed_by identify the current upload's explicit rights confirmation.
 - Every file replacement requires a new rights confirmation. Removing a file clears its rights audit and requires the record to be a draft first.
 - Storage paths, original filenames, file metadata, rights audit fields, download counters and publication timestamps are assigned only by trusted application code and are excluded from mass assignment.
-- `midi_path` is never a public URL.
+- `midi_path` is a generated relative path on the dedicated private disk rooted outside the public web directory; it is never a public URL.
 - Deleting a music record must safely remove its private file and associated download events according to the chosen retention rule; perform storage cleanup carefully around DB transactions.
 
 ### download_events
@@ -94,7 +94,7 @@ Do not store IP addresses, full user-agent strings or personal identifiers. The 
 - Music belongs to zero or one Category.
 - Music has many DownloadEvents.
 - DownloadEvent belongs to one Music.
-- Users authenticate to the admin area; no user-to-music or public member relationship is needed.
+- Users authenticate to the admin area; `rights_confirmed_by` optionally links a music record to the administrator who confirmed its current file's redistribution rights. No public member relationship is needed.
 
 ## 3.4 Indexes
 
@@ -115,7 +115,7 @@ MySQL full-text indexing is not required initially. Search can use bounded, vali
 
 - Use foreign keys with restrictive behavior for category deletion.
 - For download events, choose cascade deletion with music only if event history is not required after content deletion; otherwise prevent deletion or retain an anonymized tombstone. MVP recommendation: cascade events when a music entry is permanently deleted, and document that deletion removes its statistics.
-- Update `download_count` atomically with event creation, or calculate counts from events for reporting. Avoid a race-prone read-then-write increment.
+- Update `download_count` atomically with event creation in one database transaction. A recorded event means the application accepted/prepared the response, not that the client received every byte.
 - Keep file operations outside assumptions of database atomicity. Handle orphan files and failed DB updates explicitly.
 
 ## 3.6 Seed and test data

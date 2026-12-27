@@ -73,7 +73,7 @@
 - Safe cleanup on failed replacement/deletion; unpublish before removing a file.
 - Provide a rate-limited controlled download route for published, rights-confirmed files; update download events and counters atomically.
 
-**Acceptance:** invalid or oversized files are rejected; private files cannot be fetched directly; storage failures leave the existing record/file in a consistent state.
+**Acceptance:** malformed, spoofed or oversized files are rejected; files are never publicly addressable; publishing requires a valid private file and current rights confirmation; storage failures retain the old file or log an orphan for maintenance.
 
 ### Statistics
 - Overall download count.
