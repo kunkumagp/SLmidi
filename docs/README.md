@@ -13,6 +13,7 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 7. [Testing plan](07-testing-plan.md) — automated and manual verification.
 8. [Repository structure](08-repository-structure.md) — planned Laravel layout.
 9. [Decisions and assumptions](09-decisions-and-assumptions.md) — approved decisions and items to verify.
+10. [Admin catalogue guide](11-admin-catalogue-guide.md) — administrator workflows for categories and music records.
 
 ## Baseline
 
@@ -20,7 +21,8 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 - Initial purpose: a functional, demonstrable portfolio project for CV and GitHub.
 - Stack direction: PHP, Laravel, MySQL, Blade and Tailwind CSS.
 - Public languages: Sinhala, English and Hindi.
-- Documentation is completed and reviewed before application implementation.
+- Documentation was completed and reviewed before application implementation.
+- Phase 4 category and music administration passed GitHub Actions verification on 2026-12-27.
 - Exact PHP, Laravel, Node and package versions are selected only after inspecting the actual development environment.
 
 ## Change control
@@ -30,7 +32,7 @@ Changes to the MVP scope or approved architecture must be recorded in the decisi
 ## Review status
 
 Planning pack review completed on 2026-12-27:
-- All nine planning topics and this index are present.
+- All nine original planning topics, the admin guide and this index are present.
 - Requirements, architecture, schema, ER relationships, features, roadmap and tests describe the same MVP boundaries.
 - The planned schema and ER diagram agree on the four core tables and their relationships.
 - Environment-dependent versions and deployment details remain explicitly deferred until environment discovery.

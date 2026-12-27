@@ -32,11 +32,13 @@ Tests must use an isolated test database and temporary test storage. Never run d
 - Login attempts are rate limited by normalized email and client IP.
 - Session ID changes after login; logout invalidates the session and rotates the CSRF token.
 - First-admin Artisan command creates an explicitly privileged account without exposing its password.
-- New accounts default to a non-privileged role.
+- New accounts default to a non-privileged role; mass assignment cannot promote a user to admin.
 - No public registration route exists.
-- Category CRUD validates required fields and unique slug.
+- Category CRUD validates required fields, localized labels, active state and sort order; generated slugs remain unique.
 - Assigned category cannot be deleted without reassignment.
-- Music CRUD validates language, status, slug and category.
+- Music CRUD validates language, status and category; generated slugs remain unique and update safely.
+- Publishing is rejected until a verified private MIDI file is present; public-disk paths are never accepted.
+- Music file paths, storage metadata and download counters cannot be set through mass assignment.
 - Non-admin access is denied if additional roles are introduced.
 
 ### File and download tests

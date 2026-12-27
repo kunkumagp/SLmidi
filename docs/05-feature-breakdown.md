@@ -50,15 +50,15 @@
 ### Category management
 - List, create, edit and delete categories.
 - Localized names and active/sort-order fields.
-- Slug validation and uniqueness.
+- Server-generated slug and uniqueness.
 - Prevent unsafe deletion when music is assigned.
 
 **Acceptance:** validation errors are shown clearly; category deletion never silently removes assigned music.
 
 ### Music management
 - List/search/filter admin entries.
-- Create and edit title, slug, language, description, category and publication status.
-- Draft/published transitions.
+- Create, edit and delete title, language, description, category and publication status; generate unique slugs server-side.
+- Draft/published workflow; publishing requires a verified private MIDI file and the Phase 5 rights-confirmation flow.
 - File availability indicator.
 - Safe deletion.
 

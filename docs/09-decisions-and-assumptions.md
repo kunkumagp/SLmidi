@@ -24,6 +24,7 @@ This document separates confirmed project decisions from implementation details 
 | D016 | New user records default to a non-privileged role; administrator privilege is assigned explicitly. | Approved |
 | D017 | The first administrator is created through a hidden interactive Artisan password prompt; no default credentials are committed. | Approved |
 | D018 | Admin login is limited to five attempts per minute per normalized email and client IP. | Approved |
+| D019 | Privileged roles and MIDI storage metadata/counters are excluded from mass assignment and assigned only by trusted application code. | Adopted security control |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 
@@ -49,7 +50,7 @@ This document separates confirmed project decisions from implementation details 
 | Frontend build | Vite with Tailwind CSS 4. | Generated and built in GitHub Actions. |
 | Authentication scaffold | No public registration; admin auth is Phase 3. | Implement in Phase 3. |
 | MIDI validation | Validate extension, MIME and actual MIDI structure sufficiently to reject non-MIDI files. | Implement and test with synthetic fixtures in Phase 5. |
-| Publish rule | Prefer requiring an authorized MIDI file before publishing an entry. | Confirm during catalogue/file workflow implementation. |
+| Publish rule | Require a verified file on the private disk before publishing; the file workflow must include an explicit rights confirmation. | Catalogue phase blocks publishing without a private file; rights confirmation is implemented with the Phase 5 upload workflow. |
 | Download tracking | Record an accepted download response; this cannot guarantee that a remote client fully saved every byte. | Implement and document the response lifecycle hook. |
 | Category localization | Category names have optional Sinhala, English and Hindi fields. | UI fallback behavior in Phase 6. |
 | Deployment | Local development first; production host/domain not selected. | Revisit after local MVP verification. |
