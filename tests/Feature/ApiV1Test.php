@@ -83,7 +83,7 @@ class ApiV1Test extends TestCase
         auth()->logout();
         $this->get('/api/v1/search')->assertUnprocessable()
             ->assertJsonPath('success', false)
-            ->assertJsonStructure(['message', 'errors.q']);
+            ->assertJsonStructure(['message', 'errors' => ['q']]);
 
         $this->get('/api/v1/search?q=Ocean')->assertOk()
             ->assertJsonCount(2, 'data');
@@ -129,6 +129,9 @@ class ApiV1Test extends TestCase
         $missing = $this->publish('API Missing File Record');
         Storage::disk('private')->delete($missing->midi_path);
 
+        $inactiveCategory = Category::create(['name' => 'API Inactive Category', 'slug' => 'api-inactive-category', 'is_active' => false]);
+        $inactive = $this->publish('API Inactive Category Record', 'en', $inactiveCategory);
+
         $unsafe = $this->publish('API Unsafe Path Record');
         $unsafe->forceFill(['midi_path' => '../public/exposed.mid'])->save();
 
@@ -136,7 +139,7 @@ class ApiV1Test extends TestCase
         $this->get('/api/v1/music')->assertOk()
             ->assertJsonCount(0, 'data');
 
-        foreach ([$draft, $unconfirmed, $missing, $unsafe] as $record) {
+        foreach ([$draft, $unconfirmed, $missing, $inactive, $unsafe] as $record) {
             $this->get('/api/v1/music/'.$record->slug)->assertNotFound()
                 ->assertJsonPath('success', false);
         }
