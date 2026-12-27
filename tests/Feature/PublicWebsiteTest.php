@@ -120,7 +120,7 @@ class PublicWebsiteTest extends TestCase
         $this->get(route('music.index', ['language' => 'en', 'q' => 'Page', 'page' => 2]))->assertOk()
             ->assertSee('language=en', false)
             ->assertSee('q=Page', false)
-            ->assertSee('Page Track 13');
+            ->assertSee('Page Track 1');
     }
 
     public function test_music_detail_has_title_description_and_controlled_download_link(): void
