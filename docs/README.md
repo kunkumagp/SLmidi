@@ -19,6 +19,7 @@ This directory contains the approved planning baseline, implementation guides an
 13. [REST API v1](13-rest-api-v1.md) — public read-only JSON endpoints, response contract, filters and limits.
 14. [Hardening review](14-hardening-review.md) — Phase 8 security findings, corrective actions, dependency audits and deferred production checks.
 15. [Portfolio packaging review](15-portfolio-packaging.md) — Phase 9 README, content/screenshot review, portfolio claims and deferred verification.
+16. [Final verification](16-final-verification.md) — Phase 10 project metadata, workflow, repository and delivery-readiness checks.
 
 ## Project baseline
 
@@ -26,7 +27,7 @@ This directory contains the approved planning baseline, implementation guides an
 - Purpose: a functional, demonstrable portfolio project for CV and GitHub.
 - Stack: PHP/Laravel, MySQL-compatible database, Blade and Tailwind CSS.
 - Public content languages: Sinhala, English and Hindi.
-- Phase 8 passed GitHub Actions on 2026-12-27: 78 tests (575 assertions), Composer audit clean and npm audit with zero vulnerabilities.
+- Phase 9 passed GitHub Actions: 78 tests (575 assertions), Composer audit clean and npm audit with zero vulnerabilities.
 - CI uses Ubuntu 24.04, PHP 8.3, Composer 2, Node.js 22 and MySQL 8.4.
 - Local Windows/XAMPP setup and manual browser/accessibility checks remain unverified.
 

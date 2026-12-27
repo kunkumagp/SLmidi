@@ -6,8 +6,9 @@ SLmidi is a new Laravel portfolio MVP: a responsive public music catalogue with 
 
 ## Project status
 
-- Completed through Phase 8: foundation, administrator access, catalogue management, private MIDI lifecycle, public website, REST API v1 and security hardening.
-- Latest verified Phase 8 result: 78 automated tests passed (575 assertions); Composer validation/audit, npm audit, MySQL migrations/seeders, Vite production build and Laravel route verification passed in GitHub Actions.
+- Phases 0–9 are implemented and merged into `dev`; Phase 10 is the final verification and delivery-readiness close-out.
+- The latest completed implementation baseline (Phase 9) passed GitHub Actions: 78 automated tests (575 assertions), Composer validation/audit, npm audit, MySQL migrations/seeders, Vite production build and Laravel route verification.
+- Phase 10 final verification results and remaining owner-environment checks are recorded in [docs/16-final-verification.md](docs/16-final-verification.md).
 - CI environment: GitHub-hosted Ubuntu 24.04, PHP 8.3, Composer 2, Node.js 22 and MySQL 8.4.
 - Local target: Windows with XAMPP and MySQL/MariaDB. Local Windows/XAMPP setup, manual browser/accessibility checks and a fresh local clone setup have not yet been verified.
 
@@ -39,7 +40,7 @@ SLmidi is a new Laravel portfolio MVP: a responsive public music catalogue with 
 | Automated tests | PHPUnit |
 | CI | GitHub Actions on Ubuntu 24.04 |
 
-Dependency versions are locked in composer.lock and package-lock.json.
+Dependency versions are locked in `composer.lock` and `package-lock.json`.
 
 ## Screenshots and live demo
 
@@ -60,96 +61,96 @@ Confirm that the terminal uses the intended XAMPP PHP executable. The actual loc
 ## Installation — Windows / XAMPP
 
 1. Start MySQL from the XAMPP Control Panel.
-2. Create a database named slmidi using utf8mb4 character set and utf8mb4_unicode_ci collation in phpMyAdmin.
+2. Create a database named `slmidi` using `utf8mb4` character set and `utf8mb4_unicode_ci` collation in phpMyAdmin.
 3. Clone this repository and open PowerShell in the project directory:
 
-   \`\`\`powershell
+   ```powershell
    cd C:\xampp\htdocs
    git clone https://github.com/kunkumagp/SLmidi.git
    cd SLmidi
-   \`\`\`
+   ```
 
 4. Install PHP dependencies and create the local environment file:
 
-   \`\`\`powershell
+   ```powershell
    composer install
    Copy-Item .env.example .env
-   \`\`\`
+   ```
 
-5. Edit .env and set the local database credentials. Keep database name slmidi, host 127.0.0.1, port 3306 and timezone Asia/Colombo unless your local setup differs.
+5. Edit `.env` and set the local database credentials. Keep database name `slmidi`, host `127.0.0.1`, port `3306` and timezone `Asia/Colombo` unless your local setup differs.
 6. Generate the application key and create the database tables plus fictional category metadata:
 
-   \`\`\`powershell
+   ```powershell
    php artisan key:generate
    php artisan migrate --seed
-   \`\`\`
+   ```
 
 7. Create the first administrator interactively. The password is entered through a hidden prompt and must not be committed or shared:
 
-   \`\`\`powershell
+   ```powershell
    php artisan slmidi:make-admin
-   \`\`\`
+   ```
 
 8. Install frontend dependencies and build assets:
 
-   \`\`\`powershell
+   ```powershell
    npm ci
    npm run build
-   \`\`\`
+   ```
 
 9. Start the Laravel development server:
 
-   \`\`\`powershell
+   ```powershell
    php artisan serve
-   \`\`\`
+   ```
 
-10. Open http://127.0.0.1:8000. The administrator login is at /admin/login.
+10. Open `http://127.0.0.1:8000`. The administrator login is at `/admin/login`.
 
-For Apache virtual-host use, point DocumentRoot to the project's public directory only (for example C:/xampp/htdocs/SLmidi/public), enable mod_rewrite, and never expose the repository root. Detailed Windows/XAMPP guidance and PHP configuration notes are in [docs/10-development-environment.md](docs/10-development-environment.md).
+For Apache virtual-host use, point `DocumentRoot` to the project's `public` directory only (for example `C:/xampp/htdocs/SLmidi/public`), enable `mod_rewrite`, and never expose the repository root. Detailed Windows/XAMPP guidance and PHP configuration notes are in [docs/10-development-environment.md](docs/10-development-environment.md).
 
 ### Private MIDI storage
 
-MIDI uploads are stored on the dedicated private disk under storage/app/private/midi. Do not create a public symlink to this directory and do not expose it through Apache. Only upload MIDI files that the administrator owns or is explicitly authorized to redistribute.
+MIDI uploads are stored on the dedicated private disk under `storage/app/private/midi`. Do not create a public symlink to this directory and do not expose it through Apache. Only upload MIDI files that the administrator owns or is explicitly authorized to redistribute.
 
 Optional environment settings:
-- SLMIDI_MIDI_MAX_KILOBYTES=10240 — 10 MiB default upload limit.
-- SLMIDI_DOWNLOAD_RATE_LIMIT=30 — per-minute download limit per client IP.
+- `SLMIDI_MIDI_MAX_KILOBYTES=10240` — 10 MiB default upload limit.
+- `SLMIDI_DOWNLOAD_RATE_LIMIT=30` — per-minute download limit per client IP.
 
 ## Tests and verification
 
 Run the automated test suite:
 
-\`\`\`powershell
+```powershell
 php artisan test
-\`\`\`
+```
 
 Useful CI-equivalent checks:
 
-\`\`\`powershell
+```powershell
 composer validate --no-check-publish
 composer audit --locked
 npm ci
 npm audit --audit-level=high
 npm run build
 php artisan route:list --except-vendor
-\`\`\`
+```
 
-The authoritative CI workflow also runs migrations and seeders against a disposable MySQL 8.4 service. Latest completed Phase 8 evidence:
-- [Laravel CI on dev](https://github.com/kunkumagp/SLmidi/actions/runs/52134595179)
-- [Environment smoke test on dev](https://github.com/kunkumagp/SLmidi/actions/runs/52134595195)
+The authoritative CI workflow also runs migrations and seeders against a disposable MySQL 8.4 service. Phase 9 baseline evidence:
+- [Laravel CI on dev](https://github.com/kunkumagp/SLmidi/actions/runs/52136789457)
+- [Environment smoke test on dev](https://github.com/kunkumagp/SLmidi/actions/runs/52136789465)
 
-These CI results are separate from local Windows/XAMPP verification.
+Phase 10 verification is recorded in [the final verification report](docs/16-final-verification.md). CI results are separate from local Windows/XAMPP verification.
 
 ## REST API v1
 
-Base path: /api/v1. The API is public and read-only; no API key is required.
+Base path: `/api/v1`. The API is public and read-only; no API key is required.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/v1/music | Browse music with search, filters and pagination |
-| GET | /api/v1/music/{slug} | Retrieve one public music record |
-| GET | /api/v1/categories | List active categories |
-| GET | /api/v1/search?q={term} | Search titles and descriptions |
+| GET | `/api/v1/music` | Browse music with search, filters and pagination |
+| GET | `/api/v1/music/{slug}` | Retrieve one public music record |
+| GET | `/api/v1/categories` | List active categories |
+| GET | `/api/v1/search?q={term}` | Search titles and descriptions |
 
 Pagination defaults to 12 records and is capped at 50. The API is rate-limited to 60 requests per minute per client IP. Private storage paths, original filenames, hashes, file sizes and administrator audit details are not exposed.
 
@@ -169,13 +170,14 @@ See the full [REST API v1 guide](docs/13-rest-api-v1.md) for response examples, 
 - [REST API v1](docs/13-rest-api-v1.md)
 - [Phase 8 security hardening review](docs/14-hardening-review.md)
 - [Phase 9 portfolio packaging review](docs/15-portfolio-packaging.md)
+- [Phase 10 final verification](docs/16-final-verification.md)
 
 ## Scope and known limitations
 
 This is a portfolio MVP, not a production-scale commercial music service. It intentionally excludes AI features, payments/subscriptions, social networking, mobile apps, music production tools, cloud storage, microservices and enterprise-scale infrastructure.
 
 - Public API is read-only; there are no API write endpoints, API keys, OAuth or SDK.
-- Search uses MySQL/MariaDB title and description LIKE queries.
+- Search uses MySQL/MariaDB title and description `LIKE` queries.
 - Catalogue pagination is database-bounded; private-file existence is checked for the requested page. A manually removed file can temporarily make a page shorter until its stale record is repaired.
 - No external penetration test, load test or production-host review has been performed.
 - HSTS and Content Security Policy remain deferred until HTTPS and deployed asset behavior can be verified.
@@ -187,8 +189,8 @@ This is a portfolio MVP, not a production-scale commercial music service. It int
 
 Only MIDI files owned by the project or explicitly licensed/authorized for redistribution may be uploaded. The repository seeder contains fictional category metadata only; no copyrighted MIDI sample files are bundled.
 
-Never commit .env, credentials, administrator passwords, local database dumps, private uploads or production secrets. Review [docs/14-hardening-review.md](docs/14-hardening-review.md) and [docs/15-portfolio-packaging.md](docs/15-portfolio-packaging.md) before presenting or deploying the project.
+Never commit `.env`, credentials, administrator passwords, local database dumps, private uploads or production secrets. Review [docs/14-hardening-review.md](docs/14-hardening-review.md), [docs/15-portfolio-packaging.md](docs/15-portfolio-packaging.md) and [docs/16-final-verification.md](docs/16-final-verification.md) before presenting or deploying the project.
 
 ## License and attribution
 
-No project-level open-source license has been declared. Third-party framework and package licenses remain governed by their respective upstream projects and package metadata. Obtain an explicit project license decision before redistributing this repository under an open-source license.
+No project-level open-source license has been declared. The Composer project metadata intentionally does not assign a license. Third-party framework and package licenses remain governed by their respective upstream projects and package metadata. Obtain an explicit project license decision before redistributing this repository under an open-source license.
