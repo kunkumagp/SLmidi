@@ -1,52 +1,64 @@
 # SLmidi
 
-SLmidi is a Laravel-based music discovery and MIDI download website being developed as a professional software development portfolio project.
+**A multilingual MIDI music discovery platform** for Sinhala, English and Hindi music.
 
-## Project Overview
+SLmidi is a new Laravel portfolio project. It is being developed as a functional MVP with a public music catalogue, controlled downloads, an administration area and a read-only REST API.
 
-The project is a new implementation inspired by the original SLmidi concept. It will organize MIDI files by language and provide a simple way for visitors to browse, search, view details, and download available files.
+## Current status
 
-## Initial Content Languages
+- Laravel 12 foundation has been implemented; GitHub Actions verification passed.
+- PHP 8.3 / Composer 2 / Node.js 22 are used by GitHub Actions.
+- Local development target: Windows with XAMPP and MySQL/MariaDB.
+- GitHub Actions runs on Ubuntu; this is a separate CI environment.
+- The Windows/XAMPP environment has not yet been tested on the owner's PC; local verification is deferred.
 
-- Sinhala
-- English
-- Hindi
+## Planned MVP features
 
-## Technology Stack
+- Sinhala, English and Hindi music catalogue.
+- Search, language/category browsing and music detail pages.
+- Private MIDI storage and controlled downloads.
+- Admin authentication and catalogue management.
+- Basic download statistics.
+- Read-only REST API v1.
 
-The planned technology stack includes:
+Only MIDI files owned by the project or explicitly licensed/authorized for redistribution may be uploaded. No copyrighted sample music is included.
 
-- PHP
-- Laravel
-- MySQL
-- Laravel Blade
-- Tailwind CSS
+## Technology
 
-Exact framework and runtime versions will be selected after checking the development environment.
+- PHP 8.3+
+- Laravel 12
+- MySQL / compatible MariaDB
+- Blade templates
+- Tailwind CSS 4 and Vite
+- PHPUnit
+- GitHub Actions
 
-## MVP Scope
+## Local setup
 
-The initial release is focused on a functional portfolio MVP, including:
+See docs/10-development-environment.md for Windows/XAMPP setup instructions.
 
-- Responsive public website
-- Music library with search and categories
-- Music detail pages and controlled MIDI downloads
-- Admin authentication and content management
-- MIDI file upload and metadata management
-- Basic download statistics
-- Versioned read-only REST API
-- Automated tests and setup documentation
+Quick start after installing the prerequisites:
 
-AI features, payments, subscriptions, social features, and large-scale commercial infrastructure are outside the initial MVP scope.
+```powershell
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm ci
+npm run build
+php artisan serve
+```
 
-## Development Status
+Create the slmidi MySQL database first and configure the database credentials in .env.
 
-Planning and technical documentation will be completed before implementation begins. Features will be added in phases and verified with tests.
+## Documentation
 
-## Content and Licensing
+Project requirements, architecture, database design, roadmap, testing and development environment notes are in the docs directory (docs/README.md).
 
-Only MIDI files that are owned, licensed, or otherwise authorized for distribution will be included. No copyrighted music files will be committed to this repository without the necessary rights.
+## Scope exclusions
 
-## Project Purpose
+The initial portfolio MVP does not include AI features, subscriptions/payments, social networking, mobile apps, music production tools, cloud storage, microservices or commercial-scale infrastructure.
 
-This repository demonstrates practical PHP and Laravel application development. It is a portfolio project and is not presented as a completed commercial music platform.
+## Project status disclaimer
+
+This repository is an active portfolio project. Features are described as planned until they are implemented and verified. No performance claims or production-readiness claims are made.

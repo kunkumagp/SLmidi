@@ -55,7 +55,7 @@ erDiagram
         timestamp updated_at
     }
 
-    CATEGORIES ||--o{ MUSIC : categorizes
+    CATEGORIES |o--o{ MUSIC : categorizes
     MUSIC ||--o{ DOWNLOAD_EVENTS : records
 ```
 

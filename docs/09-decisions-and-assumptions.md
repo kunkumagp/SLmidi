@@ -19,34 +19,36 @@ This document separates confirmed project decisions from implementation details 
 | D011 | Only owned, licensed or otherwise authorized MIDI content may be stored or distributed. | Approved |
 | D012 | Prepare and review planning documentation before application implementation. | Approved |
 | D013 | Do not expand scope without explicit approval. | Approved |
+| D014 | Owner's local development computer uses Windows and XAMPP; GitHub Actions Ubuntu is a separate CI environment. | Confirmed |
 
 ## 9.2 Technical recommendations adopted as planning baseline
 
-These are architecture recommendations for the MVP and may be refined during implementation without changing product scope:
 - Conventional modular Laravel monolith.
 - Private local filesystem disk for MIDI files and controller-mediated downloads.
 - Session-based administrator authentication; no public registration.
 - Eloquent ORM, migrations, Form Requests, API Resources and policies/gates.
-- Read-only API under `/api/v1`.
-- MySQL `LIKE` search with pagination; no external search service.
-- PHPUnit or Pest, selected for compatibility with the Laravel version.
-- Fictional metadata seeders and synthetic test MIDI fixtures only.
+- Read-only API under /api/v1.
+- MySQL/MariaDB LIKE search with pagination; no external search service.
+- PHPUnit, using the Laravel 12 skeleton's default test runner.
+- Fictional category metadata seeders and synthetic test MIDI fixtures only.
 - Do not store visitor IP addresses or full user-agent strings by default.
+- Local timezone is Asia/Colombo; timestamps are stored consistently and displayed in the site timezone.
 
 ## 9.3 Assumptions to verify
 
 | Item | Current assumption | Verification point |
 |---|---|---|
-| PHP version | PHP 8.3 or a compatible newer stable version is preferred. | Inspect actual local CLI and web runtime before Laravel selection. |
-| Laravel version | Choose a stable supported version compatible with installed PHP and dependencies. | Phase 1 environment discovery. |
-| Database | MySQL or compatible MariaDB is available. | Inspect local environment and version. |
-| Frontend build | Tailwind build workflow will use the package tooling supported by selected Laravel starter setup. | Check Node/npm availability; choose Vite-compatible versions. |
-| Authentication scaffold | Use a maintained Laravel-compatible option or a minimal first-party implementation. | Compare compatibility and keep dependencies lean. |
-| MIDI validation | Validate extension, MIME and actual MIDI structure sufficiently to reject non-MIDI files. | Select/implement validation strategy and test with synthetic fixtures. |
-| Publish rule | Prefer requiring an authorized MIDI file before publishing an entry. | Confirm during catalogue/file workflow implementation; document any change. |
-| Download tracking | Record an accepted download response; this cannot guarantee that a remote client fully saved every byte. | Implement and document the chosen response lifecycle hook. |
-| Category localization | Category names can have optional Sinhala, English and Hindi fields. | Confirm UI fallback behavior during design implementation. |
-| Deployment | Local development first; production host/domain not selected. | Revisit only after local MVP is verified. |
+| Local OS | Windows with XAMPP. | Supplied by owner; local versions not yet inspected. |
+| PHP version | PHP 8.3 is used in CI; local PHP must satisfy Laravel 12 dependencies. | Inspect XAMPP CLI and Apache PHP versions locally. |
+| Laravel version | Laravel 12. | Confirmed by generated application and lockfile. |
+| Database | XAMPP MySQL-compatible MySQL/MariaDB. | Confirm actual local server/version when local access is available. |
+| Frontend build | Vite with Tailwind CSS 4. | Generated and built in GitHub Actions. |
+| Authentication scaffold | No public registration; admin auth is Phase 3. | Implement in Phase 3. |
+| MIDI validation | Validate extension, MIME and actual MIDI structure sufficiently to reject non-MIDI files. | Implement and test with synthetic fixtures in Phase 5. |
+| Publish rule | Prefer requiring an authorized MIDI file before publishing an entry. | Confirm during catalogue/file workflow implementation. |
+| Download tracking | Record an accepted download response; this cannot guarantee that a remote client fully saved every byte. | Implement and document the response lifecycle hook. |
+| Category localization | Category names have optional Sinhala, English and Hindi fields. | UI fallback behavior in Phase 6. |
+| Deployment | Local development first; production host/domain not selected. | Revisit after local MVP verification. |
 
 ## 9.4 Explicitly deferred
 
