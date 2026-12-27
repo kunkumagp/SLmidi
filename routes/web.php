@@ -1,12 +1,12 @@
 <?php
 
-use App\\Http\\Controllers\\Admin\\Auth\\LoginController;
-use App\\Http\\Controllers\\Admin\\Catalogue\\CategoryController;
-use App\\Http\\Controllers\\Admin\\Catalogue\\MusicController as AdminMusicController;
-use App\\Http\\Controllers\\Downloads\\DownloadController;
-use App\\Http\\Controllers\\PublicSite\\HomeController;
-use App\\Http\\Controllers\\PublicSite\\MusicController as PublicMusicController;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\Catalogue\CategoryController;
+use App\Http\Controllers\Admin\Catalogue\MusicController as AdminMusicController;
+use App\Http\Controllers\Downloads\DownloadController;
+use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\MusicController as PublicMusicController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/music', [PublicMusicController::class, 'index'])->name('music.index');
