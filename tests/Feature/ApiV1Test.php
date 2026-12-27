@@ -60,6 +60,10 @@ class ApiV1Test extends TestCase
             ->assertJsonPath('meta.per_page', 2)
             ->assertJsonCount(2, 'data')
             ->assertJsonStructure(['success', 'data', 'meta' => ['current_page', 'per_page', 'total', 'last_page'], 'links' => ['first', 'last', 'prev', 'next']]);
+
+        $this->get('/api/v1/music?per_page=2&page=2')->assertOk()
+            ->assertJsonPath('meta.current_page', 2)
+            ->assertJsonCount(1, 'data');
     }
 
     public function test_music_endpoint_filters_by_language_and_active_category(): void
@@ -157,6 +161,19 @@ class ApiV1Test extends TestCase
 
         $this->get('/api/v1/music?category=unknown')->assertUnprocessable()
             ->assertJsonStructure(['errors' => ['category']]);
+    }
+
+    public function test_api_rate_limit_returns_a_consistent_json_error(): void
+    {
+        auth()->logout();
+
+        for ($attempt = 0; $attempt < 60; $attempt++) {
+            $this->get('/api/v1/categories')->assertOk();
+        }
+
+        $this->get('/api/v1/categories')->assertStatus(429)
+            ->assertJsonPath('success', false)
+            ->assertJsonPath('message', 'Too many requests.');
     }
 
     public function test_api_unknown_resource_and_unsupported_write_method_return_json_errors(): void
