@@ -1,9 +1,9 @@
 <?php
 
-namespace App\\Support;
+namespace App\Support;
 
-use Illuminate\\Database\\Eloquent\\Model;
-use Illuminate\\Support\\Str;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 class UniqueSlug

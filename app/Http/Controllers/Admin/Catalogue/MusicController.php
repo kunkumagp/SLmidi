@@ -1,17 +1,17 @@
 <?php
 
-namespace App\\Http\\Controllers\\Admin\\Catalogue;
+namespace App\Http\Controllers\Admin\Catalogue;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Http\\Requests\\Admin\\StoreMusicRequest;
-use App\\Http\\Requests\\Admin\\UpdateMusicRequest;
-use App\\Models\\Category;
-use App\\Models\\Music;
-use App\\Support\\UniqueSlug;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Support\\Facades\\Storage;
-use Illuminate\\View\\View;
-use Illuminate\\Validation\\Rule;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreMusicRequest;
+use App\Http\Requests\Admin\UpdateMusicRequest;
+use App\Models\Category;
+use App\Models\Music;
+use App\Support\UniqueSlug;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+use Illuminate\Validation\Rule;
 
 class MusicController extends Controller
 {

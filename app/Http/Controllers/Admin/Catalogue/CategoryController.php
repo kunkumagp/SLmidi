@@ -1,15 +1,15 @@
 <?php
 
-namespace App\\Http\\Controllers\\Admin\\Catalogue;
+namespace App\Http\Controllers\Admin\Catalogue;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Http\\Requests\\Admin\\StoreCategoryRequest;
-use App\\Http\\Requests\\Admin\\UpdateCategoryRequest;
-use App\\Models\\Category;
-use App\\Support\\UniqueSlug;
-use Illuminate\\Database\\QueryException;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\View\\View;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreCategoryRequest;
+use App\Http\Requests\Admin\UpdateCategoryRequest;
+use App\Models\Category;
+use App\Support\UniqueSlug;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
