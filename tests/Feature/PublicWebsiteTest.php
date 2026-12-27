@@ -144,6 +144,22 @@ class PublicWebsiteTest extends TestCase
         $this->get(route('music.show', $music->slug))->assertNotFound();
     }
 
+    public function test_unconfirmed_or_unsafe_private_records_are_not_public(): void
+    {
+        $unconfirmed = $this->publish('Unconfirmed Track');
+        $unconfirmed->forceFill(['rights_confirmed_at' => null, 'rights_confirmed_by' => null])->save();
+
+        $unsafe = $this->publish('Unsafe Path Track');
+        $unsafe->forceFill(['midi_path' => '../public/unsafe.mid'])->save();
+
+        auth()->logout();
+        $this->get(route('music.index'))->assertOk()
+            ->assertDontSee('Unconfirmed Track')
+            ->assertDontSee('Unsafe Path Track');
+        $this->get(route('music.show', $unconfirmed->slug))->assertNotFound();
+        $this->get(route('music.show', $unsafe->slug))->assertNotFound();
+    }
+
     public function test_missing_private_file_is_hidden_from_home_catalogue_and_detail(): void
     {
         $music = $this->publish('Missing File Track');
