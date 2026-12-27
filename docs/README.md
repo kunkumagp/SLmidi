@@ -13,7 +13,8 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 7. [Testing plan](07-testing-plan.md) — automated and manual verification.
 8. [Repository structure](08-repository-structure.md) — planned Laravel layout.
 9. [Decisions and assumptions](09-decisions-and-assumptions.md) — approved decisions and items to verify.
-10. [Admin catalogue guide](11-admin-catalogue-guide.md) — administrator workflows for categories and music records.
+10. [Development environment](10-development-environment.md) — GitHub CI and local Windows/XAMPP setup guidance.
+11. [Admin catalogue guide](11-admin-catalogue-guide.md) — administrator workflows for categories and music records.
 
 ## Baseline
 
@@ -32,7 +33,7 @@ Changes to the MVP scope or approved architecture must be recorded in the decisi
 ## Review status
 
 Planning pack review completed on 2026-12-27:
-- All nine original planning topics, the admin guide and this index are present.
+- All nine original planning topics, the development environment guide, admin catalogue guide and this index are present.
 - Requirements, architecture, schema, ER relationships, features, roadmap and tests describe the same MVP boundaries.
 - The planned schema and ER diagram agree on the four core tables and their relationships.
 - Environment-dependent versions and deployment details remain explicitly deferred until environment discovery.
