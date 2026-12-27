@@ -1,0 +1,3 @@
+# Development environment
+
+Phase 1 uses GitHub-hosted Ubuntu 24.04 runners. Local setup is deferred by owner approval. Target PHP 8.3, Composer 2, Node 22, MySQL 8.4 and Laravel 12. These are compatibility targets, not verified local versions. The environment workflow installs a disposable Laravel skeleton outside the repository, checks extensions, connects to an isolated MySQL service, migrates, runs the default test suite and builds frontend assets. No application source or production credentials are committed. Exact resolved dependency versions are recorded in CI logs; Phase 2 must commit dependency lockfiles. A successful run is required before merging Phase 1. Local compatibility remains unverified.
