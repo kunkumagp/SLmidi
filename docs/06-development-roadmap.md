@@ -45,10 +45,9 @@ Implementation starts only after the planning documentation baseline is reviewed
 - **Gate:** PASSED in GitHub Actions: 72 automated tests (535 assertions), Composer validation, MySQL 8.4 migrations/seeders, Vite production build and route verification. API routes are registered and read-only; local Windows/XAMPP checks remain deferred.
 
 ## Phase 8 — Hardening and quality review
-- Run full automated suite.
-- Review authorization, validation, storage, logs, query performance and accessibility basics.
-- Fix defects; inspect dependency and configuration hygiene.
-- **Gate:** no known critical/high-severity defects; all required tests pass.
+- In progress on Issue #11: review authorization, validation, storage, logs, query performance, response headers, dependency and configuration hygiene.
+- Fix confirmed defects and add regression tests; keep public visibility rules consistent across homepage, detail and download endpoints.
+- **Gate:** pending final GitHub Actions verification and dependency audit; Windows/XAMPP and manual browser checks remain deferred.
 
 ## Phase 9 — Portfolio packaging
 - Complete root README with actual versions, installation, setup, screenshots, API documentation, tests and limitations.

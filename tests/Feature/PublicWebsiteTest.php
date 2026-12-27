@@ -110,6 +110,28 @@ class PublicWebsiteTest extends TestCase
         $this->get(route('music.show', $music->slug))->assertNotFound();
     }
 
+    public function test_homepage_and_direct_download_hide_music_in_inactive_categories(): void
+    {
+        $category = Category::create(['name' => 'Disabled Category', 'slug' => 'disabled-category', 'is_active' => false]);
+        $music = $this->publish('Disabled Category Track', 'en', $category);
+
+        auth()->logout();
+
+        $this->get(route('home'))->assertOk()->assertDontSee('Disabled Category Track');
+        $this->get(route('music.download', $music->slug))->assertNotFound();
+        $this->assertSame(0, $music->fresh()->download_count);
+        $this->assertDatabaseMissing('download_events', ['music_id' => $music->id]);
+    }
+
+    public function test_public_pages_include_baseline_security_headers(): void
+    {
+        $this->get(route('home'))->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    }
+
     public function test_catalogue_pagination_preserves_search_and_filter_parameters(): void
     {
         for ($i = 1; $i <= 13; $i++) {
