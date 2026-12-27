@@ -1,6 +1,6 @@
-# SLmidi Planning Documentation
+# SLmidi Project Documentation
 
-This directory contains the approved planning baseline for the new SLmidi portfolio MVP. Read the documents in numerical order before implementation.
+This directory contains the approved planning baseline, implementation guides and phase review records for the new SLmidi portfolio MVP.
 
 ## Document index
 
@@ -18,30 +18,22 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 12. [Public website guide](12-public-website-guide.md) — visitor-facing homepage, catalogue, search, filters and downloads.
 13. [REST API v1](13-rest-api-v1.md) — public read-only JSON endpoints, response contract, filters and limits.
 14. [Hardening review](14-hardening-review.md) — Phase 8 security findings, corrective actions, dependency audits and deferred production checks.
+15. [Portfolio packaging review](15-portfolio-packaging.md) — Phase 9 README, content/screenshot review, portfolio claims and deferred verification.
 
-## Baseline
+## Project baseline
 
 - Project: **SLmidi**, a new implementation; it is not a migration of the former website.
-- Initial purpose: a functional, demonstrable portfolio project for CV and GitHub.
-- Stack direction: PHP, Laravel, MySQL, Blade and Tailwind CSS.
-- Public languages: Sinhala, English and Hindi.
-- Documentation was completed and reviewed before application implementation.
-- Phase 4 category and music administration passed GitHub Actions verification on 2026-12-27.
-- Phase 5 private MIDI lifecycle passed GitHub Actions verification on 2026-12-27 (50 tests, 271 assertions).
-- Phase 6 public website passed GitHub Actions verification on 2026-12-27 (63 tests, 375 assertions).
-- Phase 7 REST API v1 passed GitHub Actions verification on 2026-12-27 (72 tests, 535 assertions).
-- Phase 8 hardening passed GitHub Actions verification on 2026-12-27 (78 tests, 575 assertions; Composer and npm dependency audits clean).
-- Exact PHP, Laravel, Node and package versions are selected only after inspecting the actual development environment.
+- Purpose: a functional, demonstrable portfolio project for CV and GitHub.
+- Stack: PHP/Laravel, MySQL-compatible database, Blade and Tailwind CSS.
+- Public content languages: Sinhala, English and Hindi.
+- Phase 8 passed GitHub Actions on 2026-12-27: 78 tests (575 assertions), Composer audit clean and npm audit with zero vulnerabilities.
+- CI uses Ubuntu 24.04, PHP 8.3, Composer 2, Node.js 22 and MySQL 8.4.
+- Local Windows/XAMPP setup and manual browser/accessibility checks remain unverified.
 
 ## Change control
 
 Changes to the MVP scope or approved architecture must be recorded in the decisions document and approved before implementation. Keep implementation aligned with this pack. Do not add AI, monetization, social, mobile-app or enterprise-scale capabilities to the MVP without explicit approval.
 
-## Review status
+## Verification language
 
-Planning pack review completed on 2026-12-27:
-- All nine original planning topics, the development environment guide, admin catalogue guide and this index are present.
-- Requirements, architecture, schema, ER relationships, features, roadmap and tests describe the same MVP boundaries.
-- The planned schema and ER diagram agree on the four core tables and their relationships.
-- Environment-dependent versions and deployment details remain explicitly deferred until environment discovery.
-- No application source code or MIDI assets are part of this documentation task.
+Distinguish GitHub Actions results from local Windows/XAMPP and browser results. Do not claim screenshots, production deployment, external penetration testing, load testing or local setup unless those activities have actually been performed and recorded.
