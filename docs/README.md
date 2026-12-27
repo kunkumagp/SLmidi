@@ -26,7 +26,7 @@ This directory contains the approved planning baseline for the new SLmidi portfo
 - Documentation was completed and reviewed before application implementation.
 - Phase 4 category and music administration passed GitHub Actions verification on 2026-12-27.
 - Phase 5 private MIDI lifecycle passed GitHub Actions verification on 2026-12-27 (50 tests, 271 assertions).
-- Phase 6 public website passed GitHub Actions verification on 2026-12-27 (63 tests, 374 assertions).
+- Phase 6 public website passed GitHub Actions verification on 2026-12-27 (63 tests, 375 assertions).
 - Exact PHP, Laravel, Node and package versions are selected only after inspecting the actual development environment.
 
 ## Change control
