@@ -38,5 +38,8 @@
 @if ($popular->isNotEmpty())
 <section class="border-y border-white/10 bg-slate-900/50"><div class="mx-auto max-w-7xl px-5 py-14 sm:px-6"><p class="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Listener favourites</p><h2 class="mt-2 text-2xl font-black text-white">Popular music</h2><div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach ($popular as $item) @include('public.partials.music-card', ['item' => $item]) @endforeach</div></div></section>
 @endif
+@if ($recent->isEmpty() && $popular->isEmpty())
+<section class="mx-auto max-w-7xl px-5 py-14 sm:px-6"><div class="rounded-2xl border border-dashed border-white/15 bg-slate-900/50 px-6 py-12 text-center"><h2 class="text-xl font-bold text-white">The music collection is growing</h2><p class="mt-2 text-sm text-slate-400">There are no published MIDI tracks available just yet. Please check back soon.</p><a href="{{ route('music.index') }}" class="mt-5 inline-flex rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950">Explore the library</a></div></section>
+@endif
 <section id="about" class="mx-auto max-w-7xl px-5 py-16 sm:px-6"><div class="rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-900/30 p-8 sm:p-12"><p class="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">About SLmidi</p><h2 class="mt-4 max-w-2xl text-3xl font-black text-white">A fresh home for music in MIDI format.</h2><p class="mt-5 max-w-3xl leading-7 text-slate-400">SLmidi brings Sinhala, English and Hindi MIDI music together in one easy-to-explore library. Downloads are provided only for files that have been confirmed for redistribution.</p></div></section>
 @endsection
