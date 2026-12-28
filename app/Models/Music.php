@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Music extends Model
 {
@@ -38,5 +39,20 @@ class Music extends Model
     public function rightsConfirmedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'rights_confirmed_by');
+    }
+
+    public function artists(): BelongsToMany
+    {
+        return $this->belongsToMany(Artist::class, 'artist_music');
+    }
+
+    public function lyrics(): BelongsToMany
+    {
+        return $this->belongsToMany(Lyric::class, 'lyric_music');
+    }
+
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(Category::class, 'category_music');
     }
 }
