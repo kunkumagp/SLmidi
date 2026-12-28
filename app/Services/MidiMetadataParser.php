@@ -78,7 +78,7 @@ class MidiMetadataParser
                             $key = self::KEYS[($sf + 12) % 12];
                             $mode = $mi === 1 ? 'Minor' : 'Major';
                         }
-                    } elseif ($type === 0x58 && $n >= 2) {
+                    } elseif ($type === 0x58 && $n >= 2 && ord($value[1]) <= 7) {
                         $signature = ord($value[0]).'/'.(2 ** ord($value[1]));
                     }
                     if ($type === 0x2F) break;
