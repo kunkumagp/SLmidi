@@ -85,7 +85,7 @@ class BulkMidiImportUploadTest extends TestCase
                 $item->id => [
                     'selected' => '1',
                     'title' => 'Unusual Song',
-                    'artist_name' => '',
+                    'artist_id' => '',
                     'language' => 'si',
                 ],
             ],
