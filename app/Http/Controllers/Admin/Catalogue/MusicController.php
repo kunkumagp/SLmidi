@@ -23,9 +23,29 @@ class MusicController extends Controller
 
     public function index(): View
     {
-        $filters = request()->validate(['q'=>['nullable','string','max:100'],'language'=>['nullable',Rule::in(['si','en','hi'])],'status'=>['nullable',Rule::in(['draft','published'])]]);
-        $music = Music::query()->with(['category','artists'])->when($filters['q']??null,function($q,$search){$term=trim($search);$q->where(fn($n)=>$n->where('title','like',"%$term%")->orWhere('artist','like',"%$term%")->orWhereHas('artists',fn($a)=>$a->where('name','like',"%$term%"));})->when($filters['language']??null,fn($q,$v)=>$q->where('language',$v))->when($filters['status']??null,fn($q,$v)=>$q->where('status',$v))->latest('id')->paginate(15)->withQueryString();
-        return view('admin.music.index',compact('music'));
+        $filters = request()->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'language' => ['nullable', Rule::in(['si', 'en', 'hi'])],
+            'status' => ['nullable', Rule::in(['draft', 'published'])],
+        ]);
+
+        $music = Music::query()
+            ->with(['category', 'artists'])
+            ->when($filters['q'] ?? null, function ($query, $search): void {
+                $term = trim($search);
+                $query->where(function ($nested) use ($term): void {
+                    $nested->where('title', 'like', '%'.$term.'%')
+                        ->orWhere('artist', 'like', '%'.$term.'%')
+                        ->orWhereHas('artists', fn ($artists) => $artists->where('name', 'like', '%'.$term.'%'));
+                });
+            })
+            ->when($filters['language'] ?? null, fn ($query, $language) => $query->where('language', $language))
+            ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.music.index', compact('music'));
     }
 
     public function create(): View { return view('admin.music.create',['music'=>new Music(),'categories'=>Category::orderBy('name')->get(),'artists'=>Artist::orderBy('name')->get(),'lyrics'=>Lyric::orderBy('title')->get()]); }
