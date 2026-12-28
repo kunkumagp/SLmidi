@@ -103,6 +103,8 @@ class MusicController extends Controller
         $description = trim(strip_tags((string) $music->description));
         $description = $description !== '' ? mb_substr($description, 0, 155) : 'Explore '.$music->title.' in the SLmidi music library.';
 
-        return view('public.music.show', compact('music', 'description'));
+        $publishedLyrics = $music->lyrics->where('status', 'published')->whereNotNull('rights_confirmed_at')->whereNotNull('rights_confirmed_by');
+
+        return view('public.music.show', compact('music', 'description', 'publishedLyrics'));
     }
 }
