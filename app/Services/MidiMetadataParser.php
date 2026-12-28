@@ -94,7 +94,7 @@ class MidiMetadataParser
                     $a = ord($data[$pos++]);
                     $velocity = $bytes === 2 ? ord($data[$pos++]) : 0;
                     if ($kind === 0x90 && $velocity > 0) $notes++;
-                    if ($kind === 0x80 || $kind === 0x90) $channels[$channel] = true;
+                    $channels[$channel] = true;
                 } else {
                     throw new RuntimeException('Unsupported MIDI event.');
                 }
