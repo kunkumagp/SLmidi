@@ -2,7 +2,7 @@
 
 Admin > Bulk MIDI Import lets an administrator select a local folder in a modern desktop browser. Nested folders are included; only .mid and .midi files are uploaded, in batches of 10.
 
-Scanned files appear in a paginated review list of up to 30 records per page; import submissions accept all 30 rows shown, including rows that are not selected. Review the proposed song title and artist. A filename like Song Title - Artist Name.mid is parsed as a candidate; if one side exactly matches an existing artist, that match helps resolve the order. Correct the title, artist and language before importing. Confirm redistribution rights. Imported music records remain drafts.
+Scanned files appear in a paginated review list of up to 30 records per page; import submissions accept all 30 rows shown, including rows that are not selected. Review the proposed song title, artist and language before importing. Use the bulk language and artist selectors to apply one value to every pending row on the current review page, then override individual rows as needed. Artist assignment is selected only from the existing SLmidi artists list; this importer does not create new artists or accept free-text artist names. A filename like Song Title - Artist Name.mid is parsed as a candidate; if one side exactly matches an existing artist, that match is preselected. Confirm redistribution rights. Imported music records remain drafts.
 
 This initial release does not perform melody recognition. Standard MIDI files often contain no song/artist metadata, so filename candidates are not proof of original attribution. Unknowns require manual review. Reliable melody matching requires a licensed reference catalogue or authorized recognition provider.
 
