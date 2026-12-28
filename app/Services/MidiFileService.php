@@ -31,6 +31,7 @@ class MidiFileService
 
     public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = []): void
     {
+        $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
         $newPath = $file->storeAs('music/'.$music->getKey(), Str::uuid().'.mid', 'private');
         if (! is_string($newPath) || $newPath === '') {
             throw new RuntimeException('The MIDI file could not be stored on the private disk.');
@@ -38,13 +39,12 @@ class MidiFileService
 
         $oldPath = $music->midi_disk === 'private' ? $music->midi_path : null;
         $hash = hash_file('sha256', $file->getRealPath());
-        $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
         $originalName = $this->safeOriginalFilename($file->getClientOriginalName());
 
         try {
             DB::transaction(function () use ($music, $file, $admin, $attributes, $trustedAttributes, $newPath, $hash, $originalName, $parsed): void {
                 $music->fill($attributes);
-                $saved = $music->forceFill(array_merge($trustedAttributes, [
+                $saved = $music->forceFill(array_merge($trustedAttributes, $parsed, [
                     'midi_disk' => 'private',
                     'midi_path' => $newPath,
                     'original_filename' => $originalName,
@@ -53,7 +53,7 @@ class MidiFileService
                     'midi_uploaded_at' => now(),
                     'rights_confirmed_at' => now(),
                     'rights_confirmed_by' => $admin->getKey(),
-                ]), $parsed)->save();
+                ]))->save();
 
                 if (! $saved) {
                     throw new RuntimeException('The MIDI metadata update was cancelled.');
