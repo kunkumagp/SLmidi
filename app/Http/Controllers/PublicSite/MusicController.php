@@ -4,6 +4,7 @@ namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Music;
 use App\Services\MidiFileService;
 use App\Services\PublicMusicCatalogue;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class MusicController extends Controller
                 $term = trim($search);
                 $query->where(function ($nested) use ($term): void {
                     $nested->where('title', 'like', '%'.$term.'%')
+                        ->orWhere('artist', 'like', '%'.$term.'%')
                         ->orWhere('description', 'like', '%'.$term.'%');
                 });
             })
@@ -43,6 +45,38 @@ class MusicController extends Controller
         $categories = Category::query()->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get();
 
         return view('public.music.index', compact('music', 'categories', 'filters'));
+    }
+
+    public function artists(Request $request, PublicMusicCatalogue $catalogue, MidiFileService $files): View
+    {
+        $filters = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
+
+        $artistPage = $catalogue->query()
+            ->whereNotNull('artist')
+            ->where('artist', '<>', '')
+            ->when($filters['q'] ?? null, fn ($query, $search) => $query->where('artist', 'like', '%'.trim($search).'%'))
+            ->select('artist')
+            ->distinct()
+            ->reorder()
+            ->orderBy('artist')
+            ->paginate(24)
+            ->withQueryString();
+
+        $artistCards = $artistPage->getCollection()->map(function (Music $record) use ($catalogue, $files): ?array {
+            $name = (string) $record->artist;
+            $availableTracks = $catalogue->query()
+                ->where('artist', $name)
+                ->get()
+                ->filter(fn (Music $music): bool => $files->hasValidPrivateFile($music));
+
+            if ($availableTracks->isEmpty()) {
+                return null;
+            }
+
+            return ['name' => $name, 'track_count' => $availableTracks->count()];
+        })->filter()->values();
+
+        return view('public.artists.index', compact('artistPage', 'artistCards', 'filters'));
     }
 
     public function show(string $slug, PublicMusicCatalogue $catalogue, MidiFileService $files): View
