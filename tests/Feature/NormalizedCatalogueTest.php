@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Artist;
+use App\Models\Category;
 use App\Models\Lyric;
 use App\Models\Music;
 use App\Models\User;
