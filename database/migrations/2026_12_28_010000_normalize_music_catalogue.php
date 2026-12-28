@@ -39,9 +39,15 @@ return new class extends Migration
         Schema::table('music', function (Blueprint $table) {
             $table->timestamp('midi_uploaded_at')->nullable();
             $table->string('musical_key', 32)->nullable();
+            $table->string('parsed_musical_key', 32)->nullable();
+            $table->string('parsed_musical_mode', 32)->nullable();
             $table->string('musical_mode', 32)->nullable();
             $table->decimal('bpm', 10, 3)->nullable();
             $table->json('tempo_changes')->nullable();
+            $table->json('parsed_tempo_changes')->nullable();
+            $table->decimal('parsed_bpm', 10, 3)->nullable();
+            $table->decimal('parsed_duration_seconds', 14, 3)->nullable();
+            $table->string('parsed_time_signature', 32)->nullable();
             $table->decimal('duration_seconds', 14, 3)->nullable();
             $table->string('time_signature', 32)->nullable();
             foreach (['midi_format', 'track_count', 'channel_count', 'note_count', 'ticks_per_quarter_note'] as $column) {
@@ -75,7 +81,7 @@ return new class extends Migration
             Schema::dropIfExists($table);
         }
         Schema::table('music', function (Blueprint $table) {
-            $table->dropColumn(['midi_uploaded_at', 'musical_key', 'musical_mode', 'bpm', 'tempo_changes', 'duration_seconds', 'time_signature', 'midi_format', 'track_count', 'channel_count', 'note_count', 'ticks_per_quarter_note']);
+            $table->dropColumn(['midi_uploaded_at', 'musical_key', 'parsed_musical_key', 'parsed_musical_mode', 'musical_mode', 'bpm', 'tempo_changes', 'parsed_tempo_changes', 'parsed_bpm', 'parsed_duration_seconds', 'parsed_time_signature', 'duration_seconds', 'time_signature', 'midi_format', 'track_count', 'channel_count', 'note_count', 'ticks_per_quarter_note']);
         });
     }
 };
