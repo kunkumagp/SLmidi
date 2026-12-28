@@ -17,7 +17,7 @@
  const button=document.getElementById('scan-button');
  if(!input||!form||!button)return;
  let uploading=false;
- const midiFiles=()=>Array.from(input.files||[]).filter(file=>/\\.(mid|midi)$/i.test(file.name));
+ const midiFiles=()=>Array.from(input.files||[]).filter(file=>/\.(mid|midi)$/i.test(file.name));
  const showSelection=()=>{
    const files=midiFiles();
    count.textContent=files.length ? files.length+' MIDI file(s) selected.' : 'No MIDI files found in the selected folder.';
