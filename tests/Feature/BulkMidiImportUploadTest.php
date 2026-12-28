@@ -98,4 +98,24 @@ class BulkMidiImportUploadTest extends TestCase
         Storage::disk('private')->assertExists($music->midi_path);
     }
 
+    public function test_import_accepts_all_thirty_rows_rendered_on_the_review_page(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        $items = [];
+        for ($id = 1; $id <= 30; $id++) {
+            $items[$id] = [
+                'title' => 'Unselected song '.$id,
+                'artist_name' => '',
+                'language' => 'si',
+            ];
+        }
+
+        $this->post(route('admin.bulk-import.import'), [
+            'rights_confirmed' => '1',
+            'items' => $items,
+        ])->assertRedirect(route('admin.bulk-import.index'))
+            ->assertSessionHas('success', '0 MIDI file(s) imported as drafts.');
+    }
+
 }
