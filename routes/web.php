@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/music', [PublicMusicController::class, 'index'])->name('music.index');
+Route::get('/artists', [PublicMusicController::class, 'artists'])->name('artists.index');
+Route::view('/about', 'public.about')->name('about');
+Route::view('/contact', 'public.contact')->name('contact');
 Route::get('/music/{music:slug}/download', DownloadController::class)
     ->middleware('throttle:'.config('slmidi.download_rate_limit').',1')
     ->name('music.download');

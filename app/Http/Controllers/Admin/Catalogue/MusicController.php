@@ -31,7 +31,13 @@ class MusicController extends Controller
 
         $music = Music::query()
             ->with('category')
-            ->when($filters['q'] ?? null, fn ($query, $search) => $query->where('title', 'like', '%'.trim($search).'%'))
+            ->when($filters['q'] ?? null, function ($query, $search): void {
+                $term = trim($search);
+                $query->where(function ($nested) use ($term): void {
+                    $nested->where('title', 'like', '%'.$term.'%')
+                        ->orWhere('artist', 'like', '%'.$term.'%');
+                });
+            })
             ->when($filters['language'] ?? null, fn ($query, $language) => $query->where('language', $language))
             ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
             ->latest('id')->paginate(15)->withQueryString();
