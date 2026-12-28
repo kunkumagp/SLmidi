@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\MidiImportItem;
+use App\Models\Music;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
