@@ -12,9 +12,9 @@
         <label for="artist-search">Find an artist</label>
         <div><input id="artist-search" type="search" name="q" value="{{ $filters['q'] ?? '' }}" maxlength="100" placeholder="Search artist name…"><button class="button button-primary" type="submit">Search <span aria-hidden="true">→</span></button></div>
     </form>
-    @if ($artistCards->isNotEmpty())
+    @if ($artistPage->count() > 0)
         <div class="artist-grid artist-directory">
-            @foreach ($artistCards as $artist)
+            @foreach ($artistPage as $artist)
                 <a class="artist-card" href="{{ route('music.index', ['q' => $artist['name']]) }}">
                     <span class="artist-avatar">{{ collect(explode(' ', $artist['name']))->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
                     <strong>{{ $artist['name'] }}</strong>
