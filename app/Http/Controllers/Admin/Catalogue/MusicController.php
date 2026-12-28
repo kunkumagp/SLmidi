@@ -71,8 +71,8 @@ class MusicController extends Controller
 
     private function extractRelations(array &$data): void
     {
-        $data['_artist_ids']=$data['artist_ids']??[];$data['_category_ids']=$data['category_ids']??[];$data['_lyric_ids']=$data['lyric_ids']??[];
-        unset($data['artist_ids'],$data['category_ids'],$data['lyric_ids'],$data['remove_midi'],$data['rights_confirmed'],$data['midi_file']);
+        $data['_artist_ids_present']=isset($data['artist_ids_present']);$data['_artist_ids']=$data['artist_ids']??[];$data['_category_ids']=$data['category_ids']??[];$data['_lyric_ids']=$data['lyric_ids']??[];
+        unset($data['artist_ids_present'],$data['artist_ids'],$data['category_ids'],$data['lyric_ids'],$data['remove_midi'],$data['rights_confirmed'],$data['midi_file']);
     }
 
     private function syncRelations(Music $music,array $data): void
@@ -81,11 +81,11 @@ class MusicController extends Controller
         if($data['category_id']??null)$categoryIds[]=(int)$data['category_id'];
         $music->artists()->sync($artistIds);$music->categories()->sync(array_unique($categoryIds));$music->lyrics()->sync($lyricIds);
         $firstArtist=Artist::find($artistIds[0]??null);
-        if(!$firstArtist&&trim((string)($data['artist']??''))!=='') {
+        if(!$firstArtist&&!$data['_artist_ids_present']&&trim((string)($data['artist']??''))!=='') {
             $name=trim($data['artist']);$firstArtist=Artist::firstOrCreate(['name'=>$name],['slug'=>UniqueSlug::generate($name,Artist::class,null,180)]);
             $music->artists()->syncWithoutDetaching([$firstArtist->id]);
         }
-        $music->forceFill(['artist'=>$firstArtist?->name,'category_id'=>$categoryIds[0]??null])->save();
+        $music->forceFill(['artist'=>$firstArtist?->name,'category_id'=>($data['category_id']??null) ?: ($categoryIds[0]??null)])->save();
     }
 
     public function destroy(Music $music): RedirectResponse
