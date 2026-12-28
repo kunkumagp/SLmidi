@@ -59,7 +59,7 @@ class MusicController extends Controller
         $music->forceFill(['slug'=>UniqueSlug::generate($data['title'],Music::class,null,220),'published_at'=>null])->save();
         try {
             $this->syncRelations($music,$data);
-            if($file)$this->files->replace($music,$file,$request->user(),$data,['published_at'=>$status==='published'?now():null]);
+            if($file)$this->files->replace($music,$file,$request->user(),array_merge($data, ['status' => $status]),['published_at'=>$status==='published'?now():null]);
         } catch(Throwable $e) {
             Log::error('SLmidi music create failed',['music_id'=>$music->id,'exception'=>$e::class]);$this->files->deleteRecord($music);
             return back()->withErrors(['midi_file'=>'The music record could not be saved.'])->withInput();
