@@ -31,6 +31,21 @@ class MidiMetadataParserTest extends TestCase
         } finally { @unlink($path); }
     }
 
+
+    public function test_records_tempo_changes_and_uses_them_for_duration(): void
+    {
+        $events = "\x00\xFF\x51\x03\x07\xA1\x20\x60\xFF\x51\x03\x0F\x42\x40\x60\xFF\x2F\x00";
+        $path = tempnam(sys_get_temp_dir(), 'slmidi-');
+        file_put_contents($path, $this->midi(1, $events));
+        try {
+            $data = (new MidiMetadataParser())->parse($path);
+            self::assertCount(2, $data['parsed_tempo_changes']);
+            self::assertSame(1.5, $data['parsed_duration_seconds']);
+        } finally {
+            @unlink($path);
+        }
+    }
+
     public function test_format_two_duration_remains_unknown(): void
     {
         $path=tempnam(sys_get_temp_dir(),'slmidi-');file_put_contents($path,$this->midi(2));
