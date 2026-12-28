@@ -45,14 +45,17 @@ class NormalizedCatalogueTest extends TestCase
         $this->get(route('lyrics.show',$lyric))->assertNotFound();
     }
 
-    public function test_music_can_link_multiple_artists_and_lyrics(): void
+    public function test_music_can_link_multiple_artists_categories_and_lyrics(): void
     {
         $a=Artist::create(['name'=>'Artist A','slug'=>'artist-a']);
         $b=Artist::create(['name'=>'Artist B','slug'=>'artist-b']);
         $l=Lyric::create(['title'=>'Lyric A','slug'=>'lyric-a','language'=>'en','body'=>'Draft words','status'=>'draft']);
-        $this->post(route('admin.music.store'),['title'=>'Multi Relation Song','language'=>'en','status'=>'draft','artist_ids'=>[$a->id,$b->id],'lyric_ids'=>[$l->id]])->assertRedirect(route('admin.music.index'));
+        $c1=Category::create(['name'=>'Category A','slug'=>'category-a','is_active'=>true]);
+        $c2=Category::create(['name'=>'Category B','slug'=>'category-b','is_active'=>true]);
+        $this->post(route('admin.music.store'),['title'=>'Multi Relation Song','language'=>'en','status'=>'draft','artist_ids'=>[$a->id,$b->id],'category_ids'=>[$c1->id,$c2->id],'lyric_ids'=>[$l->id]])->assertRedirect(route('admin.music.index'));
         $song=Music::where('title','Multi Relation Song')->firstOrFail();
         $this->assertCount(2,$song->artists);
+        $this->assertCount(2,$song->categories);
         $this->assertSame($l->id,$song->lyrics()->firstOrFail()->id);
     }
 }
