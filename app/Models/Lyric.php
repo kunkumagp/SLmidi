@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Lyric extends Model
@@ -14,7 +15,7 @@ class Lyric extends Model
         return ['rights_confirmed_at' => 'datetime'];
     }
 
-    public function rightsConfirmedBy(): \\Illuminate\\Database\\Eloquent\\Relations\\BelongsTo
+    public function rightsConfirmedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'rights_confirmed_by');
     }
