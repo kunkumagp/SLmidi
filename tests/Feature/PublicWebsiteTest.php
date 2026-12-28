@@ -62,8 +62,8 @@ class PublicWebsiteTest extends TestCase
 
         auth()->logout();
         $this->get(route('home'))->assertOk()
-            ->assertSee('Recently added')
-            ->assertSee('Popular music')
+            ->assertSee('Latest MIDI Tracks')
+            ->assertSee('Popular MIDI Tracks')
             ->assertSee('Published Song')
             ->assertDontSee('Draft Song');
     }
