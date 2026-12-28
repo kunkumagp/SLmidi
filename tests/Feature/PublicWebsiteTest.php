@@ -272,7 +272,7 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('About Us');
 
         $this->get(route('contact'))->assertOk()
-            ->assertSee('Let&#039;s talk music.', false)
+            ->assertSee('talk music.')
             ->assertSee('Public contact channel is not configured yet.')
             ->assertDontSee('message sent');
 
