@@ -113,6 +113,9 @@ class MidiMetadataParser
         }
         $initialTempo = $tempoMap[0] ?? 500000;
         $duration = null;
+        if ($format === 2) {
+            $changes = [];
+        }
         if ($format !== 2) {
             $seconds = 0.0;
             $lastTick = 0;
@@ -134,8 +137,8 @@ class MidiMetadataParser
             'ticks_per_quarter_note' => $division,
             'parsed_musical_key' => $key,
             'parsed_musical_mode' => $mode,
-            'parsed_bpm' => round(60000000 / $initialTempo, 3),
-            'parsed_tempo_changes' => $changes,
+            'parsed_bpm' => $format === 2 ? null : round(60000000 / $initialTempo, 3),
+            'parsed_tempo_changes' => $format === 2 ? null : $changes,
             'parsed_duration_seconds' => $duration,
             'parsed_time_signature' => $signature,
         ];
