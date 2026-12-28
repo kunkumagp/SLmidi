@@ -34,6 +34,7 @@ return new class extends Migration
                     $table->foreignId($entity.'_id')->constrained($entity === 'music' ? 'music' : Str::plural($entity))->cascadeOnDelete();
                 }
                 $table->primary([$pair[0].'_id', $pair[1].'_id']);
+                $table->index($pair[1].'_id');
             });
         }
         Schema::table('music', function (Blueprint $table) {
