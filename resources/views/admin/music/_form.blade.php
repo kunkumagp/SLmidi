@@ -12,6 +12,22 @@
 <label class="text-sm text-slate-200">BPM<input type="number" min="1" max="1000" step="0.001" name="bpm" value="{{ old('bpm',$music->bpm) }}" class="mt-1 w-full rounded-lg bg-slate-900 p-2"></label>
 <label class="text-sm text-slate-200">Duration (seconds)<input type="number" min="0" max="86400" step="0.001" name="duration_seconds" value="{{ old('duration_seconds',$music->duration_seconds) }}" class="mt-1 w-full rounded-lg bg-slate-900 p-2"></label>
 <label class="text-sm text-slate-200">Time signature<input name="time_signature" maxlength="32" value="{{ old('time_signature',$music->time_signature) }}" placeholder="e.g. 4/4" class="mt-1 w-full rounded-lg bg-slate-900 p-2"></label></div></section>
+@if($music->midi_path)
+<div class="rounded-lg border border-white/10 bg-slate-900 p-4 text-sm text-slate-200">
+<p class="font-semibold text-white">Parsed file metadata</p>
+<p class="mt-2 text-xs text-slate-400">Uploaded / replaced: {{ $music->midi_uploaded_at?->format('Y-m-d H:i:s') ?? 'Unknown' }}</p>
+<div class="mt-3 grid gap-2 sm:grid-cols-2 text-xs">
+<p>MIDI format: {{ $music->midi_format ?? 'Unknown' }}</p><p>Tracks: {{ $music->track_count ?? 'Unknown' }}</p>
+<p>Channels: {{ $music->channel_count ?? 'Unknown' }}</p><p>Notes: {{ $music->note_count ?? 'Unknown' }}</p>
+<p>Ticks per quarter note: {{ $music->ticks_per_quarter_note ?? 'Unknown' }}</p>
+<p>Parsed key: {{ $music->parsed_musical_key ?? 'Unknown' }} {{ $music->parsed_musical_mode }}</p>
+<p>Parsed tempo: {{ $music->parsed_bpm ? number_format((float)$music->parsed_bpm,2).' BPM' : 'Unknown' }}</p>
+<p>Parsed duration: {{ $music->parsed_duration_seconds !== null ? number_format((float)$music->parsed_duration_seconds,2).' seconds' : 'Unknown' }}</p>
+<p>Parsed time signature: {{ $music->parsed_time_signature ?? 'Unknown' }}</p>
+</div>
+@if($music->parsed_tempo_changes)<p class="mt-3 font-semibold">Tempo changes (parsed)</p><ul class="mt-1 list-disc pl-5">@foreach($music->parsed_tempo_changes as $tempo)<li>Tick {{ $tempo['tick'] }}: {{ number_format($tempo['bpm'],2) }} BPM</li>@endforeach</ul>@endif
+</div>
+@endif
 <section class="space-y-4 rounded-xl border border-white/10 bg-slate-950 p-4"><h2 class="font-semibold text-white">MIDI file</h2><p class="text-xs text-slate-400">Valid MIDI files only. Stored privately, never exposed through a public file URL.</p>@if($music->midi_path)<p class="text-sm text-slate-200">Current: {{ $music->original_filename }} · {{ number_format(($music->midi_size_bytes??0)/1024,1) }} KB</p><label class="text-sm text-slate-200"><input type="checkbox" name="remove_midi" value="1"> Remove file (unpublish first)</label>@endif<input type="file" name="midi_file" accept=".mid,.midi" class="block w-full text-sm text-slate-300">@error('midi_file')<p class="text-rose-300">{{ $message }}</p>@enderror<label class="flex gap-2 text-sm text-slate-300"><input type="checkbox" name="rights_confirmed" value="1"> I own this MIDI file or have legal permission to distribute it.</label>@error('rights_confirmed')<p class="text-rose-300">{{ $message }}</p>@enderror</section>
 <label class="block text-sm text-slate-200">Status<select name="status" class="mt-2 w-full rounded-xl bg-slate-950 p-3"><option value="draft" @selected(old('status',$music->status??'draft')==='draft')>Draft</option><option value="published" @selected(old('status',$music->status)==='published')>Published</option></select></label>
 <div class="flex gap-3"><button class="rounded-xl bg-cyan-400 px-5 py-3 font-bold text-slate-950">Save music</button><a href="{{ route('admin.music.index') }}" class="rounded-xl border border-white/10 px-5 py-3 text-white">Cancel</a></div></form>
