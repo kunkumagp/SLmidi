@@ -38,10 +38,11 @@ class MidiFileService
 
         $oldPath = $music->midi_disk === 'private' ? $music->midi_path : null;
         $hash = hash_file('sha256', $file->getRealPath());
+        $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
         $originalName = $this->safeOriginalFilename($file->getClientOriginalName());
 
         try {
-            DB::transaction(function () use ($music, $file, $admin, $attributes, $trustedAttributes, $newPath, $hash, $originalName): void {
+            DB::transaction(function () use ($music, $file, $admin, $attributes, $trustedAttributes, $newPath, $hash, $originalName, $parsed): void {
                 $music->fill($attributes);
                 $saved = $music->forceFill(array_merge($trustedAttributes, [
                     'midi_disk' => 'private',
@@ -49,9 +50,10 @@ class MidiFileService
                     'original_filename' => $originalName,
                     'midi_size_bytes' => $file->getSize(),
                     'midi_sha256' => $hash,
+                    'midi_uploaded_at' => now(),
                     'rights_confirmed_at' => now(),
                     'rights_confirmed_by' => $admin->getKey(),
-                ]))->save();
+                ]), $parsed)->save();
 
                 if (! $saved) {
                     throw new RuntimeException('The MIDI metadata update was cancelled.');
