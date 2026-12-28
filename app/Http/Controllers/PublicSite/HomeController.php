@@ -4,6 +4,7 @@ namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Music;
 use App\Services\MidiFileService;
 use App\Services\PublicMusicCatalogue;
 use Illuminate\View\View;
@@ -33,6 +34,17 @@ class HomeController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('public.home', compact('recent', 'popular', 'categories'));
+        $artists = $catalogue->query()
+            ->whereNotNull('artist')
+            ->where('artist', '<>', '')
+            ->limit(40)
+            ->get()
+            ->filter(fn (Music $music): bool => $files->hasValidPrivateFile($music))
+            ->pluck('artist')
+            ->unique()
+            ->take(4)
+            ->values();
+
+        return view('public.home', compact('recent', 'popular', 'categories', 'artists'));
     }
 }

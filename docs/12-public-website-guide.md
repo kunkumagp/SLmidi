@@ -1,30 +1,40 @@
 # Public Website Guide
 
-This guide describes the visitor-facing SLmidi website delivered in Phase 6.
+This guide describes the visitor-facing SLmidi public website and its Version 2 visual design.
+
+## Public pages
+
+The shared public layout provides responsive navigation to Home, Songs, Artists, About Us and Contact Us. The light interface uses a purple accent palette, rounded content cards, keyboard-visible focus states and an optional dark theme. Navigation collapses into an accessible mobile menu on smaller screens.
 
 ## Homepage
 
-The homepage introduces the Sinhala, English and Hindi music collection and provides direct links to browse each language. Active categories are shown when available. Recently published and popular tracks are displayed only when they meet the public visibility checks. When the catalogue is empty, visitors see a clear empty-state message rather than sample or placeholder tracks.
+The homepage introduces the Sinhala, English and Hindi MIDI collection and links directly to each language filter. Active categories, recently published tracks, popular tracks and artist highlights are shown only when available through the public catalogue. When the catalogue is empty, visitors see a clear empty-state message rather than sample or placeholder tracks.
 
-## Browse the music library
-
-Open the Music Library navigation link or choose Explore music library on the homepage.
+## Browse Songs / MIDI Tracks
 
 Visitors can:
-- Search music titles and descriptions.
+- Search by song title, artist name or description.
 - Filter by Sinhala, English or Hindi.
 - Filter by an active category.
 - Combine search and filters.
 - Clear all filters.
-- Navigate through paginated results while retaining the selected filters.
+- Navigate through paginated results while retaining selected filters.
 
-The public catalogue does not expose drafts, records without a current rights-confirmation audit, inactive-category records, or records whose MIDI file is missing or has an unsafe private storage path.
+Artist attribution is optional metadata maintained by an administrator. Existing music records remain valid when the artist is not known. The public catalogue does not expose drafts, records without a current rights-confirmation audit, inactive-category records, or records whose MIDI file is missing or has an unsafe private storage path.
+
+## Artists
+
+The Artists page derives its directory from artist names assigned to eligible public music records. It does not use a separate fictional/sample artist list. An artist appears only when at least one of their published, rights-confirmed tracks has an available private MIDI file. Selecting an artist opens the Songs page filtered by that artist name.
 
 ## Music detail pages
 
-Each public music page uses its stable slug URL and displays the title, language, category when assigned, description, publication date and recorded download count. The page includes a record-specific SEO title, description and canonical URL.
+Each public music page uses its stable slug URL and displays the title, optional artist, language, category when assigned, description, publication date and recorded download count. The page includes a record-specific SEO title, description and canonical URL.
 
 Unpublished, rights-unconfirmed, unavailable-file and inactive-category records return a not-found response. Internal storage paths, hashes and administrator audit fields are never rendered.
+
+## About Us and Contact Us
+
+About Us describes the actual SLmidi purpose and supported languages. Contact Us currently explains that a public contact address and message delivery service have not been configured. It intentionally does not display a non-working form or claim that messages were sent.
 
 ## MIDI downloads
 
@@ -38,6 +48,8 @@ Only MIDI files owned by the project or explicitly authorized for redistribution
 
 ## Current limitations
 
-- The public interface is currently English-first; music content is classified as Sinhala, English or Hindi. Full interface translation is not part of Phase 6.
-- Manual mobile/desktop browser checks and the owner's Windows/XAMPP setup remain deferred; GitHub Actions is the automated verification environment.
-- REST API v1 is planned for Phase 7.
+- Public page labels and navigation are currently English-first; content-language filters support Sinhala, English and Hindi.
+- Artist metadata is optional. Records created before the artist field migration remain unchanged and have no artist assigned until an administrator edits them.
+- The Contact Us page has no public submission form until a verified contact destination and delivery workflow are configured.
+- Manual mobile/desktop browser, keyboard-only and screen-reader checks remain required on the owner's Windows/XAMPP environment.
+- REST API v1 remains read-only and its contract is unchanged by the public website redesign.

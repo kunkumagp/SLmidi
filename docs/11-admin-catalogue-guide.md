@@ -23,7 +23,7 @@ A category assigned to music cannot be deleted. Reassign or remove those records
 ## Music and MIDI uploads
 
 1. Open **Music** and choose **Add music**, or edit an existing record.
-2. Enter the title, content language, optional category and description.
+2. Enter the title, optional artist name, content language, optional category and description. The artist name is optional and can be edited later.
 3. Choose a .mid or .midi file. The default maximum is 10 MiB; adjust it with SLMIDI_MIDI_MAX_KILOBYTES.
 4. Tick the rights confirmation only if the project owns the file or has permission to redistribute it.
 5. Save. SLmidi validates the Standard MIDI File header and declared track chunks, generates a private storage name, and records file size, SHA-256, confirmation timestamp and admin account.
