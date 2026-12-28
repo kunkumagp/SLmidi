@@ -31,6 +31,7 @@ class MidiFileService
 
     public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = []): void
     {
+        $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
         $newPath = $file->storeAs('music/'.$music->getKey(), Str::uuid().'.mid', 'private');
         if (! is_string($newPath) || $newPath === '') {
             throw new RuntimeException('The MIDI file could not be stored on the private disk.');
@@ -41,14 +42,15 @@ class MidiFileService
         $originalName = $this->safeOriginalFilename($file->getClientOriginalName());
 
         try {
-            DB::transaction(function () use ($music, $file, $admin, $attributes, $trustedAttributes, $newPath, $hash, $originalName): void {
+            DB::transaction(function () use ($music, $file, $admin, $attributes, $trustedAttributes, $newPath, $hash, $originalName, $parsed): void {
                 $music->fill($attributes);
-                $saved = $music->forceFill(array_merge($trustedAttributes, [
+                $saved = $music->forceFill(array_merge($trustedAttributes, $parsed, [
                     'midi_disk' => 'private',
                     'midi_path' => $newPath,
                     'original_filename' => $originalName,
                     'midi_size_bytes' => $file->getSize(),
                     'midi_sha256' => $hash,
+                    'midi_uploaded_at' => now(),
                     'rights_confirmed_at' => now(),
                     'rights_confirmed_by' => $admin->getKey(),
                 ]))->save();
@@ -79,6 +81,17 @@ class MidiFileService
                 'original_filename' => null,
                 'midi_size_bytes' => null,
                 'midi_sha256' => null,
+                'parsed_musical_key' => null,
+                'parsed_musical_mode' => null,
+                'parsed_bpm' => null,
+                'parsed_tempo_changes' => null,
+                'parsed_duration_seconds' => null,
+                'parsed_time_signature' => null,
+                'midi_format' => null,
+                'track_count' => null,
+                'channel_count' => null,
+                'note_count' => null,
+                'ticks_per_quarter_note' => null,
                 'rights_confirmed_at' => null,
                 'rights_confirmed_by' => null,
             ]))->save();

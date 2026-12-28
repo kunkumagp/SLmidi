@@ -18,8 +18,9 @@ class PublicMusicCatalogue
             ->where('midi_disk', 'private')
             ->whereNotNull('midi_path')
             ->where(function (Builder $query): void {
-                $query->whereNull('category_id')
-                    ->orWhereHas('category', fn (Builder $category) => $category->where('is_active', true));
+                $query->where(fn (Builder $uncategorized) => $uncategorized->whereNull('category_id')->whereDoesntHave('categories'))
+                    ->orWhereHas('category', fn (Builder $category) => $category->where('is_active', true))
+                    ->orWhereHas('categories', fn (Builder $category) => $category->where('is_active', true));
             })
             ->orderByDesc('published_at')
             ->orderByDesc('id');
@@ -47,7 +48,7 @@ class PublicMusicCatalogue
             || ! $music->rights_confirmed_by
             || $music->midi_disk !== 'private'
             || ! is_string($music->midi_path)
-            || ($music->category_id !== null && ! $music->category?->is_active)) {
+            || (($music->category_id !== null || $music->categories()->exists()) && ! $music->category?->is_active && ! $music->categories()->where('is_active', true)->exists())) {
             return false;
         }
 

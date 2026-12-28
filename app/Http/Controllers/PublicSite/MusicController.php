@@ -28,11 +28,12 @@ class MusicController extends Controller
                 $query->where(function ($nested) use ($term): void {
                     $nested->where('title', 'like', '%'.$term.'%')
                         ->orWhere('artist', 'like', '%'.$term.'%')
-                        ->orWhere('description', 'like', '%'.$term.'%');
+                        ->orWhere('description', 'like', '%'.$term.'%')
+                        ->orWhereHas('artists', fn ($artists) => $artists->where('name', 'like', '%'.$term.'%'));
                 });
             })
             ->when($filters['language'] ?? null, fn ($query, $language) => $query->where('language', $language))
-            ->when($filters['category'] ?? null, fn ($query, $slug) => $query->whereHas('category', fn ($category) => $category->where('slug', $slug)->where('is_active', true)));
+            ->when($filters['category'] ?? null, fn ($query, $slug) => $query->where(function ($categories) use ($slug) { $categories->whereHas('category', fn ($category) => $category->where('slug', $slug)->where('is_active', true))->orWhereHas('categories', fn ($category) => $category->where('slug', $slug)->where('is_active', true)); }));
 
         $music = $catalogue->paginateAvailable(
             $query,
@@ -96,12 +97,14 @@ class MusicController extends Controller
 
     public function show(string $slug, PublicMusicCatalogue $catalogue, MidiFileService $files): View
     {
-        $music = $catalogue->query()->where('slug', $slug)->firstOrFail();
+        $music = $catalogue->query()->with(['artists','lyrics','categories'])->where('slug', $slug)->firstOrFail();
         abort_unless($catalogue->isAvailable($music, $files), 404);
 
         $description = trim(strip_tags((string) $music->description));
         $description = $description !== '' ? mb_substr($description, 0, 155) : 'Explore '.$music->title.' in the SLmidi music library.';
 
-        return view('public.music.show', compact('music', 'description'));
+        $publishedLyrics = $music->lyrics->where('status', 'published')->whereNotNull('rights_confirmed_at')->whereNotNull('rights_confirmed_by');
+
+        return view('public.music.show', compact('music', 'description', 'publishedLyrics'));
     }
 }
