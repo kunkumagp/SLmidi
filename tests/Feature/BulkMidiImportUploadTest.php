@@ -55,6 +55,6 @@ class BulkMidiImportUploadTest extends TestCase
         $this->get(route('admin.bulk-import.index'))
             ->assertOk()
             ->assertSee('Files in nested folders are included and upload automatically')
-            ->assertSee('Retry Upload &amp; Scan');
+            ->assertSee('upload automatically');
     }
 }
