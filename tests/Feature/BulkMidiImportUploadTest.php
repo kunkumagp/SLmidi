@@ -57,4 +57,44 @@ class BulkMidiImportUploadTest extends TestCase
             ->assertSee('Files in nested folders are included and upload automatically')
             ->assertSee('upload automatically');
     }
+    public function test_file_with_midi_extension_is_retained_as_private_draft_when_standard_header_is_missing(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $this->actingAs($admin);
+
+        $response = $this->postJson(route('admin.bulk-import.scan'), [
+            'midi_files' => [
+                UploadedFile::fake()->createWithContent('Unusual Song.mid', 'This file does not start with a Standard MIDI header.'),
+            ],
+        ]);
+
+        $response->assertOk()->assertJson([
+            'success' => true,
+            'scanned' => 1,
+            'duplicates' => 0,
+        ]);
+
+        $item = MidiImportItem::query()->where('admin_id', $admin->id)->firstOrFail();
+        $this->assertSame('pending', $item->status);
+        $this->assertStringContainsString('could not be parsed', $item->metadata_evidence);
+
+        $this->post(route('admin.bulk-import.import'), [
+            'rights_confirmed' => '1',
+            'items' => [
+                $item->id => [
+                    'selected' => '1',
+                    'title' => 'Unusual Song',
+                    'artist_name' => '',
+                    'language' => 'si',
+                ],
+            ],
+        ])->assertRedirect(route('admin.bulk-import.index'));
+
+        $music = Music::query()->where('title', 'Unusual Song')->firstOrFail();
+        $this->assertSame('draft', $music->status);
+        $this->assertSame('private', $music->midi_disk);
+        $this->assertNull($music->midi_format);
+        Storage::disk('private')->assertExists($music->midi_path);
+    }
+
 }
