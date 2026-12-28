@@ -1,5 +1,29 @@
 import './bootstrap';
 
+const siteHeader = document.querySelector('.site-header');
+const backToTopButton = document.querySelector('[data-back-to-top]');
+if (siteHeader) {
+    const updateHeaderScrollState = () => {
+        const isScrolled = window.scrollY > 10;
+        siteHeader.classList.toggle('is-scrolled', isScrolled);
+
+        if (backToTopButton) {
+            const showBackToTop = window.scrollY > 200;
+            backToTopButton.classList.toggle('is-visible', showBackToTop);
+            backToTopButton.setAttribute('aria-hidden', String(!showBackToTop));
+            backToTopButton.tabIndex = showBackToTop ? 0 : -1;
+        }
+    };
+
+    updateHeaderScrollState();
+    window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+}
+
+backToTopButton?.addEventListener('click', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+});
+
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const mainNavigation = document.querySelector('[data-main-nav]');
 
