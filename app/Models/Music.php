@@ -23,6 +23,13 @@ class Music extends Model
             'download_count' => 'integer',
             'published_at' => 'datetime',
             'rights_confirmed_at' => 'datetime',
+            'midi_uploaded_at' => 'datetime',
+            'tempo_changes' => 'array',
+            'parsed_tempo_changes' => 'array',
+            'bpm' => 'decimal:3',
+            'parsed_bpm' => 'decimal:3',
+            'duration_seconds' => 'decimal:3',
+            'parsed_duration_seconds' => 'decimal:3',
         ];
     }
 
