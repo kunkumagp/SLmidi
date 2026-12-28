@@ -15,6 +15,7 @@ class StoreMusicRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:200'],
             'artist' => ['nullable', 'string', 'max:150'],
+            'artist_ids_present' => ['sometimes', 'boolean'],
             'artist_ids' => ['nullable', 'array'],
             'artist_ids.*' => ['integer', 'distinct', 'exists:artists,id'],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
