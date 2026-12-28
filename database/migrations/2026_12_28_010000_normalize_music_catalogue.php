@@ -14,6 +14,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
+            $table->index('name');
             $table->text('description')->nullable();
             $table->timestamps();
         });
@@ -24,6 +25,7 @@ return new class extends Migration
             $table->string('language', 2);
             $table->longText('body');
             $table->string('status')->default('draft')->index();
+            $table->index(['status', 'language', 'title']);
             $table->timestamp('rights_confirmed_at')->nullable();
             $table->foreignId('rights_confirmed_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
