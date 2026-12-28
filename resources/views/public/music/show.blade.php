@@ -58,8 +58,7 @@
                 @endif
             </div>
 
-            @php($publishedLyrics = $music->lyrics->where('status', 'published')->whereNotNull('rights_confirmed_at')->whereNotNull('rights_confirmed_by'))
-            @if ($publishedLyrics->isNotEmpty())
+                        @if ($publishedLyrics->isNotEmpty())
                 <div class="detail-description">
                     <h2>Related lyrics</h2>
                     @foreach ($publishedLyrics as $lyric)
