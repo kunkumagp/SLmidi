@@ -8,6 +8,7 @@ use App\Models\Music;
 use App\Services\MidiFileService;
 use App\Services\PublicMusicCatalogue;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -51,19 +52,16 @@ class MusicController extends Controller
     {
         $filters = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
 
-        $artistPage = $catalogue->query()
+        $artistNames = $catalogue->query()
             ->whereNotNull('artist')
             ->where('artist', '<>', '')
-            ->when($filters['q'] ?? null, fn ($query, $search) => $query->where('artist', 'like', '%'.trim($search).'%'))
             ->select('artist')
             ->distinct()
             ->reorder()
             ->orderBy('artist')
-            ->paginate(24)
-            ->withQueryString();
+            ->pluck('artist');
 
-        $artistCards = $artistPage->getCollection()->map(function (Music $record) use ($catalogue, $files): ?array {
-            $name = (string) $record->artist;
+        $artistCards = $artistNames->map(function (string $name) use ($catalogue, $files): ?array {
             $availableTracks = $catalogue->query()
                 ->where('artist', $name)
                 ->get()
@@ -76,7 +74,24 @@ class MusicController extends Controller
             return ['name' => $name, 'track_count' => $availableTracks->count()];
         })->filter()->values();
 
-        return view('public.artists.index', compact('artistPage', 'artistCards', 'filters'));
+        if ($search = trim((string) ($filters['q'] ?? ''))) {
+            $needle = mb_strtolower($search);
+            $artistCards = $artistCards->filter(
+                fn (array $artist): bool => mb_strpos(mb_strtolower($artist['name']), $needle) !== false
+            )->values();
+        }
+
+        $perPage = 24;
+        $page = max(1, $request->integer('page', 1));
+        $artistPage = new LengthAwarePaginator(
+            $artistCards->forPage($page, $perPage)->values(),
+            $artistCards->count(),
+            $perPage,
+            $page,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+
+        return view('public.artists.index', compact('artistPage', 'filters'));
     }
 
     public function show(string $slug, PublicMusicCatalogue $catalogue, MidiFileService $files): View
