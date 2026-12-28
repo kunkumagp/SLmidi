@@ -1,0 +1,3 @@
+@extends('layouts.app')
+@section('title',$artist->name.' — SLmidi')
+@section('content')<section class="page-hero"><div class="page-hero-inner"><p class="eyebrow light">Artist</p><h1>{{ $artist->name }}</h1><p>{{ $artist->description }}</p></div></section><section class="content-section"><h2>Songs</h2><div class="music-grid">@forelse($artist->music as $item)@include('public.partials.music-card',['item'=>$item])@empty<p>No published songs yet.</p>@endforelse</div><h2 class="mt-12">Lyrics</h2><ul class="mt-4 space-y-3">@forelse($artist->lyrics as $lyric)<li><a class="text-violet-700 underline" href="{{ route('lyrics.show',$lyric) }}">{{ $lyric->title }}</a></li>@empty<li>No published lyrics yet.</li>@endforelse</ul></section>@endsection
