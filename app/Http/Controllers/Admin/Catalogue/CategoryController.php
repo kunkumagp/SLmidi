@@ -62,7 +62,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
-        if ($category->music()->exists()) {
+        if ($category->music()->exists() || $category->songs()->exists()) {
             return back()->with('error', 'This category is assigned to music. Reassign those records before deleting it.');
         }
 
