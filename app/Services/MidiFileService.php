@@ -29,9 +29,30 @@ class MidiFileService
             : null;
     }
 
-    public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = []): void
+    public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = [], bool $allowUnparsed = false): void
     {
-        $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
+        try {
+            $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
+        } catch (Throwable $exception) {
+            if (! $allowUnparsed) {
+                throw $exception;
+            }
+
+            // Bulk imports may retain unrecognized files as private drafts for manual review.
+            $parsed = [
+                'midi_format' => null,
+                'track_count' => null,
+                'channel_count' => null,
+                'note_count' => null,
+                'ticks_per_quarter_note' => null,
+                'parsed_musical_key' => null,
+                'parsed_musical_mode' => null,
+                'parsed_bpm' => null,
+                'parsed_tempo_changes' => null,
+                'parsed_duration_seconds' => null,
+                'parsed_time_signature' => null,
+            ];
+        }
         $newPath = $file->storeAs('music/'.$music->getKey(), Str::uuid().'.mid', 'private');
         if (! is_string($newPath) || $newPath === '') {
             throw new RuntimeException('The MIDI file could not be stored on the private disk.');
