@@ -1,22 +1,22 @@
 <?php
 
-namespace App\\Http\\Controllers\\Admin;
+namespace App\Http\Controllers\Admin;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Artist;
-use App\\Models\\MidiImportItem;
-use App\\Models\\Music;
-use App\\Services\\MidiFileService;
-use App\\Services\\MidiTextMetadataExtractor;
-use App\\Support\\UniqueSlug;
-use Illuminate\\Http\\JsonResponse;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Http\\UploadedFile;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Support\\Facades\\Storage;
-use Illuminate\\Support\\Facades\\Validator;
-use Illuminate\\View\\View;
+use App\Http\Controllers\Controller;
+use App\Models\Artist;
+use App\Models\MidiImportItem;
+use App\Models\Music;
+use App\Services\MidiFileService;
+use App\Services\MidiTextMetadataExtractor;
+use App\Support\UniqueSlug;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\View\View;
 use Throwable;
 
 class BulkMidiImportController extends Controller
@@ -68,9 +68,9 @@ class BulkMidiImportController extends Controller
                 continue;
             }
 
-            $name = basename(str_replace('\\\\', '/', $file->getClientOriginalName()));
+            $name = basename(str_replace('\\', '/', $file->getClientOriginalName()));
             $stem = trim(pathinfo($name, PATHINFO_FILENAME));
-            $parts = preg_split('/\\s+(?:-|–|—|by)\\s+/iu', $stem, 2);
+            $parts = preg_split('/\s+(?:-|–|—|by)\s+/iu', $stem, 2);
             $title = count($parts) === 2 ? trim($parts[0]) : str_replace(['_', '-'], ' ', $stem);
             $artistName = count($parts) === 2 ? trim($parts[1]) : null;
             $artist = $artistName ? Artist::whereRaw('LOWER(name)=?', [mb_strtolower($artistName)])->first() : null;
