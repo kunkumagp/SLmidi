@@ -118,4 +118,86 @@ class BulkMidiImportUploadTest extends TestCase
             ->assertSessionHas('success', '0 MIDI file(s) imported as drafts.');
     }
 
+    public function test_review_page_offers_bulk_and_individual_language_and_existing_artist_selectors(): void
+    {
+        $artist = \App\Models\Artist::query()->create([
+            'name' => 'Test Artist',
+            'slug' => 'test-artist',
+        ]);
+        $this->actingAs(User::factory()->admin()->create());
+
+        $this->get(route('admin.bulk-import.index'))
+            ->assertOk()
+            ->assertSee('Apply language to all pending rows')
+            ->assertSee('Apply artist to all pending rows')
+            ->assertSee('data-language-select')
+            ->assertSee('data-artist-select')
+            ->assertSee('Test Artist')
+            ->assertDontSee('name="items[1][artist_name]"');
+    }
+
+    public function test_import_uses_only_an_existing_artist_selected_from_the_artist_list(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $artist = \App\Models\Artist::query()->create([
+            'name' => 'Existing Artist',
+            'slug' => 'existing-artist',
+        ]);
+        $this->actingAs($admin);
+
+        $midi = 'MThd'.pack('Nnnn', 6, 0, 1, 480).'MTrk'.pack('N', 4)."\x00\xFF\x2F\x00";
+        $this->postJson(route('admin.bulk-import.scan'), [
+            'midi_files' => [
+                UploadedFile::fake()->createWithContent('Selected Song.mid', $midi),
+            ],
+        ])->assertOk();
+
+        $item = MidiImportItem::query()->where('admin_id', $admin->id)->firstOrFail();
+
+        $this->post(route('admin.bulk-import.import'), [
+            'rights_confirmed' => '1',
+            'items' => [
+                $item->id => [
+                    'selected' => '1',
+                    'title' => 'Selected Song',
+                    'artist_id' => (string) $artist->id,
+                    'language' => 'en',
+                ],
+            ],
+        ])->assertRedirect(route('admin.bulk-import.index'))
+            ->assertSessionHas('success', '1 MIDI file(s) imported as drafts.');
+
+        $music = Music::query()->where('title', 'Selected Song')->firstOrFail();
+        $this->assertSame('Existing Artist', $music->artist);
+        $this->assertTrue($music->artists()->whereKey($artist->id)->exists());
+        $this->assertSame('en', $music->language);
+        $this->assertSame('imported', $item->fresh()->status);
+        $this->assertSame(1, \App\Models\Artist::query()->count());
+    }
+
+    public function test_selected_import_row_requires_a_language_but_unselected_rows_may_be_blank(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        $response = $this->from(route('admin.bulk-import.index'))->post(route('admin.bulk-import.import'), [
+            'rights_confirmed' => '1',
+            'items' => [
+                '878' => [
+                    'selected' => '1',
+                    'title' => 'Song without language',
+                    'artist_id' => '',
+                    'language' => '',
+                ],
+                '879' => [
+                    'title' => 'Unselected song',
+                    'artist_id' => '',
+                    'language' => '',
+                ],
+            ],
+        ]);
+
+        $response->assertRedirect(route('admin.bulk-import.index'))
+            ->assertSessionHasErrors(['878.language']);
+    }
+
 }
