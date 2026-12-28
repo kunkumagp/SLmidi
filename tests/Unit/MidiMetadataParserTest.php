@@ -49,7 +49,7 @@ class MidiMetadataParserTest extends TestCase
     public function test_format_two_duration_remains_unknown(): void
     {
         $path=tempnam(sys_get_temp_dir(),'slmidi-');file_put_contents($path,$this->midi(2));
-        try { self::assertNull((new MidiMetadataParser())->parse($path)['parsed_duration_seconds']); }
+        try { $data = (new MidiMetadataParser())->parse($path); self::assertNull($data['parsed_duration_seconds']); self::assertNull($data['parsed_bpm']); self::assertNull($data['parsed_tempo_changes']); }
         finally { @unlink($path); }
     }
 
