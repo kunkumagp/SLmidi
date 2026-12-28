@@ -52,23 +52,6 @@ class AdminMusicManagementTest extends TestCase
         ]);
     }
 
-
-    public function test_admin_can_save_optional_artist_metadata(): void
-    {
-        $this->post(route('admin.music.store'), [
-            'title' => 'Artist Attribution Track',
-            'artist' => 'Nila Perera',
-            'language' => 'si',
-            'status' => 'draft',
-        ])->assertRedirect(route('admin.music.index'));
-
-        $this->assertDatabaseHas('music', [
-            'title' => 'Artist Attribution Track',
-            'artist' => 'Nila Perera',
-            'status' => 'draft',
-        ]);
-    }
-
     public function test_music_slug_is_unique_and_regenerated_when_title_changes(): void
     {
         $payload = ['title' => 'Summer Night', 'language' => 'en', 'status' => 'draft'];

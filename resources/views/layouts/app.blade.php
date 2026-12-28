@@ -4,40 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="@yield('meta_description', 'Discover Sinhala, English and Hindi MIDI music on SLmidi.')">
-    <meta name="theme-color" content="#f8fafc">
+    <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="@yield('canonical_url', url()->current())">
-    <title>@yield('title', 'SLmidi — Discover. Play. Create.')</title>
+    <title>@yield('title', 'SLmidi — Music in MIDI')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="public-site">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a href="{{ route('home') }}" class="site-brand" aria-label="SLmidi home"><span class="brand-note" aria-hidden="true">♫</span> SL<span>midi</span></a>
-            <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">☰</button>
-            <nav class="main-nav" id="main-navigation" data-main-nav aria-label="Main navigation">
-                <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')]) @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
-                <a href="{{ route('music.index') }}" @class(['active' => request()->routeIs('music.*')]) @if(request()->routeIs('music.*')) aria-current="page" @endif>Songs</a>
-                <a href="{{ route('artists.index') }}" @class(['active' => request()->routeIs('artists.*')]) @if(request()->routeIs('artists.*')) aria-current="page" @endif>Artists</a>
-                <a href="{{ route('about') }}" @class(['active' => request()->routeIs('about')]) @if(request()->routeIs('about')) aria-current="page" @endif>About Us</a>
-                <a href="{{ route('contact') }}" @class(['active' => request()->routeIs('contact')]) @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/95 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
+            <a href="{{ route('home') }}" class="shrink-0 text-2xl font-black tracking-tight text-white" aria-label="SLmidi home">SL<span class="text-cyan-400">midi</span></a>
+            <nav class="flex items-center gap-4 text-sm font-medium text-slate-300 sm:gap-7" aria-label="Main navigation">
+                <a class="transition hover:text-cyan-300" href="{{ route('music.index') }}">Music library</a>
+                <a class="hidden transition hover:text-cyan-300 sm:inline" href="{{ route('home') }}#languages">Languages</a>
+                <a class="hidden transition hover:text-cyan-300 sm:inline" href="{{ route('home') }}#about">About</a>
             </nav>
-            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">◐</button>
+            <span class="hidden rounded-full border border-cyan-400/30 px-3 py-1 text-xs font-semibold text-cyan-300 md:inline">SIN · ENG · HIN</span>
         </div>
     </header>
-    <main id="main-content">@yield('content')</main>
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-top">
-                <div><a href="{{ route('home') }}" class="site-brand"><span class="brand-note" aria-hidden="true">♫</span> SL<span>midi</span></a><p class="footer-tagline">Discover. Play. Create.</p></div>
-                <nav class="footer-nav" aria-label="Footer navigation">
-                    <a href="{{ route('music.index') }}">Songs</a>
-                    <a href="{{ route('artists.index') }}">Artists</a>
-                    <a href="{{ route('about') }}">About Us</a>
-                    <a href="{{ route('contact') }}">Contact Us</a>
-                </nav>
-            </div>
-            <div class="footer-bottom"><span>© {{ date('Y') }} SLmidi. All rights reserved.</span><span>Sinhala · English · Hindi MIDI music</span></div>
+    <main>@yield('content')</main>
+    <footer class="mt-16 border-t border-white/10 bg-slate-950">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p>© {{ date('Y') }} SLmidi. Built for music lovers.</p>
+            <p>Sinhala · English · Hindi</p>
         </div>
     </footer>
 </body>

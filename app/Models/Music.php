@@ -13,7 +13,7 @@ class Music extends Model
 
     protected $table = 'music';
 
-    protected $fillable = ['category_id', 'title', 'artist', 'language', 'description', 'status'];
+    protected $fillable = ['category_id', 'title', 'language', 'description', 'status'];
 
     protected function casts(): array
     {

@@ -17,10 +17,10 @@ SLmidi is a new Laravel portfolio MVP: a responsive public music catalogue with 
 
 - Sinhala, English and Hindi content-language classification.
 - Administrator authentication, protected dashboard and no public registration.
-- Category and music CRUD, optional artist attribution, localized category labels, draft/published workflow and unique slugs.
+- Category and music CRUD, localized category labels, draft/published workflow and unique slugs.
 - Private MIDI uploads with MIDI structure validation, SHA-256 metadata and per-upload rights confirmation.
 - Safe file replacement/removal and rate-limited controlled downloads with download event/count tracking.
-- Public homepage, searchable and paginated catalogue (song title, artist and description), language/category filters, artist directory, About Us, Contact Us and music detail pages.
+- Public homepage, searchable and paginated catalogue, language/category filters and music detail pages.
 - Popular/recent music sections and record-specific SEO metadata.
 - Read-only REST API v1 for music listing/detail, active categories and search; bounded pagination and 60 requests/minute per client IP.
 - Shared public eligibility rules: only published, rights-confirmed music in active categories with existing safe private files is exposed.
@@ -180,7 +180,7 @@ See the full [REST API v1 guide](docs/13-rest-api-v1.md) for response examples, 
 This is a portfolio MVP, not a production-scale commercial music service. It intentionally excludes AI features, payments/subscriptions, social networking, mobile apps, music production tools, cloud storage, microservices and enterprise-scale infrastructure.
 
 - Public API is read-only; there are no API write endpoints, API keys, OAuth or SDK.
-- Public catalogue search uses MySQL/MariaDB title, artist and description `LIKE` queries.
+- Search uses MySQL/MariaDB title and description `LIKE` queries.
 - Catalogue pagination is database-bounded; private-file existence is checked for the requested page. A manually removed file can temporarily make a page shorter until its stale record is repaired.
 - No external penetration test, load test or production-host review has been performed.
 - HSTS and Content Security Policy remain deferred until HTTPS and deployed asset behavior can be verified.

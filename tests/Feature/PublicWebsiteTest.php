@@ -33,11 +33,10 @@ class PublicWebsiteTest extends TestCase
         return UploadedFile::fake()->createWithContent($name, $bytes);
     }
 
-    private function publish(string $title, string $language = 'en', ?Category $category = null, string $description = 'A test description', int $downloads = 0, ?string $artist = null): Music
+    private function publish(string $title, string $language = 'en', ?Category $category = null, string $description = 'A test description', int $downloads = 0): Music
     {
         $this->post(route('admin.music.store'), [
             'title' => $title,
-            'artist' => $artist,
             'language' => $language,
             'category_id' => $category?->id,
             'description' => $description,
@@ -62,8 +61,8 @@ class PublicWebsiteTest extends TestCase
 
         auth()->logout();
         $this->get(route('home'))->assertOk()
-            ->assertSee('Latest MIDI Tracks')
-            ->assertSee('Popular MIDI Tracks')
+            ->assertSee('Recently added')
+            ->assertSee('Popular music')
             ->assertSee('Published Song')
             ->assertDontSee('Draft Song');
     }
@@ -227,57 +226,4 @@ class PublicWebsiteTest extends TestCase
         auth()->logout();
         $this->getJson(route('music.index', ['category' => 'not-a-category']))->assertUnprocessable();
     }
-
-    public function test_catalogue_search_matches_artist_name(): void
-    {
-        $this->publish('Evening Melody', 'en', null, 'A gentle instrumental', 0, 'Nila Perera');
-
-        auth()->logout();
-
-        $this->get(route('music.index', ['q' => 'Nila Perera']))->assertOk()
-            ->assertSee('Evening Melody')
-            ->assertSee('Nila Perera');
-    }
-
-    public function test_artist_directory_shows_only_artists_with_available_public_tracks(): void
-    {
-        $this->publish('Nila Track', 'si', null, 'A Sinhala song', 0, 'Nila Perera');
-        $this->publish('Maya Track', 'en', null, 'An English song', 0, 'Maya Fernando');
-
-        $this->post(route('admin.music.store'), [
-            'title' => 'Draft Artist Track',
-            'artist' => 'Hidden Draft Artist',
-            'language' => 'si',
-            'status' => 'draft',
-            'midi_file' => $this->midiUpload('artist-draft.mid'),
-            'rights_confirmed' => '1',
-        ])->assertRedirect(route('admin.music.index'));
-
-        $missing = $this->publish('Missing Artist Track', 'hi', null, 'No available file', 0, 'Unavailable Artist');
-        Storage::disk('private')->delete($missing->midi_path);
-
-        auth()->logout();
-
-        $this->get(route('artists.index'))->assertOk()
-            ->assertSee('Nila Perera')
-            ->assertSee('Maya Fernando')
-            ->assertDontSee('Hidden Draft Artist')
-            ->assertDontSee('Unavailable Artist');
-    }
-
-    public function test_about_and_contact_pages_render_with_shared_public_navigation(): void
-    {
-        $this->get(route('about'))->assertOk()
-            ->assertSee('Music connects us.')
-            ->assertSee('About Us');
-
-        $this->get(route('contact'))->assertOk()
-            ->assertSee('talk music.')
-            ->assertSee('Public contact channel is not configured yet.')
-            ->assertDontSee('message sent');
-
-        $this->get(route('artists.index'))->assertOk()
-            ->assertSee('Artists');
-    }
-
 }

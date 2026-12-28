@@ -17,7 +17,6 @@ class StoreMusicRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:200'],
-            'artist' => ['nullable', 'string', 'max:150'],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'language' => ['required', Rule::in(['si', 'en', 'hi'])],
             'description' => ['nullable', 'string', 'max:5000'],

@@ -52,7 +52,6 @@ A category may have many music entries. Deleting a category with assigned music 
 | id | BIGINT UNSIGNED PK | |
 | category_id | BIGINT UNSIGNED nullable FK | References categories.id; restrict delete |
 | title | VARCHAR(200) | Required display title |
-| artist | VARCHAR(150) nullable | Optional artist attribution used by public search and artist directory |
 | slug | VARCHAR(220), unique | Stable public URL identifier |
 | language | CHAR(2) | Allowed values: si, en, hi |
 | description | TEXT nullable | Optional public description |
@@ -103,7 +102,6 @@ Recommended:
 - `categories.slug` unique.
 - `categories(is_active, sort_order)`.
 - `music.slug` unique.
-- `music(artist)` for artist directory and artist-name search.
 - `music(language, status, published_at)` for language-filtered public listing.
 - `music(category_id, status, published_at)` for category pages.
 - `music(status, published_at)` for recent published content.
@@ -111,7 +109,7 @@ Recommended:
 - `download_events(music_id, downloaded_at)` for per-item statistics.
 - `download_events(downloaded_at)` for date-based reporting.
 
-MySQL full-text indexing is not required initially. Search can use bounded, validated `LIKE` conditions on title, artist and description. Reassess only if catalogue size or measured performance requires it.
+MySQL full-text indexing is not required initially. Search can use bounded, validated `LIKE` conditions on title and description. Reassess only if catalogue size or measured performance requires it.
 
 ## 3.5 Integrity and deletion
 
