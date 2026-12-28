@@ -13,6 +13,7 @@ class ArtistController extends Controller
 {
     public function index(Request $request, MidiFileService $files): View
     {
+        $filters = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
         $query = Artist::query()
             ->with(['music' => fn ($music) => $music
                 ->where('status', 'published')
@@ -22,7 +23,7 @@ class ArtistController extends Controller
                 ->whereNotNull('midi_path')])
             ->orderBy('name');
 
-        if ($search = trim((string) $request->query('q'))) {
+        if ($search = trim((string) ($filters['q'] ?? ''))) {
             $query->where('name', 'like', '%'.$search.'%');
         }
 
