@@ -20,7 +20,7 @@ class MusicResource extends JsonResource
             'published_at' => $this->published_at?->toISOString(),
             'links' => [
                 'self' => url('/api/v1/music/'.$this->slug),
-                'download' => route('music.download', $this->slug),
+                'download' => $this->status === 'published' ? route('music.download', $this->slug) : null,
             ],
         ];
     }

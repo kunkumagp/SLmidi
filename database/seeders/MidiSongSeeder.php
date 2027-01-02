@@ -1,0 +1,257 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Artist;
+use App\Models\Music;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+class MidiSongSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    public function run(): void
+    {
+        $songs = [
+            ['language' => 'si', 'title' => 'Adara Mal Wala', 'artist_name' => 'Kasun Kalhara', 'size_kb' => 27],
+            ['language' => 'si', 'title' => 'Adreta Kiyana Katha', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 31],
+            ['language' => 'si', 'title' => 'Ahankara Nagare', 'artist_name' => 'Ranidhu', 'size_kb' => 71],
+            ['language' => 'si', 'title' => 'Amara Pem Lathawe', 'artist_name' => 'Anjelin Gunathilaka', 'size_kb' => 38],
+            ['language' => 'si', 'title' => 'Ananthayata Yana', 'artist_name' => 'Kasun Kalhara', 'size_kb' => 44],
+            ['language' => 'si', 'title' => 'Anganavo', 'artist_name' => 'Rookantha Gunathilaka', 'size_kb' => 49],
+            ['language' => 'si', 'title' => 'Anjaleekaa', 'artist_name' => 'Nalin Perera', 'size_kb' => 33],
+            ['language' => 'si', 'title' => 'Awasanawata', 'artist_name' => 'Namal Udugama', 'size_kb' => 122],
+            ['language' => 'si', 'title' => 'Bageta Saloon', 'artist_name' => 'Damith Asanka', 'size_kb' => 38],
+            ['language' => 'si', 'title' => 'Bo Maluwe', 'artist_name' => 'Sanath Nandasiri', 'size_kb' => 55],
+            ['language' => 'si', 'title' => 'Budhu Hamuduruwo', 'artist_name' => 'Victor Rathnayaka', 'size_kb' => 72],
+            ['language' => 'si', 'title' => 'Danno Budunge', 'artist_name' => '<< Unknown Artist >>', 'size_kb' => 5],
+            ['language' => 'si', 'title' => 'Dawasak Pela Nethi', 'artist_name' => 'Gunadasa Kapuge', 'size_kb' => 28],
+            ['language' => 'si', 'title' => 'DAWASAKDA', 'artist_name' => 'Rookantha Gunathilaka', 'size_kb' => 15],
+            ['language' => 'si', 'title' => 'Desa Piyagath', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Etha Ran', 'artist_name' => 'Priya Sooriyasena', 'size_kb' => 8],
+            ['language' => 'si', 'title' => 'Hadawatha Parana', 'artist_name' => 'Roshan Franando', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'HIRUGE LOWEDI', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Hiruta Horen', 'artist_name' => null, 'size_kb' => 19],
+            ['language' => 'si', 'title' => 'Hithumathe', 'artist_name' => 'IRAJ ft Romesh', 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Iwuru talaa', 'artist_name' => 'Milton Mallawarachchi', 'size_kb' => 8],
+            ['language' => 'si', 'title' => 'Kadulu', 'artist_name' => null, 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Kanda Pirimeda', 'artist_name' => 'Senanayaka Weraliyadda', 'size_kb' => 17],
+            ['language' => 'si', 'title' => 'Kandula Ithin', 'artist_name' => 'Keerthi Pescuel', 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Katharaka Thaniwee', 'artist_name' => 'Mervin Perera', 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Kaulu Piyanpath', 'artist_name' => 'Kasun Kalhara', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Kaurunda Oba mage', 'artist_name' => 'Sunil Edirisingha', 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Kawi Seepada', 'artist_name' => 'Chandana Liyanarachchi', 'size_kb' => 21],
+            ['language' => 'si', 'title' => 'Kawruda Paawee', 'artist_name' => null, 'size_kb' => 15],
+            ['language' => 'si', 'title' => 'Kedinada Koodu', 'artist_name' => null, 'size_kb' => 22],
+            ['language' => 'si', 'title' => 'Kese Kiyannada', 'artist_name' => 'Milton Mallawarachchi', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Kiri Kodu', 'artist_name' => 'Bn\'S', 'size_kb' => 21],
+            ['language' => 'si', 'title' => 'Kiri Muhuda', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Kiyaganna Beri Thara', 'artist_name' => 'Senanayaka Weraliyadda', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Kolomthota', 'artist_name' => 'W.D.Amaradewa', 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Kusumata Lanwee', 'artist_name' => 'Chandraleka Perera', 'size_kb' => 29],
+            ['language' => 'si', 'title' => 'Loke jeewath', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Ma Obath Ekka', 'artist_name' => 'Karunarathna Diwulgane', 'size_kb' => 21],
+            ['language' => 'si', 'title' => 'Ma Prartana', 'artist_name' => null, 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Ma Sanasa', 'artist_name' => 'Mervin Perera', 'size_kb' => 21],
+            ['language' => 'si', 'title' => 'Ma Sitha Bandune', 'artist_name' => 'Roshan Franando', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Madu Mala', 'artist_name' => 'Milton Mallawarachchi', 'size_kb' => 27],
+            ['language' => 'si', 'title' => 'Mage Darupetau', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 20],
+            ['language' => 'si', 'title' => 'Mage Namalee', 'artist_name' => null, 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Mage Ratata', 'artist_name' => 'Sanath Nandasiri', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Malak Une', 'artist_name' => 'Amarasiri Peeris', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Malgena', 'artist_name' => null, 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Me Guru Pare', 'artist_name' => 'W.D.Amaradewa', 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Me Jeewana', 'artist_name' => 'H.R.Jothipala', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Meena Nuwan', 'artist_name' => 'Senanayaka Weraliyadda', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Memal Mawate', 'artist_name' => 'Roshan Franando', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Menike', 'artist_name' => null, 'size_kb' => 15],
+            ['language' => 'si', 'title' => 'Mewalam', 'artist_name' => 'Chandana Liyanarachchi', 'size_kb' => 12],
+            ['language' => 'si', 'title' => 'Mindada Hee Sara', 'artist_name' => 'W.D.Amaradewa', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Muthu_Kuda_Ihalana-w', 'artist_name' => 'Rohana Weerasingha', 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Nandaneeya Pema', 'artist_name' => 'Senanayaka Weraliyadda', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Neela Desa Pura', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Nirwana Swarna', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Niyare Piya Nagala', 'artist_name' => 'Saman De Silva', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Nupurudu Oba', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 4],
+            ['language' => 'si', 'title' => 'Oba dutu', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Oba Malak', 'artist_name' => 'Roshan Franando', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Obe Susum Pawan', 'artist_name' => 'Dayan Witharana', 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Pancha Kalyaniye', 'artist_name' => null, 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Paru Palama', 'artist_name' => 'Sunil Edirisingha', 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Paya Negi Ewi', 'artist_name' => 'Karunarathna Diwulgane', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Perum Puragena', 'artist_name' => 'Senanayaka Weraliyadda', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Pinna Male Suda', 'artist_name' => 'Edwed Jayakodi', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Pinna Pipena', 'artist_name' => 'Samitha Mudunkotuwa', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Punchi Dawas', 'artist_name' => null, 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Punchi Puta', 'artist_name' => 'Anjelin Gunathilaka', 'size_kb' => 20],
+            ['language' => 'si', 'title' => 'Ran Kurahan', 'artist_name' => 'Bn\'S', 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Ranambara Indu', 'artist_name' => null, 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Ratharan Duve', 'artist_name' => null, 'size_kb' => 8],
+            ['language' => 'si', 'title' => 'Ruwan Tharaka', 'artist_name' => 'Bandara Athawuda', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Samanala Renak', 'artist_name' => 'Nalin Perera', 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Sanda Horen', 'artist_name' => 'W.D.Amaradewa', 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Sanda Reta', 'artist_name' => 'Sashika Nisansala', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Sanda Sanda Wage', 'artist_name' => 'Kasun Kalhara', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Sandakada Pahanaka', 'artist_name' => 'Sunil Edirisingha', 'size_kb' => 19],
+            ['language' => 'si', 'title' => 'Sandapane Gaman Yann', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Sathutu Sina', 'artist_name' => 'Sunil Perera', 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Sende Andura', 'artist_name' => 'Somathilaka Jayamaha', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Sende Andura [Rege]', 'artist_name' => 'Somathilaka Jayamaha', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Senehasa Vindinata', 'artist_name' => 'Changraleka Perera', 'size_kb' => 17],
+            ['language' => 'si', 'title' => 'Sewanda Dena', 'artist_name' => 'Rookantha Gunathilaka', 'size_kb' => 27],
+            ['language' => 'si', 'title' => 'Sithin Ma Nosalee', 'artist_name' => null, 'size_kb' => 5],
+            ['language' => 'si', 'title' => 'Sithin Witharak', 'artist_name' => 'Chamara Weerasingha', 'size_kb' => 3],
+            ['language' => 'si', 'title' => 'Sonduru lowata', 'artist_name' => 'Anjelin Gunathilaka', 'size_kb' => 12],
+            ['language' => 'si', 'title' => 'Suba Nekathai', 'artist_name' => null, 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Sulanga Nuba Wage', 'artist_name' => 'Karunarathna Diwulgane', 'size_kb' => 22],
+            ['language' => 'si', 'title' => 'Sulanga Numba', 'artist_name' => null, 'size_kb' => 22],
+            ['language' => 'si', 'title' => 'Supem Suwandak', 'artist_name' => 'Roshan Franando', 'size_kb' => 17],
+            ['language' => 'si', 'title' => 'Suwada Matha', 'artist_name' => 'Chandana Liyanarachchi', 'size_kb' => 19],
+            ['language' => 'si', 'title' => 'Suwandak Denevi', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Taj Mahalak', 'artist_name' => 'H.R.Jothipala', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Tawa Ekaserayak', 'artist_name' => 'Roshan Franando', 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Thara Para', 'artist_name' => 'Malini Bulathsinhala', 'size_kb' => 21],
+            ['language' => 'si', 'title' => 'Thoran Bandinnata', 'artist_name' => 'Sunil Perera', 'size_kb' => 2],
+            ['language' => 'si', 'title' => 'Tolpethi', 'artist_name' => 'Sashika Nisansala', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Unmada', 'artist_name' => 'Gunadasa Kapuge', 'size_kb' => 5],
+            ['language' => 'si', 'title' => 'Unmadini', 'artist_name' => 'Bn\'S', 'size_kb' => 24],
+            ['language' => 'si', 'title' => 'Veedurumal', 'artist_name' => 'Rajiv Sebasthiyan', 'size_kb' => 24],
+            ['language' => 'si', 'title' => 'Walakulu', 'artist_name' => null, 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Wasanthaye Aga', 'artist_name' => 'Edwed Jayakodi', 'size_kb' => 17],
+            ['language' => 'hi', 'title' => 'Aane Wala Pal', 'artist_name' => null, 'size_kb' => 19],
+            ['language' => 'hi', 'title' => 'Aati', 'artist_name' => null, 'size_kb' => 29],
+            ['language' => 'hi', 'title' => 'Agar Tum', 'artist_name' => null, 'size_kb' => 12],
+            ['language' => 'hi', 'title' => 'Aisa Jaadu Dala Re', 'artist_name' => null, 'size_kb' => 18],
+            ['language' => 'hi', 'title' => 'Akhiyaan Milaa Ke Ji', 'artist_name' => null, 'size_kb' => 23],
+            ['language' => 'hi', 'title' => 'Ankhon', 'artist_name' => null, 'size_kb' => 12],
+            ['language' => 'hi', 'title' => 'Aymere', 'artist_name' => null, 'size_kb' => 79],
+            ['language' => 'hi', 'title' => 'Baharo Phool Barsaao', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'hi', 'title' => 'Bazigar(Theme)', 'artist_name' => null, 'size_kb' => 35],
+            ['language' => 'hi', 'title' => 'Bombay', 'artist_name' => null, 'size_kb' => 14],
+            ['language' => 'hi', 'title' => 'Chaand Sifarish', 'artist_name' => null, 'size_kb' => 3],
+            ['language' => 'hi', 'title' => 'Chala Jata Hoon', 'artist_name' => null, 'size_kb' => 6],
+            ['language' => 'hi', 'title' => 'Chalte Chalte Yuhin', 'artist_name' => null, 'size_kb' => 5],
+            ['language' => 'hi', 'title' => 'Champa', 'artist_name' => null, 'size_kb' => 20],
+            ['language' => 'hi', 'title' => 'Crazi Kiya Re', 'artist_name' => null, 'size_kb' => 4],
+            ['language' => 'hi', 'title' => 'Dhoom Machaa Le', 'artist_name' => null, 'size_kb' => 4],
+            ['language' => 'hi', 'title' => 'Ek Ladki Ko', 'artist_name' => null, 'size_kb' => 8],
+            ['language' => 'hi', 'title' => 'Ekpal', 'artist_name' => null, 'size_kb' => 8],
+            ['language' => 'hi', 'title' => 'Ghagirya', 'artist_name' => null, 'size_kb' => 26],
+            ['language' => 'hi', 'title' => 'Jadhu Se Jane Laga', 'artist_name' => null, 'size_kb' => 25],
+            ['language' => 'hi', 'title' => 'Jane Kahan Mer Jigar', 'artist_name' => null, 'size_kb' => 5],
+            ['language' => 'hi', 'title' => 'Jub Koi', 'artist_name' => null, 'size_kb' => 2],
+            ['language' => 'hi', 'title' => 'Kajrare', 'artist_name' => null, 'size_kb' => 7],
+            ['language' => 'hi', 'title' => 'Kanton Se Kheench Ke', 'artist_name' => null, 'size_kb' => 4],
+            ['language' => 'hi', 'title' => 'Kuch Kuch', 'artist_name' => null, 'size_kb' => 14],
+            ['language' => 'hi', 'title' => 'Kuchh Naa Kaho', 'artist_name' => null, 'size_kb' => 5],
+            ['language' => 'hi', 'title' => 'Papa', 'artist_name' => null, 'size_kb' => 14],
+            ['language' => 'hi', 'title' => 'Piya', 'artist_name' => null, 'size_kb' => 7],
+            ['language' => 'hi', 'title' => 'Piya Too Ab To aa Ja', 'artist_name' => null, 'size_kb' => 6],
+            ['language' => 'hi', 'title' => 'Rajako', 'artist_name' => null, 'size_kb' => 13],
+            ['language' => 'hi', 'title' => 'Rangeela', 'artist_name' => null, 'size_kb' => 18],
+            ['language' => 'hi', 'title' => 'Roja', 'artist_name' => null, 'size_kb' => 28],
+            ['language' => 'hi', 'title' => 'Sapnoki Rani', 'artist_name' => null, 'size_kb' => 19],
+            ['language' => 'hi', 'title' => 'Tujhe Dekha To Ye Ja', 'artist_name' => null, 'size_kb' => 2],
+            ['language' => 'hi', 'title' => 'Yes Boss', 'artist_name' => null, 'size_kb' => 3],
+            ['language' => 'hi', 'title' => 'Zara Sa Jhoom Loon', 'artist_name' => null, 'size_kb' => 8],
+            ['language' => 'en', 'title' => 'As Long As', 'artist_name' => null, 'size_kb' => 39],
+            ['language' => 'en', 'title' => 'Backstreets Back', 'artist_name' => null, 'size_kb' => 46],
+            ['language' => 'en', 'title' => 'BAILAMOS', 'artist_name' => null, 'size_kb' => 66],
+            ['language' => 'en', 'title' => 'Barbie Girl', 'artist_name' => null, 'size_kb' => 68],
+            ['language' => 'en', 'title' => 'Hotel California', 'artist_name' => null, 'size_kb' => 129],
+            ['language' => 'en', 'title' => 'I Have A Dream', 'artist_name' => null, 'size_kb' => 56],
+            ['language' => 'en', 'title' => 'I Want It That Way', 'artist_name' => null, 'size_kb' => 26],
+            ['language' => 'en', 'title' => 'I\'ll Never Break You', 'artist_name' => null, 'size_kb' => 23],
+            ['language' => 'en', 'title' => 'LaIsla Bonita', 'artist_name' => null, 'size_kb' => 58],
+            ['language' => 'en', 'title' => 'Larger Than Life', 'artist_name' => null, 'size_kb' => 32],
+            ['language' => 'en', 'title' => 'Quit Playing Games W', 'artist_name' => null, 'size_kb' => 42],
+            ['language' => 'en', 'title' => 'Seasons In The Sun', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'en', 'title' => 'Show Me The Meaning', 'artist_name' => null, 'size_kb' => 31],
+            ['language' => 'en', 'title' => 'Titanic', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'en', 'title' => 'Will You Be There', 'artist_name' => null, 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Amma Sandaki', 'artist_name' => 'T.M. Jayaratna', 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Apasu Enawa', 'artist_name' => 'Priyaa Sooriyasena', 'size_kb' => 23],
+            ['language' => 'si', 'title' => 'Awway Yana', 'artist_name' => 'Athma Liyanage', 'size_kb' => 8],
+            ['language' => 'si', 'title' => 'Bindu Bindu Tharaka', 'artist_name' => 'Gunadasa Kapuge', 'size_kb' => 3],
+            ['language' => 'si', 'title' => 'Dafadil Mala', 'artist_name' => 'Dayan Witharana', 'size_kb' => 23],
+            ['language' => 'si', 'title' => 'Dangakara', 'artist_name' => null, 'size_kb' => 15],
+            ['language' => 'si', 'title' => 'Deepawale Data', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Devre Dilena', 'artist_name' => 'Janaka Wikramasingha', 'size_kb' => 17],
+            ['language' => 'si', 'title' => 'Duwa Ma Wage', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 3],
+            ['language' => 'si', 'title' => 'Ekama Eka Warak', 'artist_name' => 'Subhani Harshini', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Epa Thawath', 'artist_name' => 'Wasantha Thilakangani', 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Etha Epita', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 30],
+            ['language' => 'si', 'title' => 'Gamen Liyumak', 'artist_name' => 'Clarens Wijewardana', 'size_kb' => 27],
+            ['language' => 'si', 'title' => 'Hudakala Wiramayedi', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Kande Lande', 'artist_name' => 'Rohana Baddage', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Kaviyak Ve', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 12],
+            ['language' => 'si', 'title' => 'Kiyanna Wadan Ne', 'artist_name' => 'Anura Rajapaksha', 'size_kb' => 9],
+            ['language' => 'si', 'title' => 'Mage Samarum Pothe', 'artist_name' => 'Priyaa Sooriyasena', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Maha Wessaka', 'artist_name' => 'W.D.Amaradewa', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Mal Bara Himidiriye', 'artist_name' => null, 'size_kb' => 8],
+            ['language' => 'si', 'title' => 'Mee Amba Wanaye', 'artist_name' => null, 'size_kb' => 11],
+            ['language' => 'si', 'title' => 'Menikak Rakina', 'artist_name' => 'Sangeeth Wijesooriya', 'size_kb' => 12],
+            ['language' => 'si', 'title' => 'Nadeeshani', 'artist_name' => 'Abewardana Balasooriya', 'size_kb' => 2],
+            ['language' => 'si', 'title' => 'Nayana Kalu', 'artist_name' => 'Abewardana Balasooriya', 'size_kb' => 21],
+            ['language' => 'si', 'title' => 'Nube Sina Muwamadala', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Nupurudu', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 4],
+            ['language' => 'si', 'title' => 'Oba Eata Sanda', 'artist_name' => 'Abewardana Balasooriya', 'size_kb' => 7],
+            ['language' => 'si', 'title' => 'Oba Innawanam', 'artist_name' => 'Ajith Bandara', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Payana', 'artist_name' => 'Athma Liyanage', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Perada Mahare', 'artist_name' => 'Nanda Malinee', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Podi Kale', 'artist_name' => 'Kinsli Peeris', 'size_kb' => 12],
+            ['language' => 'si', 'title' => 'Punchi Danga Kariye', 'artist_name' => 'Senanayaka Weraliyadda', 'size_kb' => 14],
+            ['language' => 'si', 'title' => 'Rangahala', 'artist_name' => 'Sangeeth Wijesooriya', 'size_kb' => 16],
+            ['language' => 'si', 'title' => 'Sada Nawath', 'artist_name' => 'Asanka Priyamantha Peeris', 'size_kb' => 6],
+            ['language' => 'si', 'title' => 'Sanda Hiru Tharu', 'artist_name' => 'Victor Ratnayaka', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Sandata Kiyana', 'artist_name' => 'Namal Udugama', 'size_kb' => 2],
+            ['language' => 'si', 'title' => 'Seetha Handa', 'artist_name' => 'Ajith Bandara', 'size_kb' => 26],
+            ['language' => 'si', 'title' => 'Sihinayake Oba', 'artist_name' => 'Bandara Athawuda', 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Siripade Samanala', 'artist_name' => null, 'size_kb' => 10],
+            ['language' => 'si', 'title' => 'Sudu Mal Sugandini', 'artist_name' => 'Namal Udugama', 'size_kb' => 4],
+            ['language' => 'si', 'title' => 'Sulanga se Pawee', 'artist_name' => 'CENTIGRADZ', 'size_kb' => 18],
+            ['language' => 'si', 'title' => 'Sundara Hadakata', 'artist_name' => 'Priyani Jayasingha', 'size_kb' => 13],
+            ['language' => 'si', 'title' => 'Viduhal Upadiya', 'artist_name' => 'Anura Rajapaksha', 'size_kb' => 12],
+            ['language' => 'si', 'title' => 'Yaya Gomman', 'artist_name' => 'Anura Rajapaksha', 'size_kb' => 23],
+        ];
+
+        $artistAliases = [
+            'Victor Rathnayaka' => 'Victor Rathnayake',
+            'Kinsli Peeris' => 'Kingsley Peiris',
+        ];
+        $usedSlugs = [];
+
+        foreach ($songs as $song) {
+            $baseSlug = Str::slug($song['title']) ?: 'music';
+            $slug = $baseSlug;
+            $suffix = 2;
+
+            while (isset($usedSlugs[$slug]) || Music::where('slug', $slug)
+                ->where(fn ($query) => $query->where('title', '!=', $song['title'])
+                    ->orWhere('language', '!=', $song['language']))
+                ->exists()) {
+                $slug = $baseSlug.'-'.$suffix++;
+            }
+
+            $usedSlugs[$slug] = true;
+            $music = Music::firstOrNew(['slug' => $slug]);
+            $music->forceFill([
+                'title' => $song['title'],
+                'language' => $song['language'],
+                'artist' => null,
+                'midi_size_bytes' => $song['size_kb'] * 1024,
+                'status' => 'active',
+            ])->save();
+
+            $artistName = $song['artist_name'];
+            $canonicalName = $artistName === null ? null : ($artistAliases[$artistName] ?? $artistName);
+            $artist = $canonicalName === null
+                ? null
+                : Artist::whereRaw('LOWER(name) = ?', [mb_strtolower($canonicalName)])->first();
+
+            $music->artists()->sync($artist ? [$artist->id] : []);
+        }
+    }
+}

@@ -14,7 +14,7 @@ class HomeController extends Controller
     public function __invoke(PublicMusicCatalogue $catalogue, MidiFileService $files): View
     {
         $recent = $catalogue->query()->limit(30)->get()
-            ->filter(fn ($music) => $files->hasValidPrivateFile($music))
+            ->filter(fn ($music) => $catalogue->isPublic($music, $files))
             ->take(6)
             ->values();
 
@@ -24,7 +24,7 @@ class HomeController extends Controller
             ->orderByDesc('id')
             ->limit(30)
             ->get()
-            ->filter(fn ($music) => $files->hasValidPrivateFile($music))
+            ->filter(fn ($music) => $catalogue->isPublic($music, $files))
             ->take(6)
             ->values();
 
@@ -35,12 +35,10 @@ class HomeController extends Controller
             ->get();
 
         $artists = $catalogue->query()
-            ->whereNotNull('artist')
-            ->where('artist', '<>', '')
             ->limit(40)
             ->get()
-            ->filter(fn (Music $music): bool => $files->hasValidPrivateFile($music))
-            ->pluck('artist')
+            ->filter(fn (Music $music): bool => $catalogue->isPublic($music, $files))
+            ->flatMap(fn (Music $music) => $music->artists->pluck('name'))
             ->unique()
             ->take(4)
             ->values();

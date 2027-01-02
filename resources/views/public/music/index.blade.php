@@ -19,9 +19,15 @@
         <div class="category-chips filter-chips" aria-label="Browse categories">@foreach ($categories as $category)<a href="{{ route('music.index', array_merge(request()->except('page'), ['category' => $category->slug])) }}">{{ $category->name }}</a>@endforeach</div>
     @endif
 
-    <div class="results-heading"><div><h2>Browse Songs</h2><p>{{ $music->total() }} matching {{ $music->total() === 1 ? 'track' : 'tracks' }}</p></div></div>
+    <div class="results-heading">
+        <div><h2>Browse Songs</h2><p>{{ $music->total() }} matching {{ $music->total() === 1 ? 'track' : 'tracks' }}</p></div>
+        <div class="view-switcher" data-view-switcher="music" role="group" aria-label="Song display view">
+            <button type="button" data-view-value="grid" aria-pressed="true">Grid</button>
+            <button type="button" data-view-value="list" aria-pressed="false">List</button>
+        </div>
+    </div>
     @if ($music->isNotEmpty())
-        <div class="music-grid">@foreach ($music as $item) @include('public.partials.music-card', ['item' => $item]) @endforeach</div>
+        <div class="music-grid" data-view-content="music" data-view-layout="grid">@foreach ($music as $item) @include('public.partials.music-card', ['item' => $item]) @endforeach</div>
         <div class="pagination-wrap">{{ $music->links() }}</div>
     @else
         <div class="empty-state"><span class="empty-icon">♫</span><h2>No matching tracks found</h2><p>Try another song name, artist or language filter.</p><a href="{{ route('music.index') }}" class="button button-primary">Show all tracks</a></div>

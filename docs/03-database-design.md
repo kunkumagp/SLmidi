@@ -56,7 +56,7 @@ A category may have many music entries. Deleting a category with assigned music 
 | slug | VARCHAR(220), unique | Stable public URL identifier |
 | language | CHAR(2) | Allowed values: si, en, hi |
 | description | TEXT nullable | Optional public description |
-| status | VARCHAR(20), default 'draft' | Allowed values: draft, published |
+| status | VARCHAR(20), default 'draft' | Allowed values: draft, active, published |
 | midi_disk | VARCHAR(50) default 'private' | Logical Laravel disk name |
 | midi_path | VARCHAR(500) nullable | Generated relative path on private disk |
 | original_filename | VARCHAR(255) nullable | Sanitized display-only source name |
@@ -70,8 +70,9 @@ A category may have many music entries. Deleting a category with assigned music 
 
 Rules:
 - `language` is restricted to `si`, `en`, `hi` at validation and preferably a database check constraint where supported.
-- `status` is restricted to `draft`, `published`.
-- Publication is blocked unless a valid MIDI file exists on the private disk and rights_confirmed_at plus rights_confirmed_by identify the current upload's explicit rights confirmation.
+- `status` is restricted to `draft`, `active`, `published`.
+- Active records expose catalogue metadata publicly without offering a MIDI download.
+- Published records require a valid MIDI file on the private disk and rights_confirmed_at plus rights_confirmed_by identifying the current upload's explicit rights confirmation.
 - Every file replacement requires a new rights confirmation. Removing a file clears its rights audit and requires the record to be a draft first.
 - Storage paths, original filenames, file metadata, rights audit fields, download counters and publication timestamps are assigned only by trusted application code and are excluded from mass assignment.
 - `midi_path` is a generated relative path on the dedicated private disk rooted outside the public web directory; it is never a public URL.

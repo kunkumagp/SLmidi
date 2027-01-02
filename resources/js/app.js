@@ -60,3 +60,37 @@ if (themeToggle) {
         }
     });
 }
+
+document.querySelectorAll('[data-view-switcher]').forEach((switcher) => {
+    const viewName = switcher.dataset.viewSwitcher;
+    const content = document.querySelector('[data-view-content="' + viewName + '"]');
+    const buttons = [...switcher.querySelectorAll('[data-view-value]')];
+    const storageKey = 'slmidi-view-' + viewName;
+
+    if (!content || buttons.length === 0) return;
+
+    const setView = (view, persist = true) => {
+        const selected = view === 'list' ? 'list' : 'grid';
+        content.dataset.viewLayout = selected;
+        buttons.forEach((button) => {
+            const isSelected = button.dataset.viewValue === selected;
+            button.setAttribute('aria-pressed', String(isSelected));
+        });
+        if (persist) {
+            try {
+                window.localStorage.setItem(storageKey, selected);
+            } catch {
+                // The view switch remains available when storage is disabled.
+            }
+        }
+    };
+
+    let savedView = 'grid';
+    try {
+        savedView = window.localStorage.getItem(storageKey) || 'grid';
+    } catch {
+        savedView = 'grid';
+    }
+    setView(savedView, false);
+    buttons.forEach((button) => button.addEventListener('click', () => setView(button.dataset.viewValue)));
+});

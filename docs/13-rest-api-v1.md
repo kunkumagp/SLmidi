@@ -90,14 +90,14 @@ Errors use a consistent envelope:
 ## Public visibility and privacy
 
 The API uses the same public catalogue eligibility rules as the website:
-- The record must be published.
-- The current MIDI upload must have a rights-confirmation timestamp and administrator reference.
-- The file must exist on the private disk under its safe record-scoped path.
+- The record must be active or published.
+- Active records expose catalogue metadata only. Their download link is null.
+- Published records must have a rights-confirmation timestamp and administrator reference, and the file must exist on the private disk under its safe record-scoped path.
 - An assigned category must be active.
 
-Drafts, inactive-category records, missing files, unsafe paths and unconfirmed records are not returned. The API never serializes internal file paths, original filenames, hashes, file sizes, rights audit IDs, administrator details or storage disk names.
+Drafts and inactive-category records are not returned. Active records may have no MIDI file; published records with missing files, unsafe paths or unconfirmed rights are not returned. The API never serializes internal file paths, original filenames, hashes, file sizes, rights audit IDs, administrator details or storage disk names.
 
-The `links.download` value points to the existing controlled, rate-limited download route; it is not a direct storage URL. Download access still rechecks the file and rights status.
+When present, `links.download` points to the existing controlled, rate-limited download route; it is not a direct storage URL. Download access still rechecks the file and rights status.
 
 ## Limits
 

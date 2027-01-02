@@ -21,5 +21,8 @@ class DatabaseSeeder extends Seeder
         foreach ($categories as $category) {
             Category::updateOrCreate(['slug' => $category['slug']], $category + ['is_active' => true]);
         }
+
+        $this->call(ArtistSeeder::class);
+        $this->call(MidiSongSeeder::class);
     }
 }

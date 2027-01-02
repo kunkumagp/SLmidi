@@ -98,7 +98,7 @@ class MusicController extends Controller
     public function show(string $slug, PublicMusicCatalogue $catalogue, MidiFileService $files): View
     {
         $music = $catalogue->query()->with(['artists','lyrics','categories'])->where('slug', $slug)->firstOrFail();
-        abort_unless($catalogue->isAvailable($music, $files), 404);
+        abort_unless($catalogue->isPublic($music, $files), 404);
 
         $description = trim(strip_tags((string) $music->description));
         $description = $description !== '' ? mb_substr($description, 0, 155) : 'Explore '.$music->title.' in the SLmidi music library.';

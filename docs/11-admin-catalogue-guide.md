@@ -31,7 +31,7 @@ A category assigned to music cannot be deleted. Reassign or remove those records
 7. To remove a file, first save the record as a draft, then select **Remove current MIDI file** and save.
 8. Delete a music record to remove its private file and associated download-event history.
 
-Only records with an existing private file and a current rights confirmation can be published. A file cannot be removed while the record remains published.
+Music has three statuses. **Draft** records are private. **Active** records expose their catalogue metadata publicly but do not offer a MIDI download. **Published** records expose metadata and downloads, and require a valid private file plus a current rights confirmation. A file cannot be removed while a record remains published.
 
 ## Downloads
 

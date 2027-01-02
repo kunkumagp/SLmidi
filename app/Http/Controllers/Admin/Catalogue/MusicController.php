@@ -26,7 +26,7 @@ class MusicController extends Controller
         $filters = request()->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'language' => ['nullable', Rule::in(['si', 'en', 'hi'])],
-            'status' => ['nullable', Rule::in(['draft', 'published'])],
+            'status' => ['nullable', Rule::in(['draft', 'active', 'published'])],
         ]);
 
         $music = Music::query()
@@ -59,7 +59,8 @@ class MusicController extends Controller
         $music->forceFill(['slug'=>UniqueSlug::generate($data['title'],Music::class,null,220),'published_at'=>null])->save();
         try {
             $this->syncRelations($music,$data);
-            if($file)$this->files->replace($music,$file,$request->user(),array_merge($data, ['status' => $status]),['published_at'=>$status==='published'?now():null]);
+            if($status==='active')$music->forceFill(['status'=>'active','published_at'=>now()])->save();
+            if($file)$this->files->replace($music,$file,$request->user(),array_merge($data, ['status' => $status]),['published_at'=>$status!=='draft'?now():null]);
         } catch(Throwable $e) {
             Log::error('SLmidi music create failed',['music_id'=>$music->id,'exception'=>$e::class]);$this->files->deleteRecord($music);
             return back()->withErrors(['midi_file'=>'The music record could not be saved.'])->withInput();
@@ -76,7 +77,7 @@ class MusicController extends Controller
     public function update(UpdateMusicRequest $request,Music $music): RedirectResponse
     {
         $data=$request->validated();$file=$data['midi_file']??null;$remove=(bool)($data['remove_midi']??false);$status=$data['status'];$this->extractRelations($data);
-        $trusted=['published_at'=>$status==='published'?($music->published_at??now()):null];
+        $trusted=['published_at'=>$status!=='draft'?($music->published_at??now()):null];
         if($music->title!==$data['title'])$trusted['slug']=UniqueSlug::generate($data['title'],Music::class,$music->id,220);
         if($remove&&$status==='published')return back()->withErrors(['remove_midi'=>'Unpublish before removing the MIDI file.'])->withInput();
         if($status==='published'&&!($file instanceof \Illuminate\Http\UploadedFile)&&!($this->files->hasValidPrivateFile($music)&&$music->rights_confirmed_at&&$music->rights_confirmed_by))return back()->withErrors(['status'=>'A valid private MIDI file and rights confirmation are required.'])->withInput();

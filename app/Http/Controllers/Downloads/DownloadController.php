@@ -22,7 +22,7 @@ class DownloadController extends Controller
                 $locked->setRelation('category', $category);
             }
 
-            abort_unless($catalogue->isAvailable($locked, $files), 404);
+            abort_unless($catalogue->isDownloadable($locked, $files), 404);
 
             $path = $files->absolutePrivatePath($locked);
             if (! $path || ! is_file($path) || ! is_readable($path)) {

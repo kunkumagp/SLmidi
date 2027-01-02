@@ -17,11 +17,8 @@ class ArtistController extends Controller
         $filters = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
         $query = Artist::query()
             ->with(['music' => fn ($music) => $music
-                ->where('status', 'published')
-                ->whereNotNull('rights_confirmed_at')
-                ->whereNotNull('rights_confirmed_by')
-                ->where('midi_disk', 'private')
-                ->whereNotNull('midi_path')])
+                ->whereIn('status', ['active', 'published'])
+                ->with('category')])
             ->orderBy('name');
 
         if ($search = trim((string) ($filters['q'] ?? ''))) {
@@ -29,7 +26,7 @@ class ArtistController extends Controller
         }
 
         $available = $query->get()->map(function (Artist $artist) use ($files, $catalogue): Artist {
-            $tracks = $artist->music->filter(fn ($song) => $catalogue->isAvailable($song, $files))->values();
+            $tracks = $artist->music->filter(fn ($song) => $catalogue->isPublic($song, $files))->values();
             $artist->setRelation('music', $tracks);
             $artist->setAttribute('music_count', $tracks->count());
             return $artist;
@@ -52,11 +49,7 @@ class ArtistController extends Controller
     {
         $artist->load([
             'music' => fn ($music) => $music
-                ->where('status', 'published')
-                ->whereNotNull('rights_confirmed_at')
-                ->whereNotNull('rights_confirmed_by')
-                ->where('midi_disk', 'private')
-                ->whereNotNull('midi_path')
+                ->whereIn('status', ['active', 'published'])
                 ->with('category')
                 ->orderBy('title'),
             'lyrics' => fn ($lyrics) => $lyrics
@@ -65,7 +58,7 @@ class ArtistController extends Controller
                 ->whereNotNull('rights_confirmed_by')
                 ->orderBy('title'),
         ]);
-        $artist->setRelation('music', $artist->music->filter(fn ($song) => $catalogue->isAvailable($song, $files))->values());
+        $artist->setRelation('music', $artist->music->filter(fn ($song) => $catalogue->isPublic($song, $files))->values());
 
         return view('public.artists.show', compact('artist'));
     }

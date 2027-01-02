@@ -17,13 +17,13 @@ SLmidi is a new Laravel portfolio MVP: a responsive public music catalogue with 
 
 - Sinhala, English and Hindi content-language classification.
 - Administrator authentication, protected dashboard and no public registration.
-- Category and music CRUD, optional artist attribution, localized category labels, draft/published workflow and unique slugs.
+- Category and music CRUD, normalized artist attribution, localized category labels, draft/active/published workflow and unique slugs.
 - Private MIDI uploads with MIDI structure validation, SHA-256 metadata and per-upload rights confirmation.
 - Safe file replacement/removal and rate-limited controlled downloads with download event/count tracking.
 - Public homepage, searchable and paginated catalogue (song title, artist and description), language/category filters, artist directory, About Us, Contact Us and music detail pages.
 - Popular/recent music sections and record-specific SEO metadata.
 - Read-only REST API v1 for music listing/detail, active categories and search; bounded pagination and 60 requests/minute per client IP.
-- Shared public eligibility rules: only published, rights-confirmed music in active categories with existing safe private files is exposed.
+- Active music metadata is public without a download; published music is exposed for download only when rights-confirmed and backed by a safe private file.
 - Baseline security response headers, layered administrator login throttling and Composer/npm dependency audits in CI.
 
 ## Technology and verified CI versions

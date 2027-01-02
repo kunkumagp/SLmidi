@@ -29,7 +29,7 @@ class MusicController extends Controller
     {
         $music = $catalogue->query()->where('slug', $slug)->first();
 
-        if (! $music || ! $catalogue->isAvailable($music, $files)) {
+        if (! $music || ! $catalogue->isPublic($music, $files)) {
             return $this->notFound();
         }
 
