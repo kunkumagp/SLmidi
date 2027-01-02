@@ -10,6 +10,8 @@ use JsonException;
 
 class MusicCategorySeeder extends Seeder
 {
+    private const LEGACY_CATEGORY_SLUGS = ['traditional-music', 'film-songs', 'pop-music'];
+
     /** @var array<string, array{parent_slug: ?string, name: string}> */
     private array $index = [];
 
@@ -31,11 +33,14 @@ class MusicCategorySeeder extends Seeder
 
         $this->validateDataset($dataset);
         $this->validateExistingCategories();
+        $this->validateRemovableCategoriesAreUnassigned();
         Category::withoutEvents(function () use ($dataset): void {
             DB::transaction(function () use ($dataset): void {
                 foreach ($dataset as $category) {
                     $this->importNode($category, null);
                 }
+                $this->validateRemovableCategoriesAreUnassigned();
+                $this->removeObsoleteSeededCategories();
             });
         });
 
@@ -105,6 +110,47 @@ class MusicCategorySeeder extends Seeder
         }
         if ($conflicts !== []) {
             throw new \RuntimeException('Music category seed conflicts with existing administrator data: '.implode(', ', $conflicts).'. Resolve these slugs and parents before seeding.');
+        }
+    }
+
+    private function removableCategoriesQuery()
+    {
+        return Category::query()
+            ->whereNotIn('slug', array_keys($this->index))
+            ->where(function ($query): void {
+                $query->where('is_seeded', true)
+                    ->orWhereIn('slug', self::LEGACY_CATEGORY_SLUGS);
+            });
+    }
+
+    private function validateRemovableCategoriesAreUnassigned(): void
+    {
+        $categoryIds = $this->removableCategoriesQuery()->pluck('id');
+        if ($categoryIds->isEmpty()) {
+            return;
+        }
+
+        $assignedCount = DB::table('category_music')->whereIn('category_id', $categoryIds)->count();
+        if ($assignedCount > 0) {
+            throw new \RuntimeException(sprintf(
+                'Cannot replace obsolete seeded categories: %d music-category assignments still reference them. Reassign those tracks before reseeding.',
+                $assignedCount
+            ));
+        }
+    }
+
+    private function removeObsoleteSeededCategories(): void
+    {
+        $remaining = $this->removableCategoriesQuery()->get()->keyBy('id');
+
+        while ($remaining->isNotEmpty()) {
+            $leaf = $remaining->first(fn (Category $category): bool => ! Category::query()->where('parent_id', $category->id)->exists());
+            if (! $leaf) {
+                throw new \RuntimeException('Obsolete seeded categories could not be removed because their hierarchy contains a cycle.');
+            }
+
+            $leaf->delete();
+            $remaining->forget($leaf->id);
         }
     }
 

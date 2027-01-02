@@ -10,13 +10,13 @@ The new migration copies each remaining `music.category_id` into the existing pi
 
 `database/data/music_categories.json` uses a recursive list. Each item has `name`, unique URL-safe `slug`, `name_en`, nullable `name_si` and `name_hi`, nullable `description`, integer `sort_order`, boolean `is_active`, and optional `children`. Omitted `children` means a leaf category. Blank or uncertain translations are represented by `null`.
 
-The current curated snapshot has **446 categories**, with **31 top-level navigation groups**, **415 child genres**, and a maximum depth of **2**. Under the Sri Lankan group it contains **35 named styles** (36 category records when the regional parent is counted). The category schema and importer do not impose a hierarchy-depth or dataset-size ceiling. The snapshot is a curated working taxonomy, not a claim to include every genre or resolve every scholarly classification disagreement.
+The current snapshot follows the user-provided genre list and has **652 categories**: **24 top-level genres** and **628 subgenres**, with a maximum depth of **2**. The Sri Lankan group has **20 subgenres**. `Europop` and `Sinhala Pop` appear under two requested families; those contextual entries use parent-qualified slugs so both branches can be shown. A genre repeated as its own child (such as `Pop` under `Pop`) is omitted. The category schema and importer do not impose a hierarchy-depth or dataset-size ceiling. This is the supplied working list, not a claim to include every genre or resolve every scholarly classification disagreement.
 
 Regional groups organize browsing and do not assert that every child is exclusive to that region. Where a style appears in several traditions, the snapshot chooses one navigation home and does not create duplicate slugs. Language, mood, tempo, and file format remain separate concepts.
 
 ## Sources and licensing
 
-The list was cross-checked against these public references:
+The current labels and hierarchy are based on the list supplied for this project. Earlier taxonomy curation used these public references as general cross-checks:
 
 - [MusicBrainz genre list](https://musicbrainz.org/genres) for examples of current genre labels. MusicBrainz documents genres as part of its tag system; the genre/tag data is supplementary and carries a non-commercial share-alike license. This project does **not** copy its database or claim to redistribute a MusicBrainz export.
 - [Discogs genre/style guidelines](https://support.discogs.com/hc/en-us/articles/360005055213-Database-Guidelines-9-Genres-Styles) for the broad-genre versus more-specific-style distinction. No Discogs database dump or API content is embedded in this dataset.
@@ -34,7 +34,7 @@ php artisan migrate
 php artisan db:seed --class=MusicCategorySeeder
 ```
 
-`php artisan migrate --seed` also invokes it through `DatabaseSeeder`. The seeder validates the entire JSON tree and existing slug/parent compatibility before opening a transaction. It inserts missing taxonomy records, updates only rows still marked as seeder-managed, leaves administrator-created/edited categories untouched, and fails with the conflicting slugs if an administrator-owned slug has a different name or parent. It never truncates categories or changes music assignments.
+`php artisan migrate --seed` also invokes it through `DatabaseSeeder`. The seeder validates the entire JSON tree and existing slug/parent compatibility before opening a transaction. It updates matching seeded rows, adds missing taxonomy records, and removes obsolete seeded categories from the previous taxonomy. It preserves unrelated administrator-created categories. Before removing an obsolete seeded category it checks `category_music`; if any songs still use one, the seeder stops and reports the outstanding assignments. The currently installed database had no category assignments when this taxonomy was applied.
 
 To add a genre, add a new node with a stable unique slug under its canonical parent, set `name_en`, use `null` for uncertain translations, and give it a sibling-relative sort order. Check the complete file for duplicate slugs and spelling aliases before seeding. Re-seeding updates rows that remain seeder-managed while preserving all administrator-edited rows and assignments.
 
@@ -42,9 +42,9 @@ To add a genre, add a new node with a stable unique slug under its canonical par
 
 Administrators can search names in supported labels, expand/collapse category groups, set a parent, sort order, translations, and active state. Category IDs are validated before a song's selected set is synced to the pivot. Inactive categories can still be managed and assigned by administrators, but public pages and API results expose only active categories and tracks with no active category are hidden when they have category assignments.
 
-The public `/genres` page searches the taxonomy; `/genres/{slug}` lists available tracks for that category and its active descendants. Music listing category filters compose with language and song/artist text search. A public parent-category filter includes active descendants. The REST API returns active categories with `parent_id` and returns each public track's active categories.
+The public `/genres` page searches the taxonomy; `/genres/{slug}` lists available tracks for that category and its active descendants. The Songs page filter shows only active top-level genres; choosing one includes active descendants. Music filters compose with language and song/artist text search. The REST API returns active categories with `parent_id` and returns each public track's active categories.
 
-Bulk MIDI import accepts shared category defaults and lazy-loaded per-track category overrides. Artists remain selected from existing artist records, and all imported records remain drafts.
+Music records can be assigned multiple categories in the admin form. Artists remain selected from existing artist records, and bulk-imported records remain drafts.
 
 ## XAMPP backup and rollback
 
@@ -60,4 +60,4 @@ Automated migration-up/down checks create an isolated in-memory SQLite schema. T
 
 ## Verification record
 
-On the `do22` implementation branch, the complete Laravel suite passed with 105 tests and 729 assertions. A separate in-memory SQLite `migrate --seed` run completed every migration and seeded 446 categories (31 roots, 415 descendants, maximum depth 2). The category migration round-trip preserved a legacy assignment, and rollback refused multiple category assignments. Pint, Composer validation, route listing, and the Vite production build passed. No local XAMPP or production database was used for destructive checks.
+The consolidated issue-21 branch passes the full Laravel suite. The category migration preserves existing assignments and its rollback refuses to lose multiple assignments. The replacement seeder removes obsolete taxonomy rows only when they have no music assignments. The local `slmidi` database had zero category-pivot assignments before replacement; no production database was used.

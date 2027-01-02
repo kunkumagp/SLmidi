@@ -65,8 +65,10 @@ class SlmidiFoundationTest extends TestCase
     {
         $this->seed();
 
-        $this->assertDatabaseCount('categories', 446);
+        $this->assertDatabaseCount('categories', 652);
         $this->assertDatabaseMissing('users', ['email' => 'test@example.com']);
-        $this->assertDatabaseHas('categories', ['slug' => 'traditional-music']);
+        $this->assertDatabaseHas('categories', ['slug' => 'pop']);
+        $this->assertDatabaseHas('categories', ['slug' => 'sri-lankan']);
+        $this->assertDatabaseMissing('categories', ['slug' => 'film-songs']);
     }
 }

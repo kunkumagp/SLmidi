@@ -60,11 +60,47 @@ class HierarchicalCategoryTest extends TestCase
         $count = Category::count();
         $this->seed(MusicCategorySeeder::class);
 
-        $this->assertSame(447, $count);
+        $this->assertSame(653, $count);
         $this->assertSame($count, Category::count());
         $this->assertSame($custom->id, Category::where('slug', 'admin-style')->value('id'));
         $this->assertSame('sri-lankan', Category::where('slug', 'baila')->firstOrFail()->parent->slug);
-        $this->assertSame('film-songs', Category::where('slug', 'film-songs')->value('slug'));
+        $this->assertSame('pop', Category::where('slug', 'pop')->value('slug'));
+        $this->assertDatabaseMissing('categories', ['slug' => 'film-songs']);
+    }
+
+    public function test_seeder_removes_obsolete_seeded_categories_after_replacement(): void
+    {
+        $obsoleteRoot = Category::create(['name' => 'Old seeded root', 'slug' => 'old-seeded-root', 'is_seeded' => true]);
+        Category::create(['name' => 'Old child', 'slug' => 'old-child', 'parent_id' => $obsoleteRoot->id, 'is_seeded' => true]);
+        Category::create(['name' => 'Traditional Music', 'slug' => 'traditional-music']);
+        Category::create(['name' => 'Film Songs', 'slug' => 'film-songs']);
+        Category::create(['name' => 'Pop Music', 'slug' => 'pop-music']);
+
+        $this->seed(MusicCategorySeeder::class);
+
+        $this->assertDatabaseMissing('categories', ['slug' => 'old-seeded-root']);
+        $this->assertDatabaseMissing('categories', ['slug' => 'old-child']);
+        $this->assertDatabaseMissing('categories', ['slug' => 'traditional-music']);
+        $this->assertDatabaseMissing('categories', ['slug' => 'film-songs']);
+        $this->assertDatabaseMissing('categories', ['slug' => 'pop-music']);
+    }
+
+    public function test_seeder_refuses_to_remove_obsolete_categories_with_music_assignments(): void
+    {
+        $obsolete = Category::create(['name' => 'Old assigned genre', 'slug' => 'old-assigned-genre', 'is_seeded' => true]);
+        $music = new Music(['title' => 'Assigned track', 'language' => 'en', 'status' => 'draft']);
+        $music->forceFill(['slug' => 'assigned-track'])->save();
+        $music->categories()->attach($obsolete);
+
+        try {
+            $this->seed(MusicCategorySeeder::class);
+            $this->fail('Categories assigned to music must be preserved until tracks are reassigned.');
+        } catch (\RuntimeException $exception) {
+            $this->assertStringContainsString('music-category assignments still reference them', $exception->getMessage());
+        }
+
+        $this->assertDatabaseHas('categories', ['id' => $obsolete->id, 'slug' => 'old-assigned-genre']);
+        $this->assertDatabaseHas('category_music', ['category_id' => $obsolete->id, 'music_id' => $music->id]);
     }
 
     public function test_category_dataset_validation_rejects_duplicate_slugs(): void

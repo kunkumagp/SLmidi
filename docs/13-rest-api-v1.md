@@ -50,9 +50,9 @@ Collection endpoints return:
       "description": "Fictional sample description",
       "categories": [{
         "id": 2,
-        "name": "Film Songs",
-        "slug": "film-songs",
-        "localized_names": {"si": "චිත්‍රපට ගීත", "en": "Film Songs", "hi": null},
+        "name": "Pop",
+        "slug": "pop",
+        "localized_names": {"si": null, "en": "Pop", "hi": null},
         "description": null,
         "parent_id": null
       }],
