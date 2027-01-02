@@ -7,8 +7,8 @@ use App\Models\Music;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ApiV1Test extends TestCase
@@ -28,6 +28,7 @@ class ApiV1Test extends TestCase
     private function midiUpload(string $name = 'api-sample.mid'): UploadedFile
     {
         $bytes = 'MThd'.pack('Nnnn', 6, 0, 1, 96).'MTrk'.pack('N', 4)."\x00\xFF\x2F\x00";
+
         return UploadedFile::fake()->createWithContent($name, $bytes);
     }
 
@@ -36,7 +37,7 @@ class ApiV1Test extends TestCase
         $this->post(route('admin.music.store'), [
             'title' => $title,
             'language' => $language,
-            'category_id' => $category?->id,
+            'category_ids' => $category ? [$category->id] : [],
             'description' => $description,
             'status' => 'published',
             'midi_file' => $this->midiUpload(),
@@ -107,6 +108,18 @@ class ApiV1Test extends TestCase
         $this->get('/api/v1/music?language=si&category=api-category')->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.title', 'Sinhala API Track');
+    }
+
+    public function test_api_parent_category_filter_includes_descendants(): void
+    {
+        $parent = Category::create(['name' => 'API family', 'slug' => 'api-family']);
+        $child = Category::create(['name' => 'API subgenre', 'slug' => 'api-subgenre', 'parent_id' => $parent->id]);
+        $this->publish('API descendant track', 'si', $child);
+
+        auth()->logout();
+        $this->get('/api/v1/music?category=api-family')->assertOk()
+            ->assertJsonPath('data.0.title', 'API descendant track')
+            ->assertJsonPath('data.0.categories.0.slug', 'api-subgenre');
     }
 
     public function test_search_endpoint_requires_query_and_searches_title_and_description(): void

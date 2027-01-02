@@ -32,13 +32,11 @@ class MidiFileService
     public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = [], bool $allowUnparsed = false): void
     {
         try {
-            $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
+            $parsed = (new MidiMetadataParser)->parse($file->getRealPath());
         } catch (Throwable $exception) {
             if (! $allowUnparsed) {
                 throw $exception;
             }
-
-            // Bulk imports may retain unrecognized files as private drafts for manual review.
             $parsed = [
                 'midi_format' => null,
                 'track_count' => null,
@@ -144,6 +142,7 @@ class MidiFileService
     public function downloadFilename(Music $music): string
     {
         $name = $this->safeOriginalFilename($music->original_filename ?: $music->slug.'.mid');
+
         return preg_match('/\.(mid|midi)$/i', $name) === 1 ? $name : $music->slug.'.mid';
     }
 
@@ -152,6 +151,7 @@ class MidiFileService
         $filename = basename(str_replace('\\', '/', $filename));
         $filename = preg_replace('/[\x00-\x1F\x7F]/u', '', $filename) ?? '';
         $filename = trim($filename, " .\t\n\r\0\x0B");
+
         return $filename === '' ? 'midi-file.mid' : mb_substr($filename, 0, 255);
     }
 
@@ -167,6 +167,7 @@ class MidiFileService
     {
         if (! $this->isSafePath($music, $path)) {
             Log::warning('SLmidi skipped deletion of an unsafe MIDI storage path.', ['music_id' => $music->getKey()]);
+
             return;
         }
 

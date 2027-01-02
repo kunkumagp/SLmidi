@@ -94,3 +94,17 @@ document.querySelectorAll('[data-view-switcher]').forEach((switcher) => {
     setView(savedView, false);
     buttons.forEach((button) => button.addEventListener('click', () => setView(button.dataset.viewValue)));
 });
+
+document.querySelectorAll('[data-category-picker]').forEach((picker) => {
+    const search = picker.querySelector('[data-category-search]');
+    const options = [...picker.querySelectorAll('[data-category-option]')];
+
+    if (!search) return;
+
+    search.addEventListener('input', () => {
+        const term = search.value.trim().toLocaleLowerCase();
+        options.forEach((option) => {
+            option.hidden = term !== '' && !option.dataset.categoryName.includes(term);
+        });
+    });
+});

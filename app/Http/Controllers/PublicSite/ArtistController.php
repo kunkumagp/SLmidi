@@ -18,7 +18,7 @@ class ArtistController extends Controller
         $query = Artist::query()
             ->with(['music' => fn ($music) => $music
                 ->whereIn('status', ['active', 'published'])
-                ->with('category')])
+                ->with('categories')])
             ->orderBy('name');
 
         if ($search = trim((string) ($filters['q'] ?? ''))) {
@@ -29,6 +29,7 @@ class ArtistController extends Controller
             $tracks = $artist->music->filter(fn ($song) => $catalogue->isPublic($song, $files))->values();
             $artist->setRelation('music', $tracks);
             $artist->setAttribute('music_count', $tracks->count());
+
             return $artist;
         })->filter(fn (Artist $artist) => $artist->music_count > 0)->values();
 
@@ -50,7 +51,7 @@ class ArtistController extends Controller
         $artist->load([
             'music' => fn ($music) => $music
                 ->whereIn('status', ['active', 'published'])
-                ->with('category')
+                ->with('categories')
                 ->orderBy('title'),
             'lyrics' => fn ($lyrics) => $lyrics
                 ->where('status', 'published')

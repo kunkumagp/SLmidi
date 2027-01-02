@@ -15,12 +15,14 @@ The homepage introduces the Sinhala, English and Hindi music collection and link
 Visitors can:
 - Search by song title, artist name or description.
 - Filter by Sinhala, English or Hindi.
-- Filter by an active category.
+- Filter by one or more active categories; a parent category includes its active descendants.
 - Combine search and filters.
 - Clear all filters.
 - Navigate through paginated results while retaining selected filters.
 
 Artist relationships are maintained through the artist catalogue. Existing music records remain valid when the artist is not known. The public catalogue exposes active metadata records and published records with a current rights-confirmation audit and safe available MIDI file. Drafts and records assigned only to inactive categories remain private.
+
+Visitors can search the `/genres` directory and open `/genres/{slug}` for category pages that include tracks assigned to active descendants. Music detail pages link to all active assigned categories.
 
 ## Artists
 
@@ -28,7 +30,7 @@ The Artists page derives its directory from artist relationships assigned to eli
 
 ## Music detail pages
 
-Each public music page uses its stable slug URL and displays the title, optional artist, language, category when assigned, description, publication date and recorded download count. The page includes a record-specific SEO title, description and canonical URL.
+Each public music page uses its stable slug URL and displays the title, optional artist, language, all active assigned categories, description, publication date and recorded download count. The page includes a record-specific SEO title, description and canonical URL.
 
 Draft and inactive-category records return a not-found response. Active records have no download link. Published downloads still require an available private file and current rights confirmation. Internal storage paths, hashes and administrator audit fields are never rendered.
 

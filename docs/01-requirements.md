@@ -48,7 +48,7 @@ No separate public member account is required for the MVP.
 
 ### Catalogue and categories
 - Each music entry has a title, unique slug, language code, publication status and timestamps.
-- A music entry may belong to one category; category assignment may be optional.
+- A music entry may belong to zero or more categories and subcategories.
 - Category names/slugs are managed by administrators.
 - Draft entries are never exposed through public pages or public API.
 - Recent and popular lists use deterministic ordering and pagination/limits.

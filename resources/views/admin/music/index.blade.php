@@ -21,10 +21,10 @@
             @forelse ($music as $item)
                 <tr>
                     <td class="px-5 py-4"><div class="font-semibold text-white">{{ $item->title }}</div><div class="mt-1 text-xs text-slate-500">{{ $item->slug }}</div></td>
-                    <td class="px-5 py-4 text-slate-300">{{ $item->artists->pluck('name')->join(', ') ?: ($item->artist ?: '—') }}</td>
+                    <td class="px-5 py-4 text-slate-300">{{ $item->artist ?: '—' }}</td>
                     <td class="px-5 py-4 uppercase text-slate-300">{{ $item->language }}</td>
-                    <td class="px-5 py-4 text-slate-300">{{ $item->category?->name ?? 'Uncategorized' }}</td>
-                    <td class="px-5 py-4"><span class="rounded-full px-3 py-1 text-xs {{ in_array($item->status, ['active', 'published'], true) ? 'bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300' }}">{{ ucfirst($item->status) }}</span></td>
+                    <td class="px-5 py-4 text-slate-300">{{ $item->categories->pluck('name')->join(', ') ?: 'Uncategorized' }}</td>
+                    <td class="px-5 py-4"><span class="rounded-full px-3 py-1 text-xs {{ $item->status === 'published' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300' }}">{{ ucfirst($item->status) }}</span></td>
                     <td class="px-5 py-4 text-slate-300">{{ $item->midi_path ? 'Available' : 'Missing' }}</td>
                     <td class="px-5 py-4 text-slate-300">{{ number_format($item->download_count) }}</td>
                     <td class="px-5 py-4"><div class="flex justify-end gap-3"><a class="text-cyan-300 hover:text-cyan-200" href="{{ route('admin.music.edit', $item) }}">Edit</a><form method="POST" action="{{ route('admin.music.destroy', $item) }}" onsubmit="return confirm('Delete this music record?')">@csrf @method('DELETE')<button class="text-rose-300 hover:text-rose-200" type="submit">Delete</button></form></div></td>

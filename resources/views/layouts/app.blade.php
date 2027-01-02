@@ -18,6 +18,7 @@
             <nav class="main-nav" id="main-navigation" data-main-nav aria-label="Main navigation">
                 <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')]) @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
                 <a href="{{ route('music.index') }}" @class(['active' => request()->routeIs('music.*')]) @if(request()->routeIs('music.*')) aria-current="page" @endif>Songs</a>
+                <a href="{{ route('genres.index') }}" @class(['active' => request()->routeIs('genres.*')]) @if(request()->routeIs('genres.*')) aria-current="page" @endif>Genres</a>
                 <a href="{{ route('artists.index') }}" @class(['active' => request()->routeIs('artists.*')]) @if(request()->routeIs('artists.*')) aria-current="page" @endif>Artists</a>
                 <span class="nav-logo-slot">
                     <a class="nav-logo-box" href="{{ route('home') }}" aria-label="SLmidi home">
@@ -41,6 +42,7 @@
                 <div><a href="{{ route('home') }}" class="site-brand"><span class="brand-note" aria-hidden="true">♫</span> SL<span>midi</span></a><p class="footer-tagline">Discover. Play. Create.</p></div>
                 <nav class="footer-nav" aria-label="Footer navigation">
                     <a href="{{ route('music.index') }}">Songs</a>
+                    <a href="{{ route('genres.index') }}">Genres</a>
                     <a href="{{ route('artists.index') }}">Artists</a>
                     <a href="{{ route('lyrics.index') }}">Lyrics</a>
                     <a href="{{ route('about') }}">About Us</a>

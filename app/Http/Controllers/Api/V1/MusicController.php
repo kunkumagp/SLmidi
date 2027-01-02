@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\MusicResource;
 use App\Models\Category;
-use App\Models\Music;
 use App\Services\MidiFileService;
 use App\Services\PublicMusicCatalogue;
 use Illuminate\Http\JsonResponse;
@@ -46,6 +45,8 @@ class MusicController extends Controller
             'q' => [$searchRequired ? 'required' : 'nullable', 'string', 'max:100'],
             'language' => ['nullable', Rule::in(['si', 'en', 'hi'])],
             'category' => ['nullable', 'string', 'max:180', Rule::exists('categories', 'slug')->where('is_active', true)],
+            'categories' => ['nullable', 'array'],
+            'categories.*' => ['string', 'distinct', 'max:180', Rule::exists('categories', 'slug')->where('is_active', true)],
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:50'],
             'page' => ['sometimes', 'integer', 'min:1'],
         ];
@@ -69,7 +70,11 @@ class MusicController extends Controller
                 });
             })
             ->when($filters['language'] ?? null, fn ($query, string $language) => $query->where('language', $language))
-            ->when($filters['category'] ?? null, fn ($query, string $slug) => $query->whereHas('category', fn ($category) => $category->where('slug', $slug)->where('is_active', true)));
+            ->when(($filters['categories'] ?? []) !== [] || ($filters['category'] ?? null), function ($query) use ($filters): void {
+                $slugs = array_unique(array_merge($filters['categories'] ?? [], isset($filters['category']) ? [$filters['category']] : []));
+                $ids = Category::query()->whereIn('slug', $slugs)->where('is_active', true)->get()->flatMap(fn (Category $category) => $category->descendantIds())->unique();
+                $query->whereHas('categories', fn ($category) => $category->whereIn('categories.id', $ids)->where('is_active', true));
+            });
 
         $perPage = (int) ($filters['per_page'] ?? 12);
         $page = (int) ($filters['page'] ?? 1);

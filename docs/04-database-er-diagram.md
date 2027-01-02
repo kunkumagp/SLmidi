@@ -16,6 +16,8 @@ erDiagram
 
     CATEGORIES {
         bigint id PK
+        bigint parent_id FK
+        boolean is_seeded
         varchar name
         varchar slug UK
         varchar name_si
@@ -30,7 +32,6 @@ erDiagram
 
     MUSIC {
         bigint id PK
-        bigint category_id FK
         varchar title
         varchar slug UK
         char language
@@ -49,6 +50,13 @@ erDiagram
         timestamp updated_at
     }
 
+    CATEGORY_MUSIC {
+        bigint category_id PK,FK
+        bigint music_id PK,FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
     DOWNLOAD_EVENTS {
         bigint id PK
         bigint music_id FK
@@ -58,14 +66,16 @@ erDiagram
     }
 
     USERS |o--o{ MUSIC : confirms_rights
-    CATEGORIES |o--o{ MUSIC : categorizes
+    CATEGORIES |o--o{ CATEGORIES : contains
+    CATEGORIES ||--o{ CATEGORY_MUSIC : assigned_to
+    MUSIC ||--o{ CATEGORY_MUSIC : classified_by
     MUSIC ||--o{ DOWNLOAD_EVENTS : records
 ```
 
 ## Relationship notes
 
-- A category can contain zero or many music entries.
-- A music entry may have no category or belong to one category.
+- Categories can form a tree of unlimited depth.
+- A category can be assigned to many music entries and a music entry can have many categories through the timestamped pivot.
 - A music entry can have zero or many download events.
 - Each download event belongs to exactly one music entry.
 - An administrator may confirm rights for many music uploads; each current music file has zero or one confirming administrator.

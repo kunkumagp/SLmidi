@@ -1,0 +1,4522 @@
+[
+  {
+    "name": "Pop Music",
+    "name_en": "Pop Music",
+    "name_si": "???? ??????",
+    "name_hi": "??? ?????",
+    "slug": "pop-music",
+    "description": null,
+    "sort_order": 1,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Bubblegum Pop",
+        "name_en": "Bubblegum Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bubblegum-pop",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Chamber Pop",
+        "name_en": "Chamber Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chamber-pop",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Dance Pop",
+        "name_en": "Dance Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dance-pop",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Electropop",
+        "name_en": "Electropop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "electropop",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Indie Pop",
+        "name_en": "Indie Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "indie-pop",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Jangle Pop",
+        "name_en": "Jangle Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jangle-pop",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Latin Pop",
+        "name_en": "Latin Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "latin-pop",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Power Pop",
+        "name_en": "Power Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "power-pop",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Pop Rock",
+        "name_en": "Pop Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "pop-rock",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Shibuya-kei",
+        "name_en": "Shibuya-kei",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "shibuya-kei",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Sophisti-pop",
+        "name_en": "Sophisti-pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sophisti-pop",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Synth-pop",
+        "name_en": "Synth-pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "synth-pop",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Teen Pop",
+        "name_en": "Teen Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "teen-pop",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Traditional Pop",
+        "name_en": "Traditional Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "traditional-pop",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Rock",
+    "name_en": "Rock",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "rock",
+    "description": null,
+    "sort_order": 2,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Alternative Rock",
+        "name_en": "Alternative Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "alternative-rock",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Arena Rock",
+        "name_en": "Arena Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "arena-rock",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Art Rock",
+        "name_en": "Art Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "art-rock",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Blues Rock",
+        "name_en": "Blues Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "blues-rock",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Britpop",
+        "name_en": "Britpop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "britpop",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Christian Rock",
+        "name_en": "Christian Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "christian-rock",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Classic Rock",
+        "name_en": "Classic Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "classic-rock",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "College Rock",
+        "name_en": "College Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "college-rock",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Country Rock",
+        "name_en": "Country Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "country-rock",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Folk Rock",
+        "name_en": "Folk Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "folk-rock",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Garage Rock",
+        "name_en": "Garage Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "garage-rock",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Glam Rock",
+        "name_en": "Glam Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "glam-rock",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Gothic Rock",
+        "name_en": "Gothic Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gothic-rock",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Grunge",
+        "name_en": "Grunge",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "grunge",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Hard Rock",
+        "name_en": "Hard Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hard-rock",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Heartland Rock",
+        "name_en": "Heartland Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "heartland-rock",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Indie Rock",
+        "name_en": "Indie Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "indie-rock",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Instrumental Rock",
+        "name_en": "Instrumental Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "instrumental-rock",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      },
+      {
+        "name": "Math Rock",
+        "name_en": "Math Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "math-rock",
+        "description": null,
+        "sort_order": 19,
+        "is_active": true
+      },
+      {
+        "name": "Mod Rock",
+        "name_en": "Mod Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mod-rock",
+        "description": null,
+        "sort_order": 20,
+        "is_active": true
+      },
+      {
+        "name": "New Wave",
+        "name_en": "New Wave",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "new-wave",
+        "description": null,
+        "sort_order": 21,
+        "is_active": true
+      },
+      {
+        "name": "Post-Britpop",
+        "name_en": "Post-Britpop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "post-britpop",
+        "description": null,
+        "sort_order": 22,
+        "is_active": true
+      },
+      {
+        "name": "Post-grunge",
+        "name_en": "Post-grunge",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "post-grunge",
+        "description": null,
+        "sort_order": 23,
+        "is_active": true
+      },
+      {
+        "name": "Post-punk",
+        "name_en": "Post-punk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "post-punk",
+        "description": null,
+        "sort_order": 24,
+        "is_active": true
+      },
+      {
+        "name": "Progressive Rock",
+        "name_en": "Progressive Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "progressive-rock",
+        "description": null,
+        "sort_order": 25,
+        "is_active": true
+      },
+      {
+        "name": "Psychedelic Rock",
+        "name_en": "Psychedelic Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "psychedelic-rock",
+        "description": null,
+        "sort_order": 26,
+        "is_active": true
+      },
+      {
+        "name": "Punk Rock",
+        "name_en": "Punk Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "punk-rock",
+        "description": null,
+        "sort_order": 27,
+        "is_active": true
+      },
+      {
+        "name": "Rockabilly",
+        "name_en": "Rockabilly",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "rockabilly",
+        "description": null,
+        "sort_order": 28,
+        "is_active": true
+      },
+      {
+        "name": "Ska Punk",
+        "name_en": "Ska Punk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ska-punk",
+        "description": null,
+        "sort_order": 29,
+        "is_active": true
+      },
+      {
+        "name": "Soft Rock",
+        "name_en": "Soft Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "soft-rock",
+        "description": null,
+        "sort_order": 30,
+        "is_active": true
+      },
+      {
+        "name": "Southern Rock",
+        "name_en": "Southern Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "southern-rock",
+        "description": null,
+        "sort_order": 31,
+        "is_active": true
+      },
+      {
+        "name": "Surf Rock",
+        "name_en": "Surf Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "surf-rock",
+        "description": null,
+        "sort_order": 32,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Metal",
+    "name_en": "Metal",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "metal",
+    "description": null,
+    "sort_order": 3,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Alternative Metal",
+        "name_en": "Alternative Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "alternative-metal",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Black Metal",
+        "name_en": "Black Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "black-metal",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Death Metal",
+        "name_en": "Death Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "death-metal",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Doom Metal",
+        "name_en": "Doom Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "doom-metal",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Folk Metal",
+        "name_en": "Folk Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "folk-metal",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Glam Metal",
+        "name_en": "Glam Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "glam-metal",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Gothic Metal",
+        "name_en": "Gothic Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gothic-metal",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Groove Metal",
+        "name_en": "Groove Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "groove-metal",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Heavy Metal",
+        "name_en": "Heavy Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "heavy-metal",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Metalcore",
+        "name_en": "Metalcore",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "metalcore",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Nu Metal",
+        "name_en": "Nu Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "nu-metal",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Power Metal",
+        "name_en": "Power Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "power-metal",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Progressive Metal",
+        "name_en": "Progressive Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "progressive-metal",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Sludge Metal",
+        "name_en": "Sludge Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sludge-metal",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Speed Metal",
+        "name_en": "Speed Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "speed-metal",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Symphonic Metal",
+        "name_en": "Symphonic Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "symphonic-metal",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Thrash Metal",
+        "name_en": "Thrash Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "thrash-metal",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Viking Metal",
+        "name_en": "Viking Metal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "viking-metal",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Hip-Hop and Rap",
+    "name_en": "Hip-Hop and Rap",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "hip-hop-and-rap",
+    "description": null,
+    "sort_order": 4,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Alternative Hip-Hop",
+        "name_en": "Alternative Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "alternative-hip-hop",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Boom Bap",
+        "name_en": "Boom Bap",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "boom-bap",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Conscious Hip-Hop",
+        "name_en": "Conscious Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "conscious-hip-hop",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Crunk",
+        "name_en": "Crunk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "crunk",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Drill",
+        "name_en": "Drill",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "drill",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "East Coast Hip-Hop",
+        "name_en": "East Coast Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "east-coast-hip-hop",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Experimental Hip-Hop",
+        "name_en": "Experimental Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "experimental-hip-hop",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Gangsta Rap",
+        "name_en": "Gangsta Rap",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gangsta-rap",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Grime",
+        "name_en": "Grime",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "grime",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Hyphy",
+        "name_en": "Hyphy",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hyphy",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Jazz Rap",
+        "name_en": "Jazz Rap",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jazz-rap",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Mumble Rap",
+        "name_en": "Mumble Rap",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mumble-rap",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Political Hip-Hop",
+        "name_en": "Political Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "political-hip-hop",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Southern Hip-Hop",
+        "name_en": "Southern Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "southern-hip-hop",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Trap",
+        "name_en": "Trap",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "trap",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Turntablism",
+        "name_en": "Turntablism",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "turntablism",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "UK Hip-Hop",
+        "name_en": "UK Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "uk-hip-hop",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "West Coast Hip-Hop",
+        "name_en": "West Coast Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "west-coast-hip-hop",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Electronic and Dance",
+    "name_en": "Electronic and Dance",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "electronic-and-dance",
+    "description": null,
+    "sort_order": 5,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Acid House",
+        "name_en": "Acid House",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "acid-house",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Ambient",
+        "name_en": "Ambient",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ambient",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Big Beat",
+        "name_en": "Big Beat",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "big-beat",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Breakbeat",
+        "name_en": "Breakbeat",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "breakbeat",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Breakcore",
+        "name_en": "Breakcore",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "breakcore",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Chillout",
+        "name_en": "Chillout",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chillout",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Deep House",
+        "name_en": "Deep House",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "deep-house",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Disco",
+        "name_en": "Disco",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "disco",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Downtempo",
+        "name_en": "Downtempo",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "downtempo",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Drum and Bass",
+        "name_en": "Drum and Bass",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "drum-and-bass",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Dubstep",
+        "name_en": "Dubstep",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dubstep",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "EBM",
+        "name_en": "EBM",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ebm",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Electro",
+        "name_en": "Electro",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "electro",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Electronica",
+        "name_en": "Electronica",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "electronica",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "French House",
+        "name_en": "French House",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "french-house",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Future Bass",
+        "name_en": "Future Bass",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "future-bass",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Garage House",
+        "name_en": "Garage House",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "garage-house",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Hardstyle",
+        "name_en": "Hardstyle",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hardstyle",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      },
+      {
+        "name": "IDM",
+        "name_en": "IDM",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "idm",
+        "description": null,
+        "sort_order": 19,
+        "is_active": true
+      },
+      {
+        "name": "Industrial",
+        "name_en": "Industrial",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "industrial",
+        "description": null,
+        "sort_order": 20,
+        "is_active": true
+      },
+      {
+        "name": "Jungle",
+        "name_en": "Jungle",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jungle",
+        "description": null,
+        "sort_order": 21,
+        "is_active": true
+      },
+      {
+        "name": "Minimal Techno",
+        "name_en": "Minimal Techno",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "minimal-techno",
+        "description": null,
+        "sort_order": 22,
+        "is_active": true
+      },
+      {
+        "name": "Progressive House",
+        "name_en": "Progressive House",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "progressive-house",
+        "description": null,
+        "sort_order": 23,
+        "is_active": true
+      },
+      {
+        "name": "Psytrance",
+        "name_en": "Psytrance",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "psytrance",
+        "description": null,
+        "sort_order": 24,
+        "is_active": true
+      },
+      {
+        "name": "Tech House",
+        "name_en": "Tech House",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "tech-house",
+        "description": null,
+        "sort_order": 25,
+        "is_active": true
+      },
+      {
+        "name": "Techno",
+        "name_en": "Techno",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "techno",
+        "description": null,
+        "sort_order": 26,
+        "is_active": true
+      },
+      {
+        "name": "Trance",
+        "name_en": "Trance",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "trance",
+        "description": null,
+        "sort_order": 27,
+        "is_active": true
+      },
+      {
+        "name": "UK Garage",
+        "name_en": "UK Garage",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "uk-garage",
+        "description": null,
+        "sort_order": 28,
+        "is_active": true
+      },
+      {
+        "name": "Vaporwave",
+        "name_en": "Vaporwave",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "vaporwave",
+        "description": null,
+        "sort_order": 29,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Jazz",
+    "name_en": "Jazz",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "jazz",
+    "description": null,
+    "sort_order": 6,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Acid Jazz",
+        "name_en": "Acid Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "acid-jazz",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Afro-Cuban Jazz",
+        "name_en": "Afro-Cuban Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "afro-cuban-jazz",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Avant-garde Jazz",
+        "name_en": "Avant-garde Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "avant-garde-jazz",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Bebop",
+        "name_en": "Bebop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bebop",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Big Band",
+        "name_en": "Big Band",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "big-band",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Cool Jazz",
+        "name_en": "Cool Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "cool-jazz",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Dixieland",
+        "name_en": "Dixieland",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dixieland",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Free Jazz",
+        "name_en": "Free Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "free-jazz",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Hard Bop",
+        "name_en": "Hard Bop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hard-bop",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Jazz Fusion",
+        "name_en": "Jazz Fusion",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jazz-fusion",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Latin Jazz",
+        "name_en": "Latin Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "latin-jazz",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Modal Jazz",
+        "name_en": "Modal Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "modal-jazz",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Post-bop",
+        "name_en": "Post-bop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "post-bop",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Ragtime",
+        "name_en": "Ragtime",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ragtime",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Smooth Jazz",
+        "name_en": "Smooth Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "smooth-jazz",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Soul Jazz",
+        "name_en": "Soul Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "soul-jazz",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Swing",
+        "name_en": "Swing",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "swing",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Third Stream",
+        "name_en": "Third Stream",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "third-stream",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Blues",
+    "name_en": "Blues",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "blues",
+    "description": null,
+    "sort_order": 7,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Acoustic Blues",
+        "name_en": "Acoustic Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "acoustic-blues",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Boogie-woogie",
+        "name_en": "Boogie-woogie",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "boogie-woogie",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Chicago Blues",
+        "name_en": "Chicago Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chicago-blues",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Country Blues",
+        "name_en": "Country Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "country-blues",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Delta Blues",
+        "name_en": "Delta Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "delta-blues",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Electric Blues",
+        "name_en": "Electric Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "electric-blues",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Jump Blues",
+        "name_en": "Jump Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jump-blues",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Piedmont Blues",
+        "name_en": "Piedmont Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "piedmont-blues",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Texas Blues",
+        "name_en": "Texas Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "texas-blues",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "West Coast Blues",
+        "name_en": "West Coast Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "west-coast-blues",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "R&B, Soul and Funk",
+    "name_en": "R&B, Soul and Funk",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "randb-soul-and-funk",
+    "description": null,
+    "sort_order": 8,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Contemporary R&B",
+        "name_en": "Contemporary R&B",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "contemporary-randb",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Doo-wop",
+        "name_en": "Doo-wop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "doo-wop",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Funk",
+        "name_en": "Funk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "funk",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Go-go",
+        "name_en": "Go-go",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "go-go",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Motown",
+        "name_en": "Motown",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "motown",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Neo-soul",
+        "name_en": "Neo-soul",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "neo-soul",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Quiet Storm",
+        "name_en": "Quiet Storm",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "quiet-storm",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Rhythm and Blues",
+        "name_en": "Rhythm and Blues",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "rhythm-and-blues",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Soul",
+        "name_en": "Soul",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "soul",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Southern Soul",
+        "name_en": "Southern Soul",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "southern-soul",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "P-Funk",
+        "name_en": "P-Funk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "p-funk",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Country",
+    "name_en": "Country",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "country",
+    "description": null,
+    "sort_order": 9,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Alternative Country",
+        "name_en": "Alternative Country",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "alternative-country",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Americana",
+        "name_en": "Americana",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "americana",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Bluegrass",
+        "name_en": "Bluegrass",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bluegrass",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Bro-country",
+        "name_en": "Bro-country",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bro-country",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Classic Country",
+        "name_en": "Classic Country",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "classic-country",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Country Pop",
+        "name_en": "Country Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "country-pop",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Honky-tonk",
+        "name_en": "Honky-tonk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "honky-tonk",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Nashville Sound",
+        "name_en": "Nashville Sound",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "nashville-sound",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Outlaw Country",
+        "name_en": "Outlaw Country",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "outlaw-country",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Progressive Bluegrass",
+        "name_en": "Progressive Bluegrass",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "progressive-bluegrass",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Red Dirt",
+        "name_en": "Red Dirt",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "red-dirt",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Traditional Country",
+        "name_en": "Traditional Country",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "traditional-country",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Western Swing",
+        "name_en": "Western Swing",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "western-swing",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Classical",
+    "name_en": "Classical",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "classical",
+    "description": null,
+    "sort_order": 10,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Baroque",
+        "name_en": "Baroque",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "baroque",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Chamber Music",
+        "name_en": "Chamber Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chamber-music",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Choral",
+        "name_en": "Choral",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "choral",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Classical Period",
+        "name_en": "Classical Period",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "classical-period",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Contemporary Classical",
+        "name_en": "Contemporary Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "contemporary-classical",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Early Music",
+        "name_en": "Early Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "early-music",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Impressionist",
+        "name_en": "Impressionist",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "impressionist",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Medieval",
+        "name_en": "Medieval",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "medieval",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Minimalism",
+        "name_en": "Minimalism",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "minimalism",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Modern Classical",
+        "name_en": "Modern Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "modern-classical",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Opera",
+        "name_en": "Opera",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "opera",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Orchestral",
+        "name_en": "Orchestral",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "orchestral",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Renaissance",
+        "name_en": "Renaissance",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "renaissance",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Romantic",
+        "name_en": "Romantic",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "romantic",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Sacred Classical",
+        "name_en": "Sacred Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sacred-classical",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Folk and Traditional",
+    "name_en": "Folk and Traditional",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "folk-and-traditional",
+    "description": null,
+    "sort_order": 11,
+    "is_active": true,
+    "children": [
+      {
+        "name": "American Folk",
+        "name_en": "American Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "american-folk",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Appalachian Folk",
+        "name_en": "Appalachian Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "appalachian-folk",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Celtic Folk",
+        "name_en": "Celtic Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "celtic-folk",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "English Folk",
+        "name_en": "English Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "english-folk",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Folk Revival",
+        "name_en": "Folk Revival",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "folk-revival",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "French Folk",
+        "name_en": "French Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "french-folk",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "German Folk",
+        "name_en": "German Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "german-folk",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Greek Folk",
+        "name_en": "Greek Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "greek-folk",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Irish Folk",
+        "name_en": "Irish Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "irish-folk",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Nordic Folk",
+        "name_en": "Nordic Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "nordic-folk",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Protest Song",
+        "name_en": "Protest Song",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "protest-song",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Scottish Folk",
+        "name_en": "Scottish Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "scottish-folk",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Sea Shanty",
+        "name_en": "Sea Shanty",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sea-shanty",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Reggae and Caribbean",
+    "name_en": "Reggae and Caribbean",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "reggae-and-caribbean",
+    "description": null,
+    "sort_order": 12,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Bachata",
+        "name_en": "Bachata",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bachata",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Beguine",
+        "name_en": "Beguine",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "beguine",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Calypso",
+        "name_en": "Calypso",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "calypso",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Dancehall",
+        "name_en": "Dancehall",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dancehall",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Dub",
+        "name_en": "Dub",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dub",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Mento",
+        "name_en": "Mento",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mento",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Merengue",
+        "name_en": "Merengue",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "merengue",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Muffin",
+        "name_en": "Muffin",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "muffin",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Ragga",
+        "name_en": "Ragga",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ragga",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Reggae",
+        "name_en": "Reggae",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "reggae",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Reggae Fusion",
+        "name_en": "Reggae Fusion",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "reggae-fusion",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Rocksteady",
+        "name_en": "Rocksteady",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "rocksteady",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Salsa",
+        "name_en": "Salsa",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "salsa",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Ska",
+        "name_en": "Ska",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ska",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Soca",
+        "name_en": "Soca",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "soca",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Son Cubano",
+        "name_en": "Son Cubano",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "son-cubano",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Zouk",
+        "name_en": "Zouk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "zouk",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Latin American",
+    "name_en": "Latin American",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "latin-american",
+    "description": null,
+    "sort_order": 13,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Bossa Nova",
+        "name_en": "Bossa Nova",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bossa-nova",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Brazilian Popular Music",
+        "name_en": "Brazilian Popular Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "brazilian-popular-music",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Cumbia",
+        "name_en": "Cumbia",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "cumbia",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Forró",
+        "name_en": "Forró",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "forro",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Latin Alternative",
+        "name_en": "Latin Alternative",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "latin-alternative",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Latin Rock",
+        "name_en": "Latin Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "latin-rock",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Mariachi",
+        "name_en": "Mariachi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mariachi",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Mambo",
+        "name_en": "Mambo",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mambo",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Mexican Regional",
+        "name_en": "Mexican Regional",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mexican-regional",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Norteño",
+        "name_en": "Norteño",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "norteno",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Ranchera",
+        "name_en": "Ranchera",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ranchera",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Regional Mexican",
+        "name_en": "Regional Mexican",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "regional-mexican",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Samba",
+        "name_en": "Samba",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "samba",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Tango",
+        "name_en": "Tango",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "tango",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Tejano",
+        "name_en": "Tejano",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "tejano",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Vallenato",
+        "name_en": "Vallenato",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "vallenato",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "African",
+    "name_en": "African",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "african",
+    "description": null,
+    "sort_order": 14,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Afrobeats",
+        "name_en": "Afrobeats",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "afrobeats",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Afro-Cuban",
+        "name_en": "Afro-Cuban",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "afro-cuban",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Afro-house",
+        "name_en": "Afro-house",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "afro-house",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Afro-jazz",
+        "name_en": "Afro-jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "afro-jazz",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Amapiano",
+        "name_en": "Amapiano",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "amapiano",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Apala",
+        "name_en": "Apala",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "apala",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Bikutsi",
+        "name_en": "Bikutsi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bikutsi",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Bongo Flava",
+        "name_en": "Bongo Flava",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bongo-flava",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Chimurenga",
+        "name_en": "Chimurenga",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chimurenga",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Coupé-décalé",
+        "name_en": "Coupé-décalé",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "coupe-decale",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Gqom",
+        "name_en": "Gqom",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gqom",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Highlife",
+        "name_en": "Highlife",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "highlife",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Jùjú",
+        "name_en": "Jùjú",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "juju",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Kizomba",
+        "name_en": "Kizomba",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kizomba",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Mbalax",
+        "name_en": "Mbalax",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mbalax",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Morna",
+        "name_en": "Morna",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "morna",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Mouth Music",
+        "name_en": "Mouth Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mouth-music",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Mbaqanga",
+        "name_en": "Mbaqanga",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mbaqanga",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      },
+      {
+        "name": "Palm-wine",
+        "name_en": "Palm-wine",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "palm-wine",
+        "description": null,
+        "sort_order": 19,
+        "is_active": true
+      },
+      {
+        "name": "Soukous",
+        "name_en": "Soukous",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "soukous",
+        "description": null,
+        "sort_order": 20,
+        "is_active": true
+      },
+      {
+        "name": "Taarab",
+        "name_en": "Taarab",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "taarab",
+        "description": null,
+        "sort_order": 21,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Indian and South Asian",
+    "name_en": "Indian and South Asian",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "indian-and-south-asian",
+    "description": null,
+    "sort_order": 15,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Baul",
+        "name_en": "Baul",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "baul",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Bhangra",
+        "name_en": "Bhangra",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bhangra",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Bhavageethe",
+        "name_en": "Bhavageethe",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bhavageethe",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Bhajan",
+        "name_en": "Bhajan",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bhajan",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Carnatic",
+        "name_en": "Carnatic",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "carnatic",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Filmi",
+        "name_en": "Filmi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "filmi",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Ghazal",
+        "name_en": "Ghazal",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ghazal",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Hindustani Classical",
+        "name_en": "Hindustani Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hindustani-classical",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Indian Folk",
+        "name_en": "Indian Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "indian-folk",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Indian Pop",
+        "name_en": "Indian Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "indian-pop",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Kirtan",
+        "name_en": "Kirtan",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kirtan",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Qawwali",
+        "name_en": "Qawwali",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "qawwali",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Rabindra Sangeet",
+        "name_en": "Rabindra Sangeet",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "rabindra-sangeet",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Raga",
+        "name_en": "Raga",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "raga",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Sufi",
+        "name_en": "Sufi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sufi",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Thumri",
+        "name_en": "Thumri",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "thumri",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Sri Lankan",
+    "name_en": "Sri Lankan",
+    "name_si": "????? ?????? ??????",
+    "name_hi": "????????? ?????",
+    "slug": "sri-lankan",
+    "description": null,
+    "sort_order": 16,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Baila",
+        "name_en": "Baila",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "baila",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Buddhist Devotional Music",
+        "name_en": "Buddhist Devotional Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "buddhist-devotional-music",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Chorus Baila",
+        "name_en": "Chorus Baila",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chorus-baila",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Kaffirinha",
+        "name_en": "Kaffirinha",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kaffirinha",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Jana Gee",
+        "name_en": "Jana Gee",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jana-gee",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Nadagam Music",
+        "name_en": "Nadagam Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "nadagam-music",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Nurthi Music",
+        "name_en": "Nurthi Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "nurthi-music",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Sarala Gee",
+        "name_en": "Sarala Gee",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sarala-gee",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Classical",
+        "name_en": "Sinhala Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-classical",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Film Music",
+        "name_en": "Sinhala Film Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-film-music",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Folk",
+        "name_en": "Sinhala Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-folk",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Hip-Hop",
+        "name_en": "Sinhala Hip-Hop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-hip-hop",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Pop",
+        "name_en": "Sinhala Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-pop",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Rap",
+        "name_en": "Sinhala Rap",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-rap",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Rock",
+        "name_en": "Sinhala Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-rock",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Fusion",
+        "name_en": "Sri Lankan Fusion",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-fusion",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Tamil Folk",
+        "name_en": "Sri Lankan Tamil Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-tamil-folk",
+        "description": null,
+        "sort_order": 17,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Tamil Pop",
+        "name_en": "Sri Lankan Tamil Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-tamil-pop",
+        "description": null,
+        "sort_order": 18,
+        "is_active": true
+      },
+      {
+        "name": "Virindu",
+        "name_en": "Virindu",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "virindu",
+        "description": null,
+        "sort_order": 19,
+        "is_active": true
+      },
+      {
+        "name": "Waada Baila",
+        "name_en": "Waada Baila",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "waada-baila",
+        "description": null,
+        "sort_order": 20,
+        "is_active": true
+      },
+      {
+        "name": "Sinhala Light Music",
+        "name_en": "Sinhala Light Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sinhala-light-music",
+        "description": null,
+        "sort_order": 21,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Tamil Classical",
+        "name_en": "Sri Lankan Tamil Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-tamil-classical",
+        "description": null,
+        "sort_order": 22,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Tamil Devotional",
+        "name_en": "Sri Lankan Tamil Devotional",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-tamil-devotional",
+        "description": null,
+        "sort_order": 23,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Tamil Film Music",
+        "name_en": "Sri Lankan Tamil Film Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-tamil-film-music",
+        "description": null,
+        "sort_order": 24,
+        "is_active": true
+      },
+      {
+        "name": "Sri Lankan Tamil Baila",
+        "name_en": "Sri Lankan Tamil Baila",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sri-lankan-tamil-baila",
+        "description": null,
+        "sort_order": 25,
+        "is_active": true
+      },
+      {
+        "name": "Kolam Music",
+        "name_en": "Kolam Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kolam-music",
+        "description": null,
+        "sort_order": 26,
+        "is_active": true
+      },
+      {
+        "name": "Sokari Music",
+        "name_en": "Sokari Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sokari-music",
+        "description": null,
+        "sort_order": 27,
+        "is_active": true
+      },
+      {
+        "name": "Raban Songs",
+        "name_en": "Raban Songs",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "raban-songs",
+        "description": null,
+        "sort_order": 28,
+        "is_active": true
+      },
+      {
+        "name": "Pahan Pooja",
+        "name_en": "Pahan Pooja",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "pahan-pooja",
+        "description": null,
+        "sort_order": 29,
+        "is_active": true
+      },
+      {
+        "name": "Pirit Chant",
+        "name_en": "Pirit Chant",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "pirit-chant",
+        "description": null,
+        "sort_order": 30,
+        "is_active": true
+      },
+      {
+        "name": "Kavi",
+        "name_en": "Kavi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kavi",
+        "description": null,
+        "sort_order": 31,
+        "is_active": true
+      },
+      {
+        "name": "Vannam",
+        "name_en": "Vannam",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "vannam",
+        "description": null,
+        "sort_order": 32,
+        "is_active": true
+      },
+      {
+        "name": "Ves Natum",
+        "name_en": "Ves Natum",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ves-natum",
+        "description": null,
+        "sort_order": 33,
+        "is_active": true
+      },
+      {
+        "name": "Kandyan Drumming",
+        "name_en": "Kandyan Drumming",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kandyan-drumming",
+        "description": null,
+        "sort_order": 34,
+        "is_active": true
+      },
+      {
+        "name": "Low Country Ritual Music",
+        "name_en": "Low Country Ritual Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "low-country-ritual-music",
+        "description": null,
+        "sort_order": 35,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "East Asian",
+    "name_en": "East Asian",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "east-asian",
+    "description": null,
+    "sort_order": 17,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Cantopop",
+        "name_en": "Cantopop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "cantopop",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Chinese Classical",
+        "name_en": "Chinese Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chinese-classical",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Chinese Folk",
+        "name_en": "Chinese Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chinese-folk",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Chinese Opera",
+        "name_en": "Chinese Opera",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chinese-opera",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Enka",
+        "name_en": "Enka",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "enka",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Gagaku",
+        "name_en": "Gagaku",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gagaku",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "J-pop",
+        "name_en": "J-pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "j-pop",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Japanese Folk",
+        "name_en": "Japanese Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "japanese-folk",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Japanese Rock",
+        "name_en": "Japanese Rock",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "japanese-rock",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "K-pop",
+        "name_en": "K-pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "k-pop",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Korean Folk",
+        "name_en": "Korean Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "korean-folk",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Korean Trot",
+        "name_en": "Korean Trot",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "korean-trot",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Mandopop",
+        "name_en": "Mandopop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mandopop",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Peking Opera",
+        "name_en": "Peking Opera",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "peking-opera",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Taiwanese Pop",
+        "name_en": "Taiwanese Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "taiwanese-pop",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Southeast Asian",
+    "name_en": "Southeast Asian",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "southeast-asian",
+    "description": null,
+    "sort_order": 18,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Dangdut",
+        "name_en": "Dangdut",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dangdut",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Gamelan",
+        "name_en": "Gamelan",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gamelan",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Indonesian Pop",
+        "name_en": "Indonesian Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "indonesian-pop",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Luk thung",
+        "name_en": "Luk thung",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "luk-thung",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Pinoy Pop",
+        "name_en": "Pinoy Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "pinoy-pop",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "P-pop",
+        "name_en": "P-pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "p-pop",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Thai Classical",
+        "name_en": "Thai Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "thai-classical",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Thai Pop",
+        "name_en": "Thai Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "thai-pop",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "V-pop",
+        "name_en": "V-pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "v-pop",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Middle Eastern",
+    "name_en": "Middle Eastern",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "middle-eastern",
+    "description": null,
+    "sort_order": 19,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Arabic Classical",
+        "name_en": "Arabic Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "arabic-classical",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Arabic Pop",
+        "name_en": "Arabic Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "arabic-pop",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Dabke",
+        "name_en": "Dabke",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "dabke",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Khaliji",
+        "name_en": "Khaliji",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "khaliji",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Maqam",
+        "name_en": "Maqam",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "maqam",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Mizrahi",
+        "name_en": "Mizrahi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mizrahi",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Nasheed",
+        "name_en": "Nasheed",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "nasheed",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Persian Classical",
+        "name_en": "Persian Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "persian-classical",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Persian Pop",
+        "name_en": "Persian Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "persian-pop",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Raï",
+        "name_en": "Raï",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "rai",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Shaabi",
+        "name_en": "Shaabi",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "shaabi",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Turkish Classical",
+        "name_en": "Turkish Classical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "turkish-classical",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Turkish Folk",
+        "name_en": "Turkish Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "turkish-folk",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Turkish Pop",
+        "name_en": "Turkish Pop",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "turkish-pop",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Central Asian",
+    "name_en": "Central Asian",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "central-asian",
+    "description": null,
+    "sort_order": 20,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Azerbaijani Mugham",
+        "name_en": "Azerbaijani Mugham",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "azerbaijani-mugham",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Bard",
+        "name_en": "Bard",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "bard",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Kazakh Folk",
+        "name_en": "Kazakh Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kazakh-folk",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Kyrgyz Folk",
+        "name_en": "Kyrgyz Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "kyrgyz-folk",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Maqom",
+        "name_en": "Maqom",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "maqom",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Mugham",
+        "name_en": "Mugham",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "mugham",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Shashmaqam",
+        "name_en": "Shashmaqam",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "shashmaqam",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Tajik Folk",
+        "name_en": "Tajik Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "tajik-folk",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Turkmen Folk",
+        "name_en": "Turkmen Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "turkmen-folk",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Uzbek Folk",
+        "name_en": "Uzbek Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "uzbek-folk",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "European Regional",
+    "name_en": "European Regional",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "european-regional",
+    "description": null,
+    "sort_order": 21,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Balkan Folk",
+        "name_en": "Balkan Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "balkan-folk",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Chanson",
+        "name_en": "Chanson",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "chanson",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Flamenco",
+        "name_en": "Flamenco",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "flamenco",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Fado",
+        "name_en": "Fado",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "fado",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "French Chanson",
+        "name_en": "French Chanson",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "french-chanson",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Gypsy Jazz",
+        "name_en": "Gypsy Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gypsy-jazz",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Klezmer",
+        "name_en": "Klezmer",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "klezmer",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Polka",
+        "name_en": "Polka",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "polka",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Portuguese Folk",
+        "name_en": "Portuguese Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "portuguese-folk",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      },
+      {
+        "name": "Russian Folk",
+        "name_en": "Russian Folk",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "russian-folk",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      },
+      {
+        "name": "Schlager",
+        "name_en": "Schlager",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "schlager",
+        "description": null,
+        "sort_order": 13,
+        "is_active": true
+      },
+      {
+        "name": "Sephardic Music",
+        "name_en": "Sephardic Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sephardic-music",
+        "description": null,
+        "sort_order": 14,
+        "is_active": true
+      },
+      {
+        "name": "Tarantella",
+        "name_en": "Tarantella",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "tarantella",
+        "description": null,
+        "sort_order": 15,
+        "is_active": true
+      },
+      {
+        "name": "Yodeling",
+        "name_en": "Yodeling",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "yodeling",
+        "description": null,
+        "sort_order": 16,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Religious and Spiritual",
+    "name_en": "Religious and Spiritual",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "religious-and-spiritual",
+    "description": null,
+    "sort_order": 22,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Buddhist Chant",
+        "name_en": "Buddhist Chant",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "buddhist-chant",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Christian Contemporary",
+        "name_en": "Christian Contemporary",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "christian-contemporary",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Christian Gospel",
+        "name_en": "Christian Gospel",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "christian-gospel",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Devotional Music",
+        "name_en": "Devotional Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "devotional-music",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Gospel",
+        "name_en": "Gospel",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gospel",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Gregorian Chant",
+        "name_en": "Gregorian Chant",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "gregorian-chant",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Hymn",
+        "name_en": "Hymn",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hymn",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Islamic Nasheed",
+        "name_en": "Islamic Nasheed",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "islamic-nasheed",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Jewish Liturgical",
+        "name_en": "Jewish Liturgical",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "jewish-liturgical",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Sufi Devotional",
+        "name_en": "Sufi Devotional",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sufi-devotional",
+        "description": null,
+        "sort_order": 12,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Experimental and Avant-garde",
+    "name_en": "Experimental and Avant-garde",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "experimental-and-avant-garde",
+    "description": null,
+    "sort_order": 23,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Abstract",
+        "name_en": "Abstract",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "abstract",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Avant-garde",
+        "name_en": "Avant-garde",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "avant-garde",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Drone",
+        "name_en": "Drone",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "drone",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Electroacoustic",
+        "name_en": "Electroacoustic",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "electroacoustic",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Experimental",
+        "name_en": "Experimental",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "experimental",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Fluxus",
+        "name_en": "Fluxus",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "fluxus",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Glitch",
+        "name_en": "Glitch",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "glitch",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      },
+      {
+        "name": "Industrial Noise",
+        "name_en": "Industrial Noise",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "industrial-noise",
+        "description": null,
+        "sort_order": 8,
+        "is_active": true
+      },
+      {
+        "name": "Musique concrète",
+        "name_en": "Musique concrète",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "musique-concrete",
+        "description": null,
+        "sort_order": 9,
+        "is_active": true
+      },
+      {
+        "name": "Noise",
+        "name_en": "Noise",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "noise",
+        "description": null,
+        "sort_order": 10,
+        "is_active": true
+      },
+      {
+        "name": "Sound Art",
+        "name_en": "Sound Art",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sound-art",
+        "description": null,
+        "sort_order": 11,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Soundtrack and Theatrical",
+    "name_en": "Soundtrack and Theatrical",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "soundtrack-and-theatrical",
+    "description": null,
+    "sort_order": 24,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Film Music",
+        "name_en": "Film Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "film-music",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Film Score",
+        "name_en": "Film Score",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "film-score",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Game Music",
+        "name_en": "Game Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "game-music",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Musical Theatre",
+        "name_en": "Musical Theatre",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "musical-theatre",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Television Score",
+        "name_en": "Television Score",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "television-score",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Trailer Music",
+        "name_en": "Trailer Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "trailer-music",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Easy Listening and Relaxation",
+    "name_en": "Easy Listening and Relaxation",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "easy-listening-and-relaxation",
+    "description": null,
+    "sort_order": 25,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Adult Contemporary",
+        "name_en": "Adult Contemporary",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "adult-contemporary",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Ambient Relaxation",
+        "name_en": "Ambient Relaxation",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ambient-relaxation",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Easy Listening",
+        "name_en": "Easy Listening",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "easy-listening",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Exotica",
+        "name_en": "Exotica",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "exotica",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Lounge",
+        "name_en": "Lounge",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "lounge",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "New Age",
+        "name_en": "New Age",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "new-age",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Smooth Lounge",
+        "name_en": "Smooth Lounge",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "smooth-lounge",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Oceanian and Pacific Traditional Music",
+    "name_en": "Oceanian and Pacific Traditional Music",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "oceanian-and-pacific-traditional-music",
+    "description": null,
+    "sort_order": 26,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Aboriginal Australian",
+        "name_en": "Aboriginal Australian",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "aboriginal-australian",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Hawaiian",
+        "name_en": "Hawaiian",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "hawaiian",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Maori Music",
+        "name_en": "Maori Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "maori-music",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Melanesian Music",
+        "name_en": "Melanesian Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "melanesian-music",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Polynesian Music",
+        "name_en": "Polynesian Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "polynesian-music",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Samoan Music",
+        "name_en": "Samoan Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "samoan-music",
+        "description": null,
+        "sort_order": 6,
+        "is_active": true
+      },
+      {
+        "name": "Tahitian Music",
+        "name_en": "Tahitian Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "tahitian-music",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Indigenous Music Traditions",
+    "name_en": "Indigenous Music Traditions",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "indigenous-music-traditions",
+    "description": null,
+    "sort_order": 27,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Andean Indigenous Music",
+        "name_en": "Andean Indigenous Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "andean-indigenous-music",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Inuit Music",
+        "name_en": "Inuit Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "inuit-music",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Native American Music",
+        "name_en": "Native American Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "native-american-music",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Sámi Music",
+        "name_en": "Sámi Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "sami-music",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Traditional Indigenous Music",
+        "name_en": "Traditional Indigenous Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "traditional-indigenous-music",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "World Music and Fusion",
+    "name_en": "World Music and Fusion",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "world-music-and-fusion",
+    "description": null,
+    "sort_order": 28,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Afrobeat Fusion",
+        "name_en": "Afrobeat Fusion",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "afrobeat-fusion",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Asian Underground",
+        "name_en": "Asian Underground",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "asian-underground",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Ethno Jazz",
+        "name_en": "Ethno Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "ethno-jazz",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Global Fusion",
+        "name_en": "Global Fusion",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "global-fusion",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Indo Jazz",
+        "name_en": "Indo Jazz",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "indo-jazz",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      },
+      {
+        "name": "Worldbeat",
+        "name_en": "Worldbeat",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "worldbeat",
+        "description": null,
+        "sort_order": 7,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Other Musical Styles",
+    "name_en": "Other Musical Styles",
+    "name_si": null,
+    "name_hi": null,
+    "slug": "other-musical-styles",
+    "description": null,
+    "sort_order": 29,
+    "is_active": true,
+    "children": [
+      {
+        "name": "Comedy Music",
+        "name_en": "Comedy Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "comedy-music",
+        "description": null,
+        "sort_order": 1,
+        "is_active": true
+      },
+      {
+        "name": "Educational Music",
+        "name_en": "Educational Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "educational-music",
+        "description": null,
+        "sort_order": 2,
+        "is_active": true
+      },
+      {
+        "name": "Instrumental",
+        "name_en": "Instrumental",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "instrumental",
+        "description": null,
+        "sort_order": 3,
+        "is_active": true
+      },
+      {
+        "name": "Novelty Music",
+        "name_en": "Novelty Music",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "novelty-music",
+        "description": null,
+        "sort_order": 4,
+        "is_active": true
+      },
+      {
+        "name": "Spoken Word",
+        "name_en": "Spoken Word",
+        "name_si": null,
+        "name_hi": null,
+        "slug": "spoken-word",
+        "description": null,
+        "sort_order": 5,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "name": "Traditional Music",
+    "name_en": "Traditional Music",
+    "name_si": "?? ??????",
+    "name_hi": "???????? ?????",
+    "slug": "traditional-music",
+    "description": null,
+    "sort_order": 30,
+    "is_active": true,
+    "children": []
+  },
+  {
+    "name": "Film Songs",
+    "name_en": "Film Songs",
+    "name_si": "???????? ???",
+    "name_hi": "??????? ???",
+    "slug": "film-songs",
+    "description": null,
+    "sort_order": 31,
+    "is_active": true,
+    "children": []
+  }
+]

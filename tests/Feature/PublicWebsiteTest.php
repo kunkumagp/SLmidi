@@ -30,6 +30,7 @@ class PublicWebsiteTest extends TestCase
     private function midiUpload(string $name = 'sample.mid'): UploadedFile
     {
         $bytes = 'MThd'.pack('Nnnn', 6, 0, 1, 96).'MTrk'.pack('N', 4)."\x00\xFF\x2F\x00";
+
         return UploadedFile::fake()->createWithContent($name, $bytes);
     }
 
@@ -39,7 +40,7 @@ class PublicWebsiteTest extends TestCase
             'title' => $title,
             'artist' => $artist,
             'language' => $language,
-            'category_id' => $category?->id,
+            'category_ids' => $category ? [$category->id] : [],
             'description' => $description,
             'status' => 'published',
             'midi_file' => $this->midiUpload(),
@@ -62,7 +63,7 @@ class PublicWebsiteTest extends TestCase
 
         auth()->logout();
         $this->get(route('home'))->assertOk()
-            ->assertSee('Latest MIDI Tracks')
+            ->assertSee('New music to discover.')
             ->assertSee('Popular MIDI Tracks')
             ->assertSee('Published Song')
             ->assertDontSee('Draft Song');
@@ -101,6 +102,21 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('Sinhala Film')->assertDontSee('English Film')->assertDontSee('Sinhala Other');
     }
 
+    public function test_catalogue_combines_multiple_categories_with_language_and_artist_search(): void
+    {
+        $first = Category::create(['name' => 'Baila style', 'slug' => 'baila-style']);
+        $second = Category::create(['name' => 'Pop style', 'slug' => 'pop-style']);
+        $this->publish('Sinhala Baila Result', 'si', $first, artist: 'Namal Udugama');
+        $this->publish('Sinhala Pop Result', 'si', $second, artist: 'Namal Udugama');
+        $this->publish('Hindi Pop Excluded', 'hi', $second, artist: 'Namal Udugama');
+        $this->publish('Sinhala Other Artist', 'si', $first, artist: 'Different Artist');
+
+        auth()->logout();
+        $this->get(route('music.index', ['q' => 'Namal', 'language' => 'si', 'categories' => ['baila-style', 'pop-style']]))->assertOk()
+            ->assertSee('Sinhala Baila Result')->assertSee('Sinhala Pop Result')
+            ->assertDontSee('Hindi Pop Excluded')->assertDontSee('Sinhala Other Artist');
+    }
+
     public function test_inactive_category_music_is_not_publicly_listed(): void
     {
         $category = Category::create(['name' => 'Hidden Category', 'slug' => 'hidden-category', 'is_active' => false]);
@@ -109,6 +125,19 @@ class PublicWebsiteTest extends TestCase
         auth()->logout();
         $this->get(route('music.index'))->assertOk()->assertDontSee('Hidden Category Track');
         $this->get(route('music.show', $music->slug))->assertNotFound();
+    }
+
+    public function test_parent_genre_filter_includes_active_descendant_categories(): void
+    {
+        $parent = Category::create(['name' => 'Sri Lankan genres', 'slug' => 'sl-genres']);
+        $child = Category::create(['name' => 'Baila', 'slug' => 'sl-baila', 'parent_id' => $parent->id]);
+        $this->publish('Baila descendant track', 'si', $child);
+        $this->publish('Unrelated track');
+
+        auth()->logout();
+        $this->get(route('music.index', ['category' => 'sl-genres']))->assertOk()
+            ->assertSee('Baila descendant track')->assertDontSee('Unrelated track');
+        $this->get(route('genres.show', $parent))->assertOk()->assertSee('Baila descendant track');
     }
 
     public function test_homepage_and_direct_download_hide_music_in_inactive_categories(): void
@@ -279,5 +308,4 @@ class PublicWebsiteTest extends TestCase
         $this->get(route('artists.index'))->assertOk()
             ->assertSee('Artists');
     }
-
 }

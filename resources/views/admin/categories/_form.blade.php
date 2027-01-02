@@ -1,6 +1,7 @@
 <form method="POST" action="{{ $action }}" class="mt-8 space-y-6 rounded-2xl border border-white/10 bg-slate-900 p-6">
     @csrf
     @if ($method !== 'POST') @method($method) @endif
+    <div><label for="parent_id" class="mb-2 block text-sm font-semibold text-slate-200">Parent category</label><select id="parent_id" name="parent_id" class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-white"><option value="">Top level</option>@foreach ($parentOptions as $option)<option value="{{ $option->id }}" @selected((string) old('parent_id', $category->parent_id) === (string) $option->id)>{{ $option->display_path ?? $option->name }}</option>@endforeach</select>@error('parent_id')<p class="mt-1 text-sm text-rose-300">{{ $message }}</p>@enderror</div>
     <div><label for="name" class="mb-2 block text-sm font-semibold text-slate-200">Category name *</label><input id="name" name="name" required maxlength="150" value="{{ old('name', $category->name) }}" class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-white">@error('name')<p class="mt-1 text-sm text-rose-300">{{ $message }}</p>@enderror</div>
     <div class="grid gap-5 sm:grid-cols-2">
         <div><label for="name_si" class="mb-2 block text-sm font-semibold text-slate-200">Sinhala name</label><input id="name_si" name="name_si" maxlength="150" value="{{ old('name_si', $category->name_si) }}" class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-white">@error('name_si')<p class="mt-1 text-sm text-rose-300">{{ $message }}</p>@enderror</div>

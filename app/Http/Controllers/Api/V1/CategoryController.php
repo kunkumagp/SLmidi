@@ -14,6 +14,7 @@ class CategoryController extends Controller
     {
         $categories = Category::query()
             ->where('is_active', true)
+            ->with('parent')
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();

@@ -15,12 +15,13 @@ class MusicResource extends JsonResource
             'slug' => $this->slug,
             'language' => $this->language,
             'description' => $this->description,
-            'category' => $this->category ? CategoryResource::make($this->category) : null,
+            'category' => $this->categories->isNotEmpty() ? CategoryResource::make($this->categories->first()) : null,
+            'categories' => CategoryResource::collection($this->categories),
             'download_count' => (int) $this->download_count,
             'published_at' => $this->published_at?->toISOString(),
             'links' => [
                 'self' => url('/api/v1/music/'.$this->slug),
-                'download' => $this->status === 'published' ? route('music.download', $this->slug) : null,
+                'download' => route('music.download', $this->slug),
             ],
         ];
     }

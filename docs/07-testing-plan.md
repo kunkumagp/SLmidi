@@ -6,7 +6,7 @@ Use PHPUnit feature tests for observable behavior and unit tests for focused dom
 ## 7.2 Public website feature tests
 - Homepage renders and shows only published, rights-confirmed music in active categories with existing private files.
 - Homepage popular/recent sections link to public detail pages.
-- Catalogue pagination, title/description search, language and category filters work.
+- Catalogue pagination, title/description search, language and multiple hierarchical category filters work.
 - Combined filters work and query state is preserved across pages.
 - Inactive categories and their music are not publicly exposed.
 - Draft, unconfirmed, invalid private-disk, unsafe-path and missing-file detail pages return 404.
@@ -18,7 +18,8 @@ Use PHPUnit feature tests for observable behavior and unit tests for focused dom
 ## 7.3 Admin and file feature tests
 - Guest cannot view dashboard or CRUD endpoints; admin can; non-admin is denied.
 - Login rate limiting (per email/IP and IP-wide), session regeneration/invalidation and first-admin command behavior.
-- Category CRUD, localized labels, active/sort order, generated slugs and assigned-category deletion protection.
+- Category CRUD, localized labels, hierarchy cycle prevention, seed idempotency, active/sort order, generated slugs and safe deletion/rollback protection.
+- Bulk MIDI shared category defaults, per-track overrides and existing artist/language selection behavior.
 - Music CRUD, language/status/category validation, unique slugs and protected metadata.
 - Upload validates extension, Standard MIDI header/track chunks and configured size.
 - Rights confirmation is required for upload and replacement; file is private.

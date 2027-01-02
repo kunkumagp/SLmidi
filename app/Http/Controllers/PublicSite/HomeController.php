@@ -30,15 +30,18 @@ class HomeController extends Controller
 
         $categories = Category::query()
             ->where('is_active', true)
+            ->whereNull('parent_id')
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
 
         $artists = $catalogue->query()
+            ->whereNotNull('artist')
+            ->where('artist', '<>', '')
             ->limit(40)
             ->get()
             ->filter(fn (Music $music): bool => $catalogue->isPublic($music, $files))
-            ->flatMap(fn (Music $music) => $music->artists->pluck('name'))
+            ->pluck('artist')
             ->unique()
             ->take(4)
             ->values();

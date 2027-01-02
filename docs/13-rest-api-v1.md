@@ -28,6 +28,7 @@ Optional query parameters:
 | `q` | Text, maximum 100 characters | No search |
 | `language` | `si`, `en`, or `hi` | All languages |
 | `category` | Existing active category slug | All categories |
+| `categories[]` | Repeated active category slugs; a parent selection includes descendants | No category filter |
 | `per_page` | Integer from 1 to 50 | 12 |
 | `page` | Positive integer | 1 |
 
@@ -47,13 +48,14 @@ Collection endpoints return:
       "slug": "example-sinhala-melody",
       "language": "si",
       "description": "Fictional sample description",
-      "category": {
+      "categories": [{
         "id": 2,
         "name": "Film Songs",
         "slug": "film-songs",
         "localized_names": {"si": "චිත්‍රපට ගීත", "en": "Film Songs", "hi": null},
-        "description": null
-      },
+        "description": null,
+        "parent_id": null
+      }],
       "download_count": 4,
       "published_at": "2026-12-27T10:00:00.000000Z",
       "links": {
@@ -67,7 +69,7 @@ Collection endpoints return:
 }
 ```
 
-The detail endpoint returns one `data` resource and an empty `meta` object. Categories return a `data` array and `meta.count`.
+The detail endpoint returns one `data` resource and an empty `meta` object. `category` remains as a compatibility alias for the first active category; `categories` contains the complete active assignment list. Categories return a `data` array and `meta.count`.
 
 ## Errors
 

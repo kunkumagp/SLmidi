@@ -13,23 +13,27 @@ There is no public registration form. New accounts are not administrators by def
 ## Categories
 
 1. Open **Categories** and choose **Add category**.
-2. Enter the main category name. Sinhala, English and Hindi labels are optional.
-3. Set the sort order and active state.
+2. Enter the category name and choose an optional parent; use the expandable category tree to browse existing families.
+3. Add translations only when known, then set the sort order and active state.
 4. Save. SLmidi generates a unique URL slug from the main name.
 5. Edit a category to update its labels or ordering. Renaming it generates a new unique slug.
 
-A category assigned to music cannot be deleted. Reassign or remove those records first.
+Categories with assigned music or child categories cannot be deleted. Reassign music or move/remove children first. Deactivating a category hides it from public filters; assigned tracks without any other active category are not publicly listed.
 
 ## Music and MIDI uploads
 
 1. Open **Music** and choose **Add music**, or edit an existing record.
-2. Enter the title, optional artist name, content language, optional category and description. The artist name is optional and can be edited later.
+2. Enter the title, content language and description. Select any number of categories in the searchable expandable selector; selected categories appear as removable tags. Category parents include their active descendants in public browse filters.
 3. Choose a .mid or .midi file. The default maximum is 10 MiB; adjust it with SLMIDI_MIDI_MAX_KILOBYTES.
 4. Tick the rights confirmation only if the project owns the file or has permission to redistribute it.
 5. Save. SLmidi validates the Standard MIDI File header and declared track chunks, generates a private storage name, and records file size, SHA-256, confirmation timestamp and admin account.
 6. Replacing a file requires a fresh rights confirmation. The old file is removed only after replacement metadata is committed.
 7. To remove a file, first save the record as a draft, then select **Remove current MIDI file** and save.
 8. Delete a music record to remove its private file and associated download-event history.
+
+## Bulk MIDI import
+
+Open **Bulk MIDI Import**, select a folder, and wait for files to upload in small requests. Review the suggested title, artist and language; choose artists only from existing artist records. Apply one or more category defaults to selected tracks, then open an individual track's category selector to override its set. Confirm redistribution rights and import as drafts. Scan results are private and associated with the current administrator.
 
 Music has three statuses. **Draft** records are private. **Active** records expose their catalogue metadata publicly but do not offer a MIDI download. **Published** records expose metadata and downloads, and require a valid private file plus a current rights confirmation. A file cannot be removed while a record remains published.
 

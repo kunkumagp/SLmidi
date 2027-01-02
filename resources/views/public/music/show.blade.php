@@ -22,12 +22,9 @@
             @endif
 
             <div class="detail-meta">
-                @foreach ($music->categories as $category)
-                    <span>{{ $category->name }}</span>
+                @foreach ($music->categories->where('is_active', true) as $category)
+                    <a href="{{ route('genres.show', $category) }}">{{ $category->name }}</a>
                 @endforeach
-                @if ($music->categories->isEmpty() && $music->category)
-                    <span>{{ $music->category->name }}</span>
-                @endif
                 <span>{{ number_format($music->download_count) }} downloads</span>
                 @if ($music->published_at)
                     <span>Published {{ $music->published_at->format('M j, Y') }}</span>
