@@ -7,6 +7,7 @@
             <a href="{{ route('admin.music.index') }}" class="text-slate-300 hover:text-white">Music</a>
             <a href="{{ route('admin.artists.index') }}" class="text-slate-300 hover:text-white">Artists</a>
             <a href="{{ route('admin.lyrics.index') }}" class="text-slate-300 hover:text-white">Lyrics</a>
+            <a href="{{ route('admin.bulk-import.index') }}" class="text-slate-300 hover:text-white">Bulk MIDI Import</a>
         </nav>
         <div class="flex items-center gap-4">
             <span class="hidden text-sm text-slate-400 sm:inline">{{ auth()->user()->name }}</span>

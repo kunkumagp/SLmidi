@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\Music;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -23,9 +24,8 @@ class SlmidiFoundationTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('SLmidi')
-            ->assertSee('Sinhala MIDI')
-            ->assertSee('English MIDI')
-            ->assertSee('Hindi MIDI');
+            ->assertSee('Your world of music')
+            ->assertSee('Explore MIDI Tracks');
     }
 
     public function test_unknown_pages_use_the_custom_not_found_page(): void
@@ -46,26 +46,29 @@ class SlmidiFoundationTest extends TestCase
     public function test_category_music_and_download_event_relationships_work(): void
     {
         $category = Category::create(['name' => 'Test Category', 'slug' => 'test-category']);
-        $music = $category->music()->make([
+        $music = new Music([
             'title' => 'Test Melody',
             'language' => 'en',
             'status' => 'draft',
         ]);
         $music->forceFill(['slug' => 'test-melody'])->save();
+        $music->categories()->attach($category);
         $event = $music->downloadEvents()->create(['downloaded_at' => now()]);
 
-        $this->assertSame($category->id, $music->category->id);
+        $this->assertSame($category->id, $music->categories->first()->id);
         $this->assertSame($music->id, $event->music->id);
         $this->assertCount(1, $category->music);
         $this->assertCount(1, $music->downloadEvents);
     }
 
-    public function test_database_seeder_adds_only_fictional_category_metadata(): void
+    public function test_database_seeder_adds_the_curated_category_taxonomy(): void
     {
         $this->seed();
 
-        $this->assertDatabaseCount('categories', 3);
+        $this->assertDatabaseCount('categories', 652);
         $this->assertDatabaseMissing('users', ['email' => 'test@example.com']);
-        $this->assertDatabaseHas('categories', ['slug' => 'traditional-music']);
+        $this->assertDatabaseHas('categories', ['slug' => 'pop']);
+        $this->assertDatabaseHas('categories', ['slug' => 'sri-lankan']);
+        $this->assertDatabaseMissing('categories', ['slug' => 'film-songs']);
     }
 }

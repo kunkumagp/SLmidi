@@ -19,7 +19,7 @@ class MusicController extends Controller
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'language' => ['nullable', Rule::in(['si', 'en', 'hi'])],
-            'category' => ['nullable', 'string', 'max:180', 'exists:categories,slug'],
+            'category' => ['nullable', 'string', 'max:180', Rule::exists('categories', 'slug')->where('is_active', true)],
         ]);
 
         $query = $catalogue->query()
@@ -33,7 +33,11 @@ class MusicController extends Controller
                 });
             })
             ->when($filters['language'] ?? null, fn ($query, $language) => $query->where('language', $language))
-            ->when($filters['category'] ?? null, fn ($query, $slug) => $query->where(function ($categories) use ($slug) { $categories->whereHas('category', fn ($category) => $category->where('slug', $slug)->where('is_active', true))->orWhereHas('categories', fn ($category) => $category->where('slug', $slug)->where('is_active', true)); }));
+            ->when($filters['category'] ?? null, function ($query, string $slug): void {
+                $category = Category::query()->where('slug', $slug)->where('is_active', true)->first();
+                $ids = collect($category?->descendantIds() ?? [])->push($category?->id)->filter()->unique()->values();
+                $query->whereHas('categories', fn ($category) => $category->whereIn('categories.id', $ids)->where('is_active', true));
+            });
 
         $music = $catalogue->paginateAvailable(
             $query,
@@ -44,7 +48,7 @@ class MusicController extends Controller
             $request->query()
         );
 
-        $categories = Category::query()->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get();
+        $categories = Category::query()->where('is_active', true)->whereNull('parent_id')->orderBy('sort_order')->orderBy('name')->get();
 
         return view('public.music.index', compact('music', 'categories', 'filters'));
     }
@@ -66,7 +70,7 @@ class MusicController extends Controller
             $availableTracks = $catalogue->query()
                 ->where('artist', $name)
                 ->get()
-                ->filter(fn (Music $music): bool => $files->hasValidPrivateFile($music));
+                ->filter(fn (Music $music): bool => $catalogue->isPublic($music, $files));
 
             if ($availableTracks->isEmpty()) {
                 return null;
@@ -97,8 +101,8 @@ class MusicController extends Controller
 
     public function show(string $slug, PublicMusicCatalogue $catalogue, MidiFileService $files): View
     {
-        $music = $catalogue->query()->with(['artists','lyrics','categories'])->where('slug', $slug)->firstOrFail();
-        abort_unless($catalogue->isAvailable($music, $files), 404);
+        $music = $catalogue->query()->with(['artists', 'lyrics'])->where('slug', $slug)->firstOrFail();
+        abort_unless($catalogue->isPublic($music, $files), 404);
 
         $description = trim(strip_tags((string) $music->description));
         $description = $description !== '' ? mb_substr($description, 0, 155) : 'Explore '.$music->title.' in the SLmidi music library.';
@@ -106,5 +110,33 @@ class MusicController extends Controller
         $publishedLyrics = $music->lyrics->where('status', 'published')->whereNotNull('rights_confirmed_at')->whereNotNull('rights_confirmed_by');
 
         return view('public.music.show', compact('music', 'description', 'publishedLyrics'));
+    }
+
+    public function genres(Request $request): View
+    {
+        $filters = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
+        $categories = Category::query()->where('is_active', true)->with(['parent' => fn ($parent) => $parent->where('is_active', true)])->withCount(['songs as songs_count' => fn ($songs) => $songs
+            ->where('music.status', 'published')
+            ->whereNotNull('music.rights_confirmed_at')
+            ->whereNotNull('music.rights_confirmed_by')
+            ->where('music.midi_disk', 'private')
+            ->whereNotNull('music.midi_path')])
+            ->when($filters['q'] ?? null, function ($query, $search): void {
+                $term = '%'.trim($search).'%';
+                $query->where(fn ($match) => $match->where('name', 'like', $term)->orWhere('name_en', 'like', $term)->orWhere('name_si', 'like', $term)->orWhere('name_hi', 'like', $term));
+            })->orderBy('sort_order')->orderBy('name')->paginate(36)->withQueryString();
+
+        return view('public.genres.index', compact('categories', 'filters'));
+    }
+
+    public function genre(Category $category, Request $request, PublicMusicCatalogue $catalogue, MidiFileService $files): View
+    {
+        abort_unless($category->is_active, 404);
+        $ids = collect($category->descendantIds())->push($category->id)->unique();
+        $query = $catalogue->query()->whereHas('categories', fn ($related) => $related->whereIn('categories.id', $ids)->where('is_active', true));
+        $music = $catalogue->paginateAvailable($query, $files, 24, max(1, $request->integer('page', 1)), $request->url(), $request->query());
+        $breadcrumbs = collect($category->ancestors())->where('is_active', true)->values();
+
+        return view('public.genres.show', compact('category', 'breadcrumbs', 'music'));
     }
 }

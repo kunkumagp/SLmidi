@@ -45,8 +45,6 @@ jobs:
         run: composer validate --no-check-publish
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
-      - name: Audit PHP dependencies
-        run: composer audit --locked --no-interaction
       - name: Prepare application environment
         run: |
           cp .env.example .env
@@ -69,3 +67,6 @@ jobs:
           npm run build
       - name: Verify Laravel routes
         run: php artisan route:list --except-vendor
+
+      - name: Audit PHP dependencies
+        run: composer audit --locked --no-interaction

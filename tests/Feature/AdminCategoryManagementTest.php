@@ -79,8 +79,9 @@ class AdminCategoryManagementTest extends TestCase
     public function test_category_in_use_cannot_be_deleted(): void
     {
         $category = Category::create(['name' => 'Film Songs', 'slug' => 'film-songs', 'sort_order' => 0, 'is_active' => true]);
-        $music = new Music(['category_id' => $category->id, 'title' => 'Sample Track', 'language' => 'en', 'status' => 'draft']);
+        $music = new Music(['title' => 'Sample Track', 'language' => 'en', 'status' => 'draft']);
         $music->forceFill(['slug' => 'sample-track'])->save();
+        $music->categories()->attach($category);
 
         $this->delete(route('admin.categories.destroy', $category))
             ->assertRedirect()

@@ -8,29 +8,31 @@ The shared public layout provides responsive navigation to Home, Songs, Artists,
 
 ## Homepage
 
-The homepage introduces the Sinhala, English and Hindi MIDI collection and links directly to each language filter. Active categories, recently published tracks, popular tracks and artist highlights are shown only when available through the public catalogue. When the catalogue is empty, visitors see a clear empty-state message rather than sample or placeholder tracks.
+The homepage introduces the Sinhala, English and Hindi music collection and links directly to each language filter. Active categories, active or published tracks and artist highlights are shown through the public catalogue. Active records show catalogue metadata without a download; published records include an authorized available MIDI file. When the catalogue is empty, visitors see a clear empty-state message rather than sample or placeholder tracks.
 
 ## Browse Songs / MIDI Tracks
 
 Visitors can:
 - Search by song title, artist name or description.
 - Filter by Sinhala, English or Hindi.
-- Filter by an active category.
+- Filter by one or more active categories; a parent category includes its active descendants.
 - Combine search and filters.
 - Clear all filters.
 - Navigate through paginated results while retaining selected filters.
 
-Artist attribution is optional metadata maintained by an administrator. Existing music records remain valid when the artist is not known. The public catalogue does not expose drafts, records without a current rights-confirmation audit, inactive-category records, or records whose MIDI file is missing or has an unsafe private storage path.
+Artist relationships are maintained through the artist catalogue. Existing music records remain valid when the artist is not known. The public catalogue exposes active metadata records and published records with a current rights-confirmation audit and safe available MIDI file. Drafts and records assigned only to inactive categories remain private.
+
+Visitors can search the `/genres` directory and open `/genres/{slug}` for category pages that include tracks assigned to active descendants. Music detail pages link to all active assigned categories.
 
 ## Artists
 
-The Artists page derives its directory from artist names assigned to eligible public music records. It does not use a separate fictional/sample artist list. An artist appears only when at least one of their published, rights-confirmed tracks has an available private MIDI file. Selecting an artist opens the Songs page filtered by that artist name.
+The Artists page derives its directory from artist relationships assigned to eligible public music records. An artist appears when at least one active or published track is public. Selecting an artist opens their public Songs page.
 
 ## Music detail pages
 
-Each public music page uses its stable slug URL and displays the title, optional artist, language, category when assigned, description, publication date and recorded download count. The page includes a record-specific SEO title, description and canonical URL.
+Each public music page uses its stable slug URL and displays the title, optional artist, language, all active assigned categories, description, publication date and recorded download count. The page includes a record-specific SEO title, description and canonical URL.
 
-Unpublished, rights-unconfirmed, unavailable-file and inactive-category records return a not-found response. Internal storage paths, hashes and administrator audit fields are never rendered.
+Draft and inactive-category records return a not-found response. Active records have no download link. Published downloads still require an available private file and current rights confirmation. Internal storage paths, hashes and administrator audit fields are never rendered.
 
 ## About Us and Contact Us
 

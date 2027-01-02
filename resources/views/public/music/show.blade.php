@@ -7,7 +7,7 @@
 <section class="content-section detail-section">
     <a href="{{ route('music.index') }}" class="back-link">← Back to MIDI Tracks</a>
     <article class="detail-card">
-        <div class="detail-art"><span aria-hidden="true">♫</span><small>SLmidi MUSIC LIBRARY</small></div>
+        <div class="detail-art">@include('public.partials.music-artwork', ['music' => $music])</div>
         <div class="detail-content">
             <span class="language-pill">{{ ['si' => 'Sinhala', 'en' => 'English', 'hi' => 'Hindi'][$music->language] }} MIDI</span>
             <h1>{{ $music->title }}</h1>
@@ -22,12 +22,9 @@
             @endif
 
             <div class="detail-meta">
-                @foreach ($music->categories as $category)
-                    <span>{{ $category->name }}</span>
+                @foreach ($music->categories->where('is_active', true) as $category)
+                    <a href="{{ route('genres.show', $category) }}">{{ $category->name }}</a>
                 @endforeach
-                @if ($music->categories->isEmpty() && $music->category)
-                    <span>{{ $music->category->name }}</span>
-                @endif
                 <span>{{ number_format($music->download_count) }} downloads</span>
                 @if ($music->published_at)
                     <span>Published {{ $music->published_at->format('M j, Y') }}</span>
@@ -65,12 +62,14 @@
                         <p><a href="{{ route('lyrics.show', $lyric) }}">{{ $lyric->title }}</a></p>
                     @endforeach
                 </div>
+            @endif            @if ($music->status === 'published')
+                <div class="detail-actions">
+                    <a href="{{ route('music.download', $music->slug) }}" class="button button-primary">Download MIDI</a>
+                    <span>Secure, controlled download</span>
+                </div>
+            @else
+                <p class="detail-actions">This track is active. Its MIDI file is not available for download yet.</p>
             @endif
-
-            <div class="detail-actions">
-                <a href="{{ route('music.download', $music->slug) }}" class="button button-primary">Download MIDI <span aria-hidden="true">↓</span></a>
-                <span>Secure, controlled download</span>
-            </div>
         </div>
     </article>
 </section>

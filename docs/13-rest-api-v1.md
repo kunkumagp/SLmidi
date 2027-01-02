@@ -28,6 +28,7 @@ Optional query parameters:
 | `q` | Text, maximum 100 characters | No search |
 | `language` | `si`, `en`, or `hi` | All languages |
 | `category` | Existing active category slug | All categories |
+| `categories[]` | Repeated active category slugs; a parent selection includes descendants | No category filter |
 | `per_page` | Integer from 1 to 50 | 12 |
 | `page` | Positive integer | 1 |
 
@@ -47,13 +48,14 @@ Collection endpoints return:
       "slug": "example-sinhala-melody",
       "language": "si",
       "description": "Fictional sample description",
-      "category": {
+      "categories": [{
         "id": 2,
-        "name": "Film Songs",
-        "slug": "film-songs",
-        "localized_names": {"si": "චිත්‍රපට ගීත", "en": "Film Songs", "hi": null},
-        "description": null
-      },
+        "name": "Pop",
+        "slug": "pop",
+        "localized_names": {"si": null, "en": "Pop", "hi": null},
+        "description": null,
+        "parent_id": null
+      }],
       "download_count": 4,
       "published_at": "2026-12-27T10:00:00.000000Z",
       "links": {
@@ -67,7 +69,7 @@ Collection endpoints return:
 }
 ```
 
-The detail endpoint returns one `data` resource and an empty `meta` object. Categories return a `data` array and `meta.count`.
+The detail endpoint returns one `data` resource and an empty `meta` object. `category` remains as a compatibility alias for the first active category; `categories` contains the complete active assignment list. Categories return a `data` array and `meta.count`.
 
 ## Errors
 
@@ -90,14 +92,14 @@ Errors use a consistent envelope:
 ## Public visibility and privacy
 
 The API uses the same public catalogue eligibility rules as the website:
-- The record must be published.
-- The current MIDI upload must have a rights-confirmation timestamp and administrator reference.
-- The file must exist on the private disk under its safe record-scoped path.
+- The record must be active or published.
+- Active records expose catalogue metadata only. Their download link is null.
+- Published records must have a rights-confirmation timestamp and administrator reference, and the file must exist on the private disk under its safe record-scoped path.
 - An assigned category must be active.
 
-Drafts, inactive-category records, missing files, unsafe paths and unconfirmed records are not returned. The API never serializes internal file paths, original filenames, hashes, file sizes, rights audit IDs, administrator details or storage disk names.
+Drafts and inactive-category records are not returned. Active records may have no MIDI file; published records with missing files, unsafe paths or unconfirmed rights are not returned. The API never serializes internal file paths, original filenames, hashes, file sizes, rights audit IDs, administrator details or storage disk names.
 
-The `links.download` value points to the existing controlled, rate-limited download route; it is not a direct storage URL. Download access still rechecks the file and rights status.
+When present, `links.download` points to the existing controlled, rate-limited download route; it is not a direct storage URL. Download access still rechecks the file and rights status.
 
 ## Limits
 

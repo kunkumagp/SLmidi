@@ -30,6 +30,7 @@ class PublicWebsiteTest extends TestCase
     private function midiUpload(string $name = 'sample.mid'): UploadedFile
     {
         $bytes = 'MThd'.pack('Nnnn', 6, 0, 1, 96).'MTrk'.pack('N', 4)."\x00\xFF\x2F\x00";
+
         return UploadedFile::fake()->createWithContent($name, $bytes);
     }
 
@@ -39,7 +40,7 @@ class PublicWebsiteTest extends TestCase
             'title' => $title,
             'artist' => $artist,
             'language' => $language,
-            'category_id' => $category?->id,
+            'category_ids' => $category ? [$category->id] : [],
             'description' => $description,
             'status' => 'published',
             'midi_file' => $this->midiUpload(),
@@ -62,7 +63,7 @@ class PublicWebsiteTest extends TestCase
 
         auth()->logout();
         $this->get(route('home'))->assertOk()
-            ->assertSee('Latest MIDI Tracks')
+            ->assertSee('New music to discover.')
             ->assertSee('Popular MIDI Tracks')
             ->assertSee('Published Song')
             ->assertDontSee('Draft Song');
@@ -101,6 +102,35 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('Sinhala Film')->assertDontSee('English Film')->assertDontSee('Sinhala Other');
     }
 
+    public function test_songs_page_filter_only_lists_main_genres(): void
+    {
+        Category::create(['name' => 'Sri Lankan music', 'slug' => 'sri-lankan-music']);
+        Category::create(['name' => 'Baila', 'slug' => 'baila', 'parent_id' => Category::where('slug', 'sri-lankan-music')->value('id')]);
+
+        auth()->logout();
+        $this->get(route('music.index'))->assertOk()
+            ->assertSee('Sri Lankan music')
+            ->assertDontSee('Baila')
+            ->assertDontSee('Add more categories')
+            ->assertDontSee('Search all genres')
+            ->assertDontSee('name="categories[]"', false);
+    }
+
+    public function test_main_genre_filter_composes_with_language_and_artist_search(): void
+    {
+        $mainGenre = Category::create(['name' => 'Sri Lankan music', 'slug' => 'sri-lankan-music']);
+        $child = Category::create(['name' => 'Baila', 'slug' => 'baila', 'parent_id' => $mainGenre->id]);
+        $this->publish('Sinhala Baila Result', 'si', $child, artist: 'Namal Udugama');
+        $this->publish('Hindi Baila Excluded', 'hi', $child, artist: 'Namal Udugama');
+        $this->publish('Sinhala Other Artist', 'si', $child, artist: 'Different Artist');
+
+        auth()->logout();
+        $this->get(route('music.index', ['q' => 'Namal', 'language' => 'si', 'category' => $mainGenre->slug]))->assertOk()
+            ->assertSee('Sinhala Baila Result')
+            ->assertDontSee('Hindi Baila Excluded')
+            ->assertDontSee('Sinhala Other Artist');
+    }
+
     public function test_inactive_category_music_is_not_publicly_listed(): void
     {
         $category = Category::create(['name' => 'Hidden Category', 'slug' => 'hidden-category', 'is_active' => false]);
@@ -109,6 +139,19 @@ class PublicWebsiteTest extends TestCase
         auth()->logout();
         $this->get(route('music.index'))->assertOk()->assertDontSee('Hidden Category Track');
         $this->get(route('music.show', $music->slug))->assertNotFound();
+    }
+
+    public function test_parent_genre_filter_includes_active_descendant_categories(): void
+    {
+        $parent = Category::create(['name' => 'Sri Lankan genres', 'slug' => 'sl-genres']);
+        $child = Category::create(['name' => 'Baila', 'slug' => 'sl-baila', 'parent_id' => $parent->id]);
+        $this->publish('Baila descendant track', 'si', $child);
+        $this->publish('Unrelated track');
+
+        auth()->logout();
+        $this->get(route('music.index', ['category' => 'sl-genres']))->assertOk()
+            ->assertSee('Baila descendant track')->assertDontSee('Unrelated track');
+        $this->get(route('genres.show', $parent))->assertOk()->assertSee('Baila descendant track');
     }
 
     public function test_homepage_and_direct_download_hide_music_in_inactive_categories(): void
@@ -279,5 +322,4 @@ class PublicWebsiteTest extends TestCase
         $this->get(route('artists.index'))->assertOk()
             ->assertSee('Artists');
     }
-
 }

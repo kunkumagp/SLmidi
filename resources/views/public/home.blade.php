@@ -26,26 +26,29 @@
     </div>
 </section>
 
-<section class="content-section language-section">
-    <div class="section-heading"><div><p class="eyebrow">Explore by language</p><h2>Music speaks every language.</h2><p>Choose a language and discover the music you love.</p></div></div>
-    <div class="language-grid">
-        <a class="language-card" href="{{ route('music.index', ['language' => 'si']) }}"><span class="language-symbol">සිං</span><span><strong>Sinhala MIDI</strong><small>Discover Sinhala songs</small></span><b aria-hidden="true">→</b></a>
-        <a class="language-card" href="{{ route('music.index', ['language' => 'en']) }}"><span class="language-symbol">A</span><span><strong>English MIDI</strong><small>Explore English music</small></span><b aria-hidden="true">→</b></a>
-        <a class="language-card" href="{{ route('music.index', ['language' => 'hi']) }}"><span class="language-symbol">हिं</span><span><strong>Hindi MIDI</strong><small>Find Hindi melodies</small></span><b aria-hidden="true">→</b></a>
+@if ($recent->isNotEmpty())
+<section class="content-section language-section featured-music-section">
+    <div class="section-heading"><div><p class="eyebrow">Fresh additions</p><h2>New music to discover.</h2><p>Listen to the latest additions from our collection.</p></div></div>
+    <div class="language-grid featured-music-grid">
+        @foreach ($recent->take(3) as $item)
+            @php($artist = $item->artists->first())
+            <a class="language-card featured-music-card" href="{{ route('music.show', $item->slug) }}">
+                <span class="featured-artist-image" @if($artist) role="img" aria-label="{{ $artist->name }}" @else aria-hidden="true" @endif>{{ $artist ? mb_substr($artist->name, 0, 1) : '?' }}</span>
+                <span class="featured-music-copy">
+                    <strong>{{ $item->title }}</strong>
+                    <small>{{ $item->artists->pluck('name')->join(', ') ?: 'Artist not listed' }}</small>
+                </span>
+                <span class="featured-music-link">View details <span aria-hidden="true">→</span></span>
+            </a>
+        @endforeach
     </div>
 </section>
+@endif
 
 @if ($categories->isNotEmpty())
 <section class="content-section compact-section">
     <div class="section-heading inline-heading"><div><p class="eyebrow">Browse by style</p><h2>Music categories</h2></div><a class="text-link" href="{{ route('music.index') }}">All songs →</a></div>
     <div class="category-chips">@foreach ($categories as $category)<a href="{{ route('music.index', ['category' => $category->slug]) }}">{{ $category->name }} <span aria-hidden="true">↗</span></a>@endforeach</div>
-</section>
-@endif
-
-@if ($recent->isNotEmpty())
-<section class="content-section tinted-section">
-    <div class="section-heading inline-heading"><div><p class="eyebrow">Fresh additions</p><h2>Latest MIDI Tracks</h2></div><a class="text-link" href="{{ route('music.index') }}">View all songs →</a></div>
-    <div class="music-grid">@foreach ($recent as $item) @include('public.partials.music-card', ['item' => $item]) @endforeach</div>
 </section>
 @endif
 

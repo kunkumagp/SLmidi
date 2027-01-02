@@ -8,7 +8,10 @@ use Illuminate\Validation\Rule;
 
 class StoreMusicRequest extends FormRequest
 {
-    public function authorize(): bool { return true; }
+    public function authorize(): bool
+    {
+        return true;
+    }
 
     public function rules(): array
     {
@@ -18,7 +21,6 @@ class StoreMusicRequest extends FormRequest
             'artist_ids_present' => ['sometimes', 'boolean'],
             'artist_ids' => ['nullable', 'array'],
             'artist_ids.*' => ['integer', 'distinct', 'exists:artists,id'],
-            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'category_ids' => ['nullable', 'array'],
             'category_ids.*' => ['integer', 'distinct', 'exists:categories,id'],
             'lyric_ids' => ['nullable', 'array'],
@@ -30,8 +32,8 @@ class StoreMusicRequest extends FormRequest
             'bpm' => ['nullable', 'numeric', 'between:1,1000'],
             'duration_seconds' => ['nullable', 'numeric', 'min:0', 'max:86400'],
             'time_signature' => ['nullable', 'string', 'max:32'],
-            'status' => ['required', Rule::in(['draft', 'published'])],
-            'midi_file' => ['nullable', 'file', 'max:'.config('slmidi.midi_max_kilobytes'), new ValidMidiFile()],
+            'status' => ['required', Rule::in(['draft', 'active', 'published'])],
+            'midi_file' => ['nullable', 'file', 'max:'.config('slmidi.midi_max_kilobytes'), new ValidMidiFile],
             'rights_confirmed' => $this->hasFile('midi_file') ? ['required', 'accepted'] : ['sometimes', 'prohibited'],
             'remove_midi' => ['sometimes', 'boolean', Rule::prohibitedIf(fn () => $this->hasFile('midi_file'))],
         ];

@@ -19,6 +19,7 @@ class CategoryResource extends JsonResource
                 'hi' => $this->name_hi,
             ],
             'description' => $this->description,
+            'parent_id' => $this->parent?->is_active ? (int) $this->parent_id : null,
         ];
     }
 }
