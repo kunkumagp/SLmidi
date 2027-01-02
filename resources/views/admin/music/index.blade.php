@@ -23,7 +23,7 @@
                     <td class="px-5 py-4"><div class="font-semibold text-white">{{ $item->title }}</div><div class="mt-1 text-xs text-slate-500">{{ $item->slug }}</div></td>
                     <td class="px-5 py-4 text-slate-300">{{ $item->artist ?: '—' }}</td>
                     <td class="px-5 py-4 uppercase text-slate-300">{{ $item->language }}</td>
-                    <td class="px-5 py-4 text-slate-300">{{ $item->category?->name ?? 'Uncategorized' }}</td>
+                    <td class="px-5 py-4 text-slate-300">{{ $item->categories->pluck('name')->join(', ') ?: 'Uncategorized' }}</td>
                     <td class="px-5 py-4"><span class="rounded-full px-3 py-1 text-xs {{ $item->status === 'published' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300' }}">{{ ucfirst($item->status) }}</span></td>
                     <td class="px-5 py-4 text-slate-300">{{ $item->midi_path ? 'Available' : 'Missing' }}</td>
                     <td class="px-5 py-4 text-slate-300">{{ number_format($item->download_count) }}</td>

@@ -1,7 +1,7 @@
 <article class="music-card">
     <div class="music-card-top">
         <span class="language-pill">{{ ['si' => 'Sinhala', 'en' => 'English', 'hi' => 'Hindi'][$item->language] }}</span>
-        @if ($item->category)<span class="card-category">{{ $item->category->name }}</span>@endif
+        @if ($item->categories->isNotEmpty())<span class="card-category">{{ $item->categories->where('is_active', true)->pluck('name')->take(2)->join(' · ') }}</span>@endif
     </div>
     <a class="music-art" href="{{ route('music.show', $item->slug) }}" aria-label="View {{ $item->title }}"><span aria-hidden="true">♫</span></a>
     <div class="music-card-content">

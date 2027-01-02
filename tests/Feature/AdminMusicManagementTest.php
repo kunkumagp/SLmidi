@@ -36,7 +36,7 @@ class AdminMusicManagementTest extends TestCase
         $this->get(route('admin.music.index'))->assertOk()->assertSee('Music');
         $this->post(route('admin.music.store'), [
             'title' => 'Summer Night',
-            'category_id' => $category->id,
+            'category_ids' => [$category->id],
             'language' => 'en',
             'description' => 'A sample catalogue description.',
             'status' => 'draft',
@@ -45,13 +45,12 @@ class AdminMusicManagementTest extends TestCase
         $this->assertDatabaseHas('music', [
             'title' => 'Summer Night',
             'slug' => 'summer-night',
-            'category_id' => $category->id,
             'language' => 'en',
             'status' => 'draft',
             'published_at' => null,
         ]);
+        $this->assertDatabaseHas('category_music', ['music_id' => Music::where('title', 'Summer Night')->value('id'), 'category_id' => $category->id]);
     }
-
 
     public function test_admin_can_save_optional_artist_metadata(): void
     {
@@ -91,12 +90,12 @@ class AdminMusicManagementTest extends TestCase
         $this->from(route('admin.music.create'))
             ->post(route('admin.music.store'), [
                 'title' => 'Invalid Entry',
-                'category_id' => 99999,
+                'category_ids' => [99999],
                 'language' => 'fr',
                 'status' => 'draft',
             ])
             ->assertRedirect(route('admin.music.create'))
-            ->assertSessionHasErrors(['category_id', 'language']);
+            ->assertSessionHasErrors(['category_ids.0', 'language']);
     }
 
     public function test_music_cannot_be_published_before_an_authorized_midi_file_is_uploaded(): void

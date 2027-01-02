@@ -17,7 +17,8 @@ SLmidi is a new Laravel portfolio MVP: a responsive public music catalogue with 
 
 - Sinhala, English and Hindi content-language classification.
 - Administrator authentication, protected dashboard and no public registration.
-- Category and music CRUD, optional artist attribution, localized category labels, draft/published workflow and unique slugs.
+- Hierarchical music genres, searchable multi-category assignment, localized labels, parent/descendant filters, category pages and a curated worldwide dataset.
+- Admin and folder-based bulk MIDI import, with shared and per-song category assignments, existing-artist selection and draft-first review.
 - Private MIDI uploads with MIDI structure validation, SHA-256 metadata and per-upload rights confirmation.
 - Safe file replacement/removal and rate-limited controlled downloads with download event/count tracking.
 - Public homepage, searchable and paginated catalogue (song title, artist and description), language/category filters, artist directory, About Us, Contact Us and music detail pages.
@@ -79,7 +80,7 @@ Confirm that the terminal uses the intended XAMPP PHP executable. The actual loc
    ```
 
 5. Edit `.env` and set the local database credentials. Keep database name `slmidi`, host `127.0.0.1`, port `3306` and timezone `Asia/Colombo` unless your local setup differs.
-6. Generate the application key and create the database tables plus fictional category metadata:
+6. Generate the application key and create the database tables plus the curated music category taxonomy:
 
    ```powershell
    php artisan key:generate
@@ -171,6 +172,7 @@ See the full [REST API v1 guide](docs/13-rest-api-v1.md) for response examples, 
 - [Administrator catalogue guide](docs/11-admin-catalogue-guide.md)
 - [Public website guide](docs/12-public-website-guide.md)
 - [REST API v1](docs/13-rest-api-v1.md)
+- [Music category taxonomy, sources, licensing, migration and rollback](docs/music-category-taxonomy.md)
 - [Phase 8 security hardening review](docs/14-hardening-review.md)
 - [Phase 9 portfolio packaging review](docs/15-portfolio-packaging.md)
 - [Phase 10 final verification](docs/16-final-verification.md)
@@ -190,7 +192,7 @@ This is a portfolio MVP, not a production-scale commercial music service. It int
 
 ## Content, licensing and security
 
-Only MIDI files owned by the project or explicitly licensed/authorized for redistribution may be uploaded. The repository seeder contains fictional category metadata only; no copyrighted MIDI sample files are bundled.
+Only MIDI files owned by the project or explicitly licensed/authorized for redistribution may be uploaded. The repository includes a curated genre taxonomy; no copyrighted MIDI sample files are bundled.
 
 Never commit `.env`, credentials, administrator passwords, local database dumps, private uploads or production secrets. Review [docs/14-hardening-review.md](docs/14-hardening-review.md), [docs/15-portfolio-packaging.md](docs/15-portfolio-packaging.md) and [docs/16-final-verification.md](docs/16-final-verification.md) before presenting or deploying the project.
 

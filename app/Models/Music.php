@@ -4,9 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Music extends Model
 {
@@ -14,7 +13,7 @@ class Music extends Model
 
     protected $table = 'music';
 
-    protected $fillable = ['category_id', 'title', 'artist', 'language', 'description', 'status', 'musical_key', 'musical_mode', 'bpm', 'duration_seconds', 'time_signature'];
+    protected $fillable = ['title', 'artist', 'language', 'description', 'status', 'musical_key', 'musical_mode', 'bpm', 'duration_seconds', 'time_signature'];
 
     protected function casts(): array
     {
@@ -31,11 +30,6 @@ class Music extends Model
             'duration_seconds' => 'decimal:3',
             'parsed_duration_seconds' => 'decimal:3',
         ];
-    }
-
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(Category::class);
     }
 
     public function downloadEvents(): HasMany
@@ -60,6 +54,6 @@ class Music extends Model
 
     public function categories(): BelongsToMany
     {
-        return $this->belongsToMany(Category::class, 'category_music');
+        return $this->belongsToMany(Category::class, 'category_music')->withTimestamps();
     }
 }

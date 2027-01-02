@@ -30,6 +30,7 @@ class HomeController extends Controller
 
         $categories = Category::query()
             ->where('is_active', true)
+            ->whereNull('parent_id')
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();

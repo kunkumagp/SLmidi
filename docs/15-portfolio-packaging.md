@@ -22,7 +22,7 @@ The root README documents:
 The tracked repository tree and relevant configuration were reviewed:
 - .gitignore excludes .env, environment variants, dependency directories and generated local artifacts.
 - .env.example contains local development placeholders, not production credentials.
-- The database seeder contains fictional category names and translations only.
+- The initial portfolio baseline used fictional category names; the current category dataset is documented in [music-category-taxonomy.md](music-category-taxonomy.md).
 - No MIDI files or database dumps are included in the tracked repository tree.
 - The CI workflow uses disposable test credentials for its isolated MySQL service; these are not production credentials.
 - Only MIDI files owned by the project or explicitly licensed/authorized for redistribution may be uploaded.

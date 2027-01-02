@@ -11,15 +11,17 @@ class PublicMusicCatalogue
     public function query(): Builder
     {
         return Music::query()
-            ->with('category')
+            ->with([
+                'categories' => fn ($categories) => $categories->where('is_active', true)->with('parent'),
+                'artists',
+            ])
             ->where('status', 'published')
             ->whereNotNull('rights_confirmed_at')
             ->whereNotNull('rights_confirmed_by')
             ->where('midi_disk', 'private')
             ->whereNotNull('midi_path')
             ->where(function (Builder $query): void {
-                $query->where(fn (Builder $uncategorized) => $uncategorized->whereNull('category_id')->whereDoesntHave('categories'))
-                    ->orWhereHas('category', fn (Builder $category) => $category->where('is_active', true))
+                $query->whereDoesntHave('categories')
                     ->orWhereHas('categories', fn (Builder $category) => $category->where('is_active', true));
             })
             ->orderByDesc('published_at')
@@ -48,7 +50,7 @@ class PublicMusicCatalogue
             || ! $music->rights_confirmed_by
             || $music->midi_disk !== 'private'
             || ! is_string($music->midi_path)
-            || (($music->category_id !== null || $music->categories()->exists()) && ! $music->category?->is_active && ! $music->categories()->where('is_active', true)->exists())) {
+            || ($music->categories()->exists() && ! $music->categories()->where('is_active', true)->exists())) {
             return false;
         }
 

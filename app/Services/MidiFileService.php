@@ -29,9 +29,28 @@ class MidiFileService
             : null;
     }
 
-    public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = []): void
+    public function replace(Music $music, UploadedFile $file, User $admin, array $attributes = [], array $trustedAttributes = [], bool $allowUnparsed = false): void
     {
-        $parsed = (new MidiMetadataParser())->parse($file->getRealPath());
+        try {
+            $parsed = (new MidiMetadataParser)->parse($file->getRealPath());
+        } catch (Throwable $exception) {
+            if (! $allowUnparsed) {
+                throw $exception;
+            }
+            $parsed = [
+                'midi_format' => null,
+                'track_count' => null,
+                'channel_count' => null,
+                'note_count' => null,
+                'ticks_per_quarter_note' => null,
+                'parsed_musical_key' => null,
+                'parsed_musical_mode' => null,
+                'parsed_bpm' => null,
+                'parsed_tempo_changes' => null,
+                'parsed_duration_seconds' => null,
+                'parsed_time_signature' => null,
+            ];
+        }
         $newPath = $file->storeAs('music/'.$music->getKey(), Str::uuid().'.mid', 'private');
         if (! is_string($newPath) || $newPath === '') {
             throw new RuntimeException('The MIDI file could not be stored on the private disk.');
@@ -123,6 +142,7 @@ class MidiFileService
     public function downloadFilename(Music $music): string
     {
         $name = $this->safeOriginalFilename($music->original_filename ?: $music->slug.'.mid');
+
         return preg_match('/\.(mid|midi)$/i', $name) === 1 ? $name : $music->slug.'.mid';
     }
 
@@ -131,6 +151,7 @@ class MidiFileService
         $filename = basename(str_replace('\\', '/', $filename));
         $filename = preg_replace('/[\x00-\x1F\x7F]/u', '', $filename) ?? '';
         $filename = trim($filename, " .\t\n\r\0\x0B");
+
         return $filename === '' ? 'midi-file.mid' : mb_substr($filename, 0, 255);
     }
 
@@ -146,6 +167,7 @@ class MidiFileService
     {
         if (! $this->isSafePath($music, $path)) {
             Log::warning('SLmidi skipped deletion of an unsafe MIDI storage path.', ['music_id' => $music->getKey()]);
+
             return;
         }
 

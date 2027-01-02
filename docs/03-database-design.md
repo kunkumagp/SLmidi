@@ -33,6 +33,8 @@ No public registration. The `role` attribute is not mass assignable; the interac
 | Column | Type / rule | Notes |
 |---|---|---|
 | id | BIGINT UNSIGNED PK | |
+| parent_id | BIGINT UNSIGNED nullable FK | Self-reference; restrict delete; null means top level |
+| is_seeded | BOOLEAN default false | Marks taxonomy rows that remain managed by the category seeder; admin edits clear it |
 | name | VARCHAR(150) | Default/display name |
 | slug | VARCHAR(180), unique | URL-safe identifier |
 | name_si | VARCHAR(150) nullable | Sinhala label |
@@ -45,12 +47,13 @@ No public registration. The `role` attribute is not mass assignable; the interac
 
 A category may have many music entries. Deleting a category with assigned music should be blocked or require reassignment; do not silently cascade-delete music.
 
+`category_music(category_id, music_id)` has a composite primary key, foreign keys to both records, a reverse lookup index, and timestamps. `categories.parent_id` is restrictive and indexed with sort order. The hierarchical-category migration removes `music.category_id` after preserving its assignments in the pivot.
+
 ### music
 
 | Column | Type / rule | Notes |
 |---|---|---|
 | id | BIGINT UNSIGNED PK | |
-| category_id | BIGINT UNSIGNED nullable FK | References categories.id; restrict delete |
 | title | VARCHAR(200) | Required display title |
 | artist | VARCHAR(150) nullable | Optional artist attribution used by public search and artist directory |
 | slug | VARCHAR(220), unique | Stable public URL identifier |
@@ -91,8 +94,9 @@ Do not store IP addresses, full user-agent strings or personal identifiers. The 
 
 ## 3.3 Relationships
 
-- Category has many Music.
-- Music belongs to zero or one Category.
+- Category has one optional parent and many child Categories.
+- Category and Music are many-to-many through `category_music`.
+- Music belongs to zero or more Categories.
 - Music has many DownloadEvents.
 - DownloadEvent belongs to one Music.
 - Users authenticate to the admin area; `rights_confirmed_by` optionally links a music record to the administrator who confirmed its current file's redistribution rights. No public member relationship is needed.
@@ -105,7 +109,8 @@ Recommended:
 - `music.slug` unique.
 - `music(artist)` for artist directory and artist-name search.
 - `music(language, status, published_at)` for language-filtered public listing.
-- `music(category_id, status, published_at)` for category pages.
+- `categories(parent_id, sort_order)` for child navigation.
+- `category_music(category_id, music_id)` and `category_music(music_id, category_id)` for category filters and song detail links.
 - `music(status, published_at)` for recent published content.
 - `music(status, download_count)` for popular content.
 - `download_events(music_id, downloaded_at)` for per-item statistics.
@@ -115,14 +120,14 @@ MySQL full-text indexing is not required initially. Search can use bounded, vali
 
 ## 3.5 Integrity and deletion
 
-- Use foreign keys with restrictive behavior for category deletion.
+- Use foreign keys with restrictive behavior for category deletion; block deletion while the category has children or assigned music.
 - For download events, choose cascade deletion with music only if event history is not required after content deletion; otherwise prevent deletion or retain an anonymized tombstone. MVP recommendation: cascade events when a music entry is permanently deleted, and document that deletion removes its statistics.
 - Update `download_count` atomically with event creation in one database transaction. A recorded event means the application accepted/prepared the response, not that the client received every byte.
 - Keep file operations outside assumptions of database atomicity. Handle orphan files and failed DB updates explicitly.
 
 ## 3.6 Seed and test data
 
-- Seed only fictional category/music metadata and safe sample admin setup instructions.
+- Seed the curated category taxonomy. Do not seed MIDI files or copyrighted music assets.
 - Do not include copyrighted MIDI files or content whose redistribution rights are unknown.
 - Automated upload tests should generate synthetic tiny MIDI fixtures in test setup, not commit commercial or copyrighted tracks.
 - Do not include production credentials in seeders or repository files.
