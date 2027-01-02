@@ -20,8 +20,6 @@ class MusicController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
             'language' => ['nullable', Rule::in(['si', 'en', 'hi'])],
             'category' => ['nullable', 'string', 'max:180', Rule::exists('categories', 'slug')->where('is_active', true)],
-            'categories' => ['nullable', 'array'],
-            'categories.*' => ['string', 'distinct', 'max:180', Rule::exists('categories', 'slug')->where('is_active', true)],
         ]);
 
         $query = $catalogue->query()
@@ -35,9 +33,9 @@ class MusicController extends Controller
                 });
             })
             ->when($filters['language'] ?? null, fn ($query, $language) => $query->where('language', $language))
-            ->when(($filters['categories'] ?? []) !== [] || ($filters['category'] ?? null), function ($query) use ($filters): void {
-                $slugs = array_unique(array_merge($filters['categories'] ?? [], isset($filters['category']) ? [$filters['category']] : []));
-                $ids = Category::query()->whereIn('slug', $slugs)->where('is_active', true)->get()->flatMap(fn (Category $category) => $category->descendantIds())->unique()->values();
+            ->when($filters['category'] ?? null, function ($query, string $slug): void {
+                $category = Category::query()->where('slug', $slug)->where('is_active', true)->first();
+                $ids = collect($category?->descendantIds() ?? [])->push($category?->id)->filter()->unique()->values();
                 $query->whereHas('categories', fn ($category) => $category->whereIn('categories.id', $ids)->where('is_active', true));
             });
 
@@ -50,7 +48,7 @@ class MusicController extends Controller
             $request->query()
         );
 
-        $categories = Category::query()->where('is_active', true)->with(['parent' => fn ($parent) => $parent->where('is_active', true)])->orderBy('sort_order')->orderBy('name')->get();
+        $categories = Category::query()->where('is_active', true)->whereNull('parent_id')->orderBy('sort_order')->orderBy('name')->get();
 
         return view('public.music.index', compact('music', 'categories', 'filters'));
     }

@@ -102,19 +102,33 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('Sinhala Film')->assertDontSee('English Film')->assertDontSee('Sinhala Other');
     }
 
-    public function test_catalogue_combines_multiple_categories_with_language_and_artist_search(): void
+    public function test_songs_page_filter_only_lists_main_genres(): void
     {
-        $first = Category::create(['name' => 'Baila style', 'slug' => 'baila-style']);
-        $second = Category::create(['name' => 'Pop style', 'slug' => 'pop-style']);
-        $this->publish('Sinhala Baila Result', 'si', $first, artist: 'Namal Udugama');
-        $this->publish('Sinhala Pop Result', 'si', $second, artist: 'Namal Udugama');
-        $this->publish('Hindi Pop Excluded', 'hi', $second, artist: 'Namal Udugama');
-        $this->publish('Sinhala Other Artist', 'si', $first, artist: 'Different Artist');
+        Category::create(['name' => 'Sri Lankan music', 'slug' => 'sri-lankan-music']);
+        Category::create(['name' => 'Baila', 'slug' => 'baila', 'parent_id' => Category::where('slug', 'sri-lankan-music')->value('id')]);
 
         auth()->logout();
-        $this->get(route('music.index', ['q' => 'Namal', 'language' => 'si', 'categories' => ['baila-style', 'pop-style']]))->assertOk()
-            ->assertSee('Sinhala Baila Result')->assertSee('Sinhala Pop Result')
-            ->assertDontSee('Hindi Pop Excluded')->assertDontSee('Sinhala Other Artist');
+        $this->get(route('music.index'))->assertOk()
+            ->assertSee('Sri Lankan music')
+            ->assertDontSee('Baila')
+            ->assertDontSee('Add more categories')
+            ->assertDontSee('Search all genres')
+            ->assertDontSee('name="categories[]"', false);
+    }
+
+    public function test_main_genre_filter_composes_with_language_and_artist_search(): void
+    {
+        $mainGenre = Category::create(['name' => 'Sri Lankan music', 'slug' => 'sri-lankan-music']);
+        $child = Category::create(['name' => 'Baila', 'slug' => 'baila', 'parent_id' => $mainGenre->id]);
+        $this->publish('Sinhala Baila Result', 'si', $child, artist: 'Namal Udugama');
+        $this->publish('Hindi Baila Excluded', 'hi', $child, artist: 'Namal Udugama');
+        $this->publish('Sinhala Other Artist', 'si', $child, artist: 'Different Artist');
+
+        auth()->logout();
+        $this->get(route('music.index', ['q' => 'Namal', 'language' => 'si', 'category' => $mainGenre->slug]))->assertOk()
+            ->assertSee('Sinhala Baila Result')
+            ->assertDontSee('Hindi Baila Excluded')
+            ->assertDontSee('Sinhala Other Artist');
     }
 
     public function test_inactive_category_music_is_not_publicly_listed(): void
