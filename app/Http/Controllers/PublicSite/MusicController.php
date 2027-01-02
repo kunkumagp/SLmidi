@@ -38,7 +38,7 @@ class MusicController extends Controller
         $music = $catalogue->paginateAvailable(
             $query,
             $files,
-            12,
+            24,
             max(1, $request->integer('page', 1)),
             $request->url(),
             $request->query()

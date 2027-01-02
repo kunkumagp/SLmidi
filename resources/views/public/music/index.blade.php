@@ -27,7 +27,7 @@
         </div>
     </div>
     @if ($music->isNotEmpty())
-        <div class="music-grid" data-view-content="music" data-view-layout="grid">@foreach ($music as $item) @include('public.partials.music-card', ['item' => $item]) @endforeach</div>
+        <div class="music-grid catalogue-song-grid" data-view-content="music" data-view-layout="grid">@foreach ($music as $item) @include('public.partials.catalogue-song-tile', ['item' => $item]) @endforeach</div>
         <div class="pagination-wrap">{{ $music->links() }}</div>
     @else
         <div class="empty-state"><span class="empty-icon">♫</span><h2>No matching tracks found</h2><p>Try another song name, artist or language filter.</p><a href="{{ route('music.index') }}" class="button button-primary">Show all tracks</a></div>
